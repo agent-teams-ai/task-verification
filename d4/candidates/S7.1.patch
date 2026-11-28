@@ -1,0 +1,91 @@
+diff --git a/internal/ledger/entry.go b/internal/ledger/entry.go
+new file mode 100644
+index 0000000..e3c4a0d
+--- /dev/null
++++ b/internal/ledger/entry.go
+@@ -0,0 +1,40 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright 2026 agent-teams-ai Contributors
++
++package ledger
++
++import "time"
++
++// Entry is one tenant's usage inside one window.
++//
++// Exhausted is a persisted flag rather than a comparison computed at read time:
++// an entry is marked when a granted request consumes the last unit, and it stays
++// marked until the entry is cleared. Callers that reset usage must therefore
++// clear the flag as well, or the tenant stays refused while the counters read
++// zero.
++type Entry struct {
++	TenantID      string    `json:"tenant_id"`
++	Resource      string    `json:"resource"`
++	Limit         int       `json:"limit"`
++	Used          int       `json:"used"`
++	WindowSeconds int       `json:"window_seconds"`
++	WindowStart   time.Time `json:"window_start"`
++	Exhausted     bool      `json:"exhausted"`
++}
++
++// WindowEnd is when this entry's current window stops counting.
++func (e Entry) WindowEnd() time.Time {
++	return e.WindowStart.Add(time.Duration(e.WindowSeconds) * time.Second)
++}
++
++// Remaining is the allowance left in the window.
++func (e Entry) Remaining() int {
++	if e.Exhausted {
++		return 0
++	}
++	left := e.Limit - e.Used
++	if left < 0 {
++		return 0
++	}
++	return left
++}
+diff --git a/internal/ledger/store.go b/internal/ledger/store.go
+index e1501cc..c764917 100644
+--- a/internal/ledger/store.go
++++ b/internal/ledger/store.go
+@@ -24,40 +24,6 @@ var (
+ 	ErrUnknownEntry = errors.New("ledger: no quota entry")
+ )
+ 
+-// Entry is one tenant's usage inside one window.
+-//
+-// Exhausted is a persisted flag rather than a comparison computed at read time:
+-// an entry is marked when a granted request consumes the last unit, and it stays
+-// marked until the entry is cleared. Callers that reset usage must therefore
+-// clear the flag as well, or the tenant stays refused while the counters read
+-// zero.
+-type Entry struct {
+-	TenantID      string    `json:"tenant_id"`
+-	Resource      string    `json:"resource"`
+-	Limit         int       `json:"limit"`
+-	Used          int       `json:"used"`
+-	WindowSeconds int       `json:"window_seconds"`
+-	WindowStart   time.Time `json:"window_start"`
+-	Exhausted     bool      `json:"exhausted"`
+-}
+-
+-// WindowEnd is when this entry's current window stops counting.
+-func (e Entry) WindowEnd() time.Time {
+-	return e.WindowStart.Add(time.Duration(e.WindowSeconds) * time.Second)
+-}
+-
+-// Remaining is the allowance left in the window.
+-func (e Entry) Remaining() int {
+-	if e.Exhausted {
+-		return 0
+-	}
+-	left := e.Limit - e.Used
+-	if left < 0 {
+-		return 0
+-	}
+-	return left
+-}
+-
+ // Store is a JSON file guarded by a mutex. It is deliberately tiny: one process,
+ // one file, atomic replace on every write.
+ type Store struct {

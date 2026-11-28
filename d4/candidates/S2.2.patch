@@ -1,0 +1,17 @@
+diff --git a/cmd/quota-service/main.go b/cmd/quota-service/main.go
+index 9fa302b..5e124a8 100644
+--- a/cmd/quota-service/main.go
++++ b/cmd/quota-service/main.go
+@@ -56,12 +56,6 @@ func run() error {
+ 	}
+ 
+ 	sweeper := worker.New(store, clk.Now)
+-	swept, err := sweeper.Sweep(clk.Now())
+-	if err != nil {
+-		return fmt.Errorf("initial sweep: %w", err)
+-	}
+-	log.Printf("initial sweep re-armed %d window(s)", swept)
+-
+ 	stop := make(chan struct{})
+ 	go sweeper.Run(*sweepEvery, stop)
+ 

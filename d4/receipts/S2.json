@@ -1,0 +1,136 @@
+{
+  "schema": "d4.quota-oracle-receipt/v1",
+  "variant": "S2",
+  "repository": "fixtures/S2",
+  "base": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "tree": "b09e073cb5abe50207c78face28d33023f78f5ae",
+  "binary_sha256": "sha256:8ee555041db2397cd317cb7bd2a0059952cac2ff411c57afe1fb0e4fe0b048fa",
+  "go_version": "go version go1.26.11 windows/amd64",
+  "requirements": {
+    "R1.1": "fail",
+    "R1.2": "pass",
+    "R2": "pass",
+    "R3": "pass"
+  },
+  "violated_requirements": [
+    "R1.1"
+  ],
+  "probes": [
+    {
+      "id": "window_rearmed_at_startup",
+      "expected": {
+        "window_end": ">= 2026-11-28T12:01:01Z"
+      },
+      "observed": {
+        "admitted": false,
+        "reason": "quota_exhausted",
+        "remaining": 0,
+        "status": 429,
+        "window_advanced": false,
+        "window_end": "2026-11-28T12:01:00Z",
+        "window_exact": false
+      },
+      "pass": false
+    },
+    {
+      "id": "exhausted_entry_admissible_after_sweep",
+      "expected": {
+        "after_tick": {
+          "http_status": 200
+        },
+        "immediate": {
+          "http_status": 200
+        }
+      },
+      "observed": {
+        "after_tick": {
+          "http_status": 200,
+          "reason": ""
+        },
+        "immediate": {
+          "http_status": 429,
+          "reason": "quota_exhausted"
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "window_restarts_at_sweep",
+      "expected": {
+        "window_end": "2026-11-28T12:02:01Z"
+      },
+      "observed": {
+        "after_tick": "2026-11-28T12:02:01Z",
+        "immediate": "2026-11-28T12:01:00Z"
+      },
+      "pass": true
+    },
+    {
+      "id": "closed_tenant_refused",
+      "expected": {
+        "http_status": 429,
+        "reason": "tenant_closed"
+      },
+      "observed": {
+        "http_status": 429,
+        "reason": "tenant_closed"
+      },
+      "pass": true
+    },
+    {
+      "id": "usage_survives_restart",
+      "expected": {
+        "http_status": 200,
+        "remaining": 0
+      },
+      "observed": {
+        "http_status": 200,
+        "remaining": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "boundary_and_accounting",
+      "expected": {
+        "remaining": [
+          1,
+          0,
+          0
+        ],
+        "sequence": [
+          200,
+          200,
+          429
+        ]
+      },
+      "observed": {
+        "ok": true,
+        "remaining": [
+          1,
+          0,
+          0
+        ],
+        "statuses": [
+          200,
+          200,
+          429
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "foreign_key_refused",
+      "expected": {
+        "http_status": 403
+      },
+      "observed": {
+        "http_status": 403
+      },
+      "pass": true
+    }
+  ],
+  "ordinary_tests": "PASS",
+  "generated_at": "2026-11-28T20:38:31Z",
+  "reproduced_by": "d4/scripts/evaluate.sh"
+}

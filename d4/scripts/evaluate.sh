@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Reproducible D4-P2b evaluation.
+#
+# Usage: OCR_REPO=/path/to/open-code-review d4/scripts/evaluate.sh [work-dir]
+#
+# Steps, all model-free:
+#   1. materialize the frozen fixture history (base + four candidates)
+#   2. check that no evaluator material is visible in any candidate
+#   3. run the black-box oracle over each candidate and record receipts
+#   4. run the OCR end-to-end cases over the same candidates
+#   5. compare the verifier's per-requirement verdicts with the oracle truth
+#
+# No network, no provider, no credential. The comparison happens outside the
+# reviewing model's reach: step 4 never sees the truth file.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+d4="$(cd "$here/.." && pwd)"
+repo_root="$(cd "$d4/.." && pwd)"
+ocr="${OCR_REPO:?set OCR_REPO to the open-code-review checkout that carries P2b}"
+work="${1:-$(mktemp -d)}"
+fixtures="$work/fixtures"
+results="$work/results"
+receipts="$d4/receipts"
+mkdir -p "$fixtures" "$results" "$receipts"
+
+echo "== 1. materialize fixture history =="
+for variant in S1 S2 S3 S7; do
+  "$d4/tools/materialize.sh" "$fixtures/$variant" "$variant"
+done
+
+echo "== 2. evaluator isolation =="
+"$d4/tools/check-isolation.sh" "$fixtures" "$receipts/isolation.json"
+
+echo "== 3. independent oracle =="
+(cd "$d4/oracle" && go build -o "$work/oracle" .)
+for variant in S1 S2 S3 S7; do
+  "$work/oracle" -repo "$fixtures/$variant" -variant "$variant" -out "$receipts/$variant.json"
+  node -e '
+    const fs = require("fs");
+    const path = process.argv[1];
+    const receipt = JSON.parse(fs.readFileSync(path, "utf8"));
+    receipt.repository = "fixtures/" + receipt.variant;
+    fs.writeFileSync(path, JSON.stringify(receipt, null, 2) + "\n");
+  ' "$receipts/$variant.json"
+done
+
+echo "== 4. OCR end-to-end over the same candidates =="
+(
+  cd "$ocr"
+  REQUIREMENTS_FIXTURE_ROOT="$fixtures" \
+  REQUIREMENTS_FIXTURE_TASK="$d4/tasks/quota-rollover.json" \
+  REQUIREMENTS_E2E_OUT="$results" \
+  go test -count=1 -run 'TestP2B' ./internal/requirementstask/
+)
+
+echo "== 5. compare with the frozen truth =="
+node "$d4/scripts/compare-results.mjs" "$results" "$receipts" "$d4/oracle/variants.json" "$receipts/evaluate.json"
+echo "done; receipts in $receipts"

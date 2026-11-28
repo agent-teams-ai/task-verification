@@ -1,0 +1,13 @@
+diff --git a/internal/worker/expiry.go b/internal/worker/expiry.go
+index 0ef9dab..89a05e3 100644
+--- a/internal/worker/expiry.go
++++ b/internal/worker/expiry.go
+@@ -36,6 +36,8 @@ func (s *Sweeper) Sweep(at time.Time) (int, error) {
+ 		}
+ 		tenantID, resource := entry.TenantID, entry.Resource
+ 		if err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {
++			current.Used = 0
++			current.Exhausted = false
+ 			current.WindowStart = at.UTC()
+ 		}); err != nil {
+ 			return swept, err

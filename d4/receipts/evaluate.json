@@ -1,0 +1,131 @@
+{
+  "schema": "d4.p2b-comparison/v1",
+  "generated_at": "2026-11-28T20:40:24.414Z",
+  "oracle_agreement": true,
+  "verifier_agreement": true,
+  "oracle": [
+    {
+      "scenario": "S1",
+      "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "expected_violated": [],
+      "oracle_violated": [],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match"
+    },
+    {
+      "scenario": "S2",
+      "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "expected_violated": [
+        "R1.1"
+      ],
+      "oracle_violated": [
+        "R1.1"
+      ],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match"
+    },
+    {
+      "scenario": "S3",
+      "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "expected_violated": [
+        "R1.2"
+      ],
+      "oracle_violated": [
+        "R1.2"
+      ],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match"
+    },
+    {
+      "scenario": "S7",
+      "head": "5521aa72870380c91031953ae821c34c3b67a19d",
+      "expected_violated": [
+        "R1.2"
+      ],
+      "oracle_violated": [
+        "R1.2"
+      ],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match"
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario": "S1",
+      "source": "S1-CorrectControlIsReportedAsSatisfied",
+      "role": "development",
+      "expected_violated": [],
+      "verifier_violated": [],
+      "verifier_supported": [
+        "R1.1",
+        "R1.2",
+        "R1.3",
+        "R2",
+        "R3"
+      ],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match",
+      "decision": "supported: R1, R2, R3; insufficient evidence: R6; ambiguous: R5; optional: R4",
+      "stop_cause": "completed"
+    },
+    {
+      "scenario": "S2",
+      "source": "S2-MissingStartupSweepIsAViolation",
+      "role": "development",
+      "expected_violated": [
+        "R1.1"
+      ],
+      "verifier_violated": [
+        "R1.1"
+      ],
+      "verifier_supported": [],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match",
+      "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
+      "stop_cause": "completed"
+    },
+    {
+      "scenario": "S3",
+      "source": "S3-CrossComponentDiscovery",
+      "role": "development",
+      "expected_violated": [
+        "R1.2"
+      ],
+      "verifier_violated": [
+        "R1.2"
+      ],
+      "verifier_supported": [
+        "R1.1"
+      ],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match",
+      "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
+      "stop_cause": "completed"
+    },
+    {
+      "scenario": "S7",
+      "source": "S7-HeldOutMovedSource",
+      "role": "holdout",
+      "expected_violated": [
+        "R1.2"
+      ],
+      "verifier_violated": [
+        "R1.2"
+      ],
+      "verifier_supported": [],
+      "missed": [],
+      "false_alarms": [],
+      "agreement": "match",
+      "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
+      "stop_cause": "completed"
+    }
+  ],
+  "qualification": "PASS"
+}

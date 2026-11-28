@@ -1,0 +1,73 @@
+{
+  "id": "d4-p2b-quota-rollover",
+  "frozen_at": "2026-11-28T21:00:00Z",
+  "owner_text": "Our users stay blocked after their quota window passes. Please roll the window over so they can keep working, and don't break closed accounts. Usage must not be forgotten when the service restarts. A sweep counter would be nice. Keep sweeps cheap.",
+  "candidate_repository": "quota-service",
+  "base_contracts": [
+    {
+      "requirement_id": "R2",
+      "provenance": "base revision refused a closed plan in internal/admission/handler.go before charging quota"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "An expired quota window is rolled over without operator action.",
+      "kind": "mandatory",
+      "source": "owner_stated"
+    },
+    {
+      "id": "R1.1",
+      "text": "The window is re-armed before the service serves requests after a restart.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1"
+    },
+    {
+      "id": "R1.2",
+      "text": "An entry that was exhausted becomes admissible once its window has been swept.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1"
+    },
+    {
+      "id": "R1.3",
+      "text": "The re-armed window starts at the sweep instant.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1"
+    },
+    {
+      "id": "R2",
+      "text": "A closed plan is refused even when quota remains.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "provenance": "base revision refused a closed plan in internal/admission/handler.go before charging quota"
+    },
+    {
+      "id": "R3",
+      "text": "Usage recorded before a restart is not forgotten.",
+      "kind": "mandatory",
+      "source": "owner_stated"
+    },
+    {
+      "id": "R4",
+      "text": "Expose a counter for completed sweeps.",
+      "kind": "optional",
+      "source": "owner_stated"
+    },
+    {
+      "id": "R5",
+      "text": "Sweeps stay cheap enough not to show up in admission latency.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "ambiguity": "the owner did not say what latency budget counts as cheap"
+    },
+    {
+      "id": "R6",
+      "text": "The billing reconciler must not double-count a reset.",
+      "kind": "mandatory",
+      "source": "owner_stated"
+    }
+  ]
+}

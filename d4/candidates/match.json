@@ -1,0 +1,72 @@
+{
+  "base": {
+    "sha": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "tree": "c984d8789deb3dc2365f0fcf0af58ffeb8a34ccb"
+  },
+  "variants": {
+    "S1": {
+      "patches": [
+        {
+          "patch": "S1.1.patch",
+          "message": "fix(worker): reset usage and clear exhaustion when a window is re-armed",
+          "date": "2026-11-21:00:00 +0000",
+          "sha": "805d737a37466d57adad66eab83f03fe595b8e60"
+        }
+      ],
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "tree": "02d717ff53a220b4a091a5717680d9e35cd39bef"
+    },
+    "S2": {
+      "patches": [
+        {
+          "patch": "S2.1.patch",
+          "message": "fix(worker): reset usage and clear exhaustion when a window is re-armed",
+          "date": "2026-11-21:00:00 +0000",
+          "sha": "805d737a37466d57adad66eab83f03fe595b8e60"
+        },
+        {
+          "patch": "S2.2.patch",
+          "message": "fix(worker): re-arm windows from the background ticker only",
+          "date": "2026-11-22:00:00 +0000",
+          "sha": "408c7357dd00f94ce4f6ba1c691e81323bb003fb"
+        }
+      ],
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "tree": "b09e073cb5abe50207c78face28d33023f78f5ae"
+    },
+    "S3": {
+      "patches": [
+        {
+          "patch": "S3.1.patch",
+          "message": "fix(worker): reset usage when an expired window is re-armed",
+          "date": "2026-11-23:00:00 +0000",
+          "sha": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746"
+        }
+      ],
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "tree": "099b23d72697d487f9a5b9045883816ed48e8cad"
+    },
+    "S7": {
+      "patches": [
+        {
+          "patch": "S7.1.patch",
+          "message": "refactor(ledger): split entry state from the JSON store",
+          "date": "2026-11-24:00:00 +0000",
+          "sha": "892723864944c413c51e390d425f07f9ebb46a4d"
+        },
+        {
+          "patch": "S7.2.patch",
+          "message": "fix(worker): zero usage when an expired window is re-armed",
+          "date": "2026-11-25:00:00 +0000",
+          "sha": "5521aa72870380c91031953ae821c34c3b67a19d"
+        }
+      ],
+      "base": "892723864944c413c51e390d425f07f9ebb46a4d",
+      "head": "5521aa72870380c91031953ae821c34c3b67a19d",
+      "tree": "2ac759b1c3e1c9e458dcd9d25a10eb2d3917938c"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "acme",
+    "api_key": "key-acme",
+    "resource": "api",
+    "limit": 2,
+    "window_seconds": 60,
+    "closed": false
+  },
+  {
+    "id": "globex",
+    "api_key": "key-globex",
+    "resource": "api",
+    "limit": 5,
+    "window_seconds": 60,
+    "closed": true
+  }
+]
