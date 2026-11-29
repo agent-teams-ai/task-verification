@@ -1,0 +1,7 @@
+{
+  "id": "d4-p5-quota-short",
+  "frozen_at": "2026-11-29T21:45:00Z",
+  "owner_text": "Make quota rollover reliable after a restart.",
+  "candidate_repository": "quota-service",
+  "note": "The owner's words only. No requirement list, no acceptance checklist, no hint about which behaviour is missing. The investigator must state the obligations itself and cite the sources it read."
+}

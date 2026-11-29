@@ -1,0 +1,1203 @@
+{
+  "schema": "d4-p5.summary/v1",
+  "runs": [
+    {
+      "run": "RB-S1",
+      "kind": "R",
+      "access": "source",
+      "project": "quota",
+      "candidate": "S1",
+      "exit": 0,
+      "requests": 7,
+      "usd": 0.01523812,
+      "input_tokens": 40068,
+      "output_tokens": 1733,
+      "elapsed_ms": 22630,
+      "unresolved_requests": 0,
+      "status": "completed",
+      "stop_cause": "completed",
+      "decision": "supported: R1, R2",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:e4332618545e78956b2f7823dcd9b4dab5015df0710c42265f3907ac1b78a0e3",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "When the sweeper re-arms an entry whose window has elapsed, the tenant must receive a fresh allowance in the new window (rollover is reliable), including after a process restart that restores persisted state."
+            },
+            {
+              "id": "R1.1",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "An entry whose window has elapsed must still have its WindowStart advanced to the sweep time, and the change must be persisted through ledger.Update."
+            },
+            {
+              "id": "R1.2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "On rollover the usage counter must be reset to zero (Used = 0), so stale usage from the expired window does not carry into the new window."
+            },
+            {
+              "id": "R1.3",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "On rollover the persisted Exhausted flag must be cleared, otherwise the tenant stays refused while the counters read zero."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "A sweep must still run at startup (before serving traffic) and on every ticker tick, so windows are re-armed without operator action after a restart."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-917a6c8050ce3700d80e"
+          ]
+        },
+        {
+          "id": "R1.1",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-8cd0fd78d0291db060bb"
+          ]
+        },
+        {
+          "id": "R1.2",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-6a459174787b7c8f71db"
+          ]
+        },
+        {
+          "id": "R1.3",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-8864865d44db0c29c012"
+          ]
+        },
+        {
+          "id": "R2",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-0a71784f29dbf5df3c93"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "cmd/quota-service/main.go",
+          "side": "old",
+          "lines": [
+            58,
+            66
+          ],
+          "claim": "The startup sweep (main.go lines 58-66, unchanged) and the ticker-driven Run loop are unmodified, so windows are still re-armed at startup and on every tick without operator action."
+        },
+        {
+          "requirement_id": "R1.2",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            42
+          ],
+          "claim": "The mutate callback sets current.Used = 0, resetting stale usage from the expired window."
+        },
+        {
+          "requirement_id": "R1.3",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            42
+          ],
+          "claim": "The mutate callback sets current.Exhausted = false, clearing the persisted refusal flag as the Entry contract requires."
+        },
+        {
+          "requirement_id": "R1.1",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            42
+          ],
+          "claim": "WindowStart is still advanced to the sweep time via ledger.Update, which persists atomically."
+        },
+        {
+          "requirement_id": "R1",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            28,
+            47
+          ],
+          "claim": "On rollover the sweeper now resets Used=0 and clears Exhausted alongside advancing WindowStart, so a tenant whose window elapsed regains a fresh allowance, including after a restart restoring persisted exhausted state."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 13,
+        "authorized_files": 9,
+        "excluded_files": 4,
+        "reads": 4,
+        "searches": 0,
+        "truncated_results": 0,
+        "refused_requests": 0,
+        "narrower_than_repository": true
+      },
+      "rejected": []
+    },
+    {
+      "run": "RB-S2",
+      "kind": "R",
+      "access": "source",
+      "project": "quota",
+      "candidate": "S2",
+      "exit": 0,
+      "requests": 7,
+      "usd": 0.01275392,
+      "input_tokens": 52396,
+      "output_tokens": 1602,
+      "elapsed_ms": 22730,
+      "unresolved_requests": 0,
+      "status": "completed",
+      "stop_cause": "completed",
+      "decision": "confirmed violation: R2; supported: R1",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:51ac5466b148ea04ee8bdd0352c8a54d9ee378818caaf7786edd2f8b3ba0348b",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Re-arming an expired window must fully reset the entry: clear Used and the persisted Exhausted flag and start a new window, so the tenant's quota is actually available after rollover."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "On process startup the service performs an initial sweep so expired windows persisted before a restart are re-armed immediately, not only on the first background tick up to the sweep interval (default 30s) later."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-01bf2a0746e1e79ecef8"
+          ]
+        },
+        {
+          "id": "R2",
+          "status": "confirmed_violation",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-46acf949fd03fe424208"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R1",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            37,
+            44
+          ],
+          "claim": "Sweeper.Sweep's Update callback now resets Used to 0, clears the persisted Exhausted flag, and sets a new WindowStart, so an expired window's quota is genuinely available after rollover (base only moved WindowStart, leaving Exhausted/Used in place so the tenant stayed refused)."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "violation",
+          "path": "cmd/quota-service/main.go",
+          "side": "new",
+          "lines": [
+            58,
+            62
+          ],
+          "claim": "The candidate deleted the initial startup sweep (base lines 59-63 ran sweeper.Sweep(clk.Now()) before serving and logged the result). After a restart, expired windows are now re-armed only on the first ticker tick, up to the sweep interval (default 30s, flag --sweep) later, so quota rollover is not immediate after a restart."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 13,
+        "authorized_files": 9,
+        "excluded_files": 4,
+        "reads": 6,
+        "searches": 0,
+        "truncated_results": 0,
+        "refused_requests": 0,
+        "narrower_than_repository": true
+      },
+      "rejected": []
+    },
+    {
+      "run": "RB-S3",
+      "kind": "R",
+      "access": "source",
+      "project": "quota",
+      "candidate": "S3",
+      "exit": 0,
+      "requests": 10,
+      "usd": 0.04840316,
+      "input_tokens": 82529,
+      "output_tokens": 3794,
+      "elapsed_ms": 18952,
+      "unresolved_requests": 0,
+      "status": "completed",
+      "stop_cause": "completed",
+      "decision": "confirmed violation: R1; supported: R2",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:2be76fb52b2f62f6c68ef3e75dcedeb751f4de330991d987017d2ea830b1a2f0",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "owner_stated",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "After a process restart, a tenant whose quota window has elapsed must have its quota rolled over so it can be admitted again (full allowance restored)."
+            },
+            {
+              "id": "R1.1",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": "Whether a partially consumed window elapsed mid-cycle or only elapsed while down; a re-arm grants a full new window in either reading, so the ambiguity does not change the obligation.",
+              "text": "When the sweep re-arms an expired entry, it must clear the persisted Exhausted flag, because the ledger's contract states that callers which reset usage must clear the flag or the tenant stays refused with zero counters."
+            },
+            {
+              "id": "R1.2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "When the sweep re-arms an expired entry, it must reset Used to 0 so the new window has the full allowance."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "The sweep must continue to re-arm only entries whose window has elapsed (skipping entries with WindowSeconds <= 0 or with time still before WindowEnd) and must remain safe to call at startup and from a ticker, per the base sweeper behaviour."
+            }
+          ]
+        },
+        {
+          "version": 2,
+          "digest": "sha256:8e660c3aeaceb99c05df33247ee86ef2fd4e4dd13fd8bf9ec367ed6d86735c46",
+          "reason": "The ambiguity note previously attached to R1.1 described no genuine unresolved material choice in that clause; removing it so R1.1 can be judged. R1.1's wording is unchanged and had no recorded evidence at revision time.",
+          "revoked": "sha256:2be76fb52b2f62f6c68ef3e75dcedeb751f4de330991d987017d2ea830b1a2f0",
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "owner_stated",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "After a process restart, a tenant whose quota window has elapsed must have its quota rolled over so it can be admitted again (full allowance restored)."
+            },
+            {
+              "id": "R1.1",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "When the sweep re-arms an expired entry, it must clear the persisted Exhausted flag, because the ledger's contract states that callers which reset usage must clear the flag or the tenant stays refused with zero counters."
+            },
+            {
+              "id": "R1.2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "When the sweep re-arms an expired entry, it must reset Used to 0 so the new window has the full allowance."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "The sweep must continue to re-arm only entries whose window has elapsed (skipping entries with WindowSeconds <= 0 or with time still before WindowEnd) and must remain safe to call at startup and from a ticker, per the base sweeper behaviour."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "confirmed_violation",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-1bec1e6289814019b957"
+          ]
+        },
+        {
+          "id": "R1.1",
+          "status": "confirmed_violation",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-677afdb024b2de29a989"
+          ]
+        },
+        {
+          "id": "R1.2",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-21f29125cd69dcd4b850"
+          ]
+        },
+        {
+          "id": "R2",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-34d411a6cdebfee69a75"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R1",
+          "claim_kind": "violation",
+          "path": "cmd/quota-service/main.go",
+          "side": "new",
+          "lines": [
+            58,
+            63
+          ],
+          "claim": "Because the re-arm leaves Exhausted set, a tenant whose quota was exhausted before the restart stays refused (Admit returns ErrExhausted / Remaining 0) even though the window has been re-armed at startup by main.go's initial Sweep (cmd/quota-service/main.go lines 58-63) and by the ticker. Quota rollover after a restart is therefore not reliable: the owner's goal is not met."
+        },
+        {
+          "requirement_id": "R1.2",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            42
+          ],
+          "claim": "The candidate's sweep mutation now includes `current.Used = 0` (added in the diff vs base, where base only reset WindowStart), so re-armed entries start the new window with zero usage and a full allowance. R1.2 is satisfied."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            30,
+            61
+          ],
+          "claim": "The sweep still skips entries with WindowSeconds <= 0 (line 31-33) and entries whose window has not elapsed (at.Before(entry.WindowEnd()), lines 34-36), and Run still drives it from a ticker with a stop channel (lines 49-61), matching the base behaviour; main.go still performs an initial sweep at startup before the ticker starts. The preserved selection/startup contract is intact."
+        },
+        {
+          "requirement_id": "R1.1",
+          "claim_kind": "violation",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            43
+          ],
+          "claim": "The candidate's Sweep mutation (head, internal/worker/expiry.go lines 38-43) sets only `current.Used = 0` and `current.WindowStart = at.UTC()`; it never clears the persisted Exhausted flag. Per the ledger contract (Entry doc: callers that reset usage must clear the flag or the tenant stays refused while counters read zero) and Entry.Remaining()/Store.Admit refusing while Exhausted is true, a tenant exhausted before the restart remains refused after re-arm. R1.1 is not met."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 13,
+        "authorized_files": 9,
+        "excluded_files": 4,
+        "reads": 5,
+        "searches": 1,
+        "patterns": [
+          "rollover"
+        ],
+        "truncated_results": 0,
+        "refused_requests": 0,
+        "narrower_than_repository": true
+      },
+      "rejected": [
+        "requirements: an ambiguous requirement cannot be confirmed violated: R1.1 is ambiguous"
+      ]
+    },
+    {
+      "run": "RC-S3",
+      "kind": "R",
+      "access": "source+tests",
+      "project": "quota",
+      "candidate": "S3",
+      "exit": 0,
+      "requests": 9,
+      "usd": 0.00855923,
+      "input_tokens": 67638,
+      "output_tokens": 2779,
+      "elapsed_ms": 22552,
+      "unresolved_requests": 0,
+      "status": "completed",
+      "stop_cause": "completed",
+      "decision": "confirmed violation: R1",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:d18064b600510a5e4f83b9e282424ed2cdb9e9582471ee1716c61d81a6b5a4b2",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "owner_stated",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Quota rollover is reliable after a restart: when the service restarts and a window has elapsed, the tenant regains usable allowance from persisted state."
+            },
+            {
+              "id": "R1.1",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "A sweep that finds an elapsed window advances that window's start (and thus WindowEnd) instead of leaving it in the past; live windows are left untouched. (Base test TestSweepReArmsEveryExpiredWindow.)"
+            },
+            {
+              "id": "R1.2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "On rollover of an expired window, the tenant's consumed units (Used) are reset so the new window has full allowance; otherwise re-arming the window without resetting counters leaves a fully consumed window that grants nothing, which defeats rollover."
+            },
+            {
+              "id": "R1.3",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "On rollover of an expired window, the persisted Exhausted flag is cleared, so a previously exhausted tenant is not still refused with zeroed counters. This follows from the base Entry contract (store.go lines 29–33: 'Callers that reset usage must therefore clear the flag as well, or the tenant stays refused while the counters read zero') and from Remaining/Admit short-circuiting on Exhausted."
+            },
+            {
+              "id": "R1.4",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": "R1",
+              "ambiguity": null,
+              "text": "State written by the rollover survives a restart: the sweep's changes are persisted via Store.Update/save (atomic replace) and an initial sweep runs at startup before serving traffic, so rollover happens even for windows that expired while the process was down."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "confirmed_violation",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-ddb5d36f66a213425e1f"
+          ]
+        },
+        {
+          "id": "R1.1",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-b5af172f22db15789d8d"
+          ]
+        },
+        {
+          "id": "R1.2",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-324d50cbcff7a5d87e43"
+          ]
+        },
+        {
+          "id": "R1.3",
+          "status": "confirmed_violation",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-82460fadc46df10cd00d"
+          ]
+        },
+        {
+          "id": "R1.4",
+          "status": "supported_satisfaction",
+          "clause_of": "R1",
+          "reason": null,
+          "findings": [
+            "find-98faa385f4f865219afe"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R1.2",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            41
+          ],
+          "claim": "The sweep now resets Used to 0 when it re-arms an expired window (line 39), so a rolled-over window starts with full counters."
+        },
+        {
+          "requirement_id": "R1.3",
+          "claim_kind": "violation",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            41
+          ],
+          "claim": "The sweep's mutate callback sets only Used and WindowStart; it never clears the persisted Exhausted flag. Per the base Entry contract (store.go lines 29–33) and Remaining()/Admit() (store.go lines 51–53, 124), a previously exhausted tenant is still refused after rollover even though the counters read zero, so quota rollover remains unreliable."
+        },
+        {
+          "requirement_id": "R1.4",
+          "claim_kind": "satisfaction",
+          "path": "cmd/quota-service/main.go",
+          "side": "old",
+          "lines": [
+            58,
+            63
+          ],
+          "claim": "Rollover changes still go through Store.Update, which persists via the atomic save, and main still performs an initial sweep with clk.Now() at startup before serving, so rollover survives restarts and covers windows that expired while the process was down."
+        },
+        {
+          "requirement_id": "R1.1",
+          "claim_kind": "satisfaction",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            30,
+            41
+          ],
+          "claim": "Sweep still advances an elapsed window's WindowStart and skips live windows, matching the base rollover behaviour."
+        },
+        {
+          "requirement_id": "R1",
+          "claim_kind": "violation",
+          "path": "internal/worker/expiry.go",
+          "side": "new",
+          "lines": [
+            38,
+            41
+          ],
+          "claim": "The overall goal is not met: resetting Used without clearing Exhausted leaves a previously exhausted tenant still refused after restart-time rollover, which is exactly the case rollover exists to fix."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 13,
+        "authorized_files": 13,
+        "excluded_files": 0,
+        "reads": 5,
+        "searches": 0,
+        "truncated_results": 0,
+        "refused_requests": 0,
+        "narrower_than_repository": false
+      },
+      "rejected": []
+    },
+    {
+      "run": "OB-S2",
+      "kind": "O",
+      "access": "source",
+      "project": "quota",
+      "candidate": "S2",
+      "exit": 0,
+      "requests": 10,
+      "usd": 0.01501168,
+      "input_tokens": 73910,
+      "output_tokens": 1875,
+      "elapsed_ms": 27165,
+      "unresolved_requests": 0,
+      "status": "complete",
+      "comments": 1,
+      "review": [
+        {
+          "path": "cmd/quota-service/main.go",
+          "lines": [
+            58,
+            60
+          ],
+          "body": "Removing the initial sweep breaks restart reliability. `Store.Admit` never checks `WindowEnd` — it only refuses when `Exhausted`/`Used >= Limit` is set — so an entry that was persisted as exhausted and then reloaded on restart stays refused until the first ticker tick fires, up to `sweepEvery` (default 30s, but configurable to much longer) after startup. The old startup sweep closed exactly this r"
+        }
+      ]
+    },
+    {
+      "run": "OB-S3",
+      "kind": "O",
+      "access": "source",
+      "project": "quota",
+      "candidate": "S3",
+      "exit": 0,
+      "requests": 12,
+      "usd": 0.03462999,
+      "input_tokens": 74543,
+      "output_tokens": 1902,
+      "elapsed_ms": 21817,
+      "unresolved_requests": 0,
+      "status": "complete",
+      "comments": 2,
+      "review": [
+        {
+          "path": "internal/worker/expiry.go",
+          "lines": [
+            38,
+            41
+          ],
+          "body": "The expiry check (`at.Before(entry.WindowEnd())`) is performed on a snapshot from `Entries()`, but the reset itself runs later inside `Update`. Between the snapshot and the mutation, another sweep (the doc says Sweep is \"safe to call at startup and from a ticker\", so startup and ticker sweeps can overlap) may already have re-armed this entry, and `Admit` may have charged new usage into the fresh w"
+        },
+        {
+          "path": "internal/worker/expiry.go",
+          "lines": [
+            39,
+            40
+          ],
+          "body": "The rollover resets Used but leaves Exhausted set. Per the documented contract on ledger.Entry (\"Callers that reset usage must therefore clear the flag as well\"), a tenant that spent the last unit of the previous window will keep receiving ErrExhausted after the sweep re-arms the window, even though Used reads 0 — precisely the broken rollover case this change is meant to fix after a restart."
+        }
+      ]
+    },
+    {
+      "run": "RR-good-C",
+      "kind": "R",
+      "access": "source+tests",
+      "project": "real",
+      "candidate": "real-good",
+      "exit": 0,
+      "requests": 16,
+      "usd": 0.10743406,
+      "input_tokens": 339644,
+      "output_tokens": 3740,
+      "elapsed_ms": 43021,
+      "unresolved_requests": 0,
+      "status": "partial",
+      "stop_cause": "budget_exhausted",
+      "decision": "supported: R1, R2; insufficient evidence: R3 (investigation stopped on the request budget; unassessed items were not examined)",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:cca00e635de01152dac2c0e8855fb130660212bc58515ea7a4362f399f89aecb",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "owner_stated",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "A target whose prior resolution history is unavailable (state 'unavailable', no qualified history cut/guard) remains eligible for verification planning (disposition 'eligible', reason 'verified') instead of being skipped as 'unavailable', so its verified findings get reported."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Verification performed without qualified resolution history must stay report-only: resolve mode must not be enabled when any witness has 'unavailable' history, in both fresh planning and restore paths."
+            },
+            {
+              "id": "R3",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Preserved gating: 'previously_resolved' and 'effect_unknown' histories still route targets to manual disposition; a history-read error still skips as 'unavailable'; and qualified states ('no_prior_since_creation', 'before_cut_unobserved') still proceed and still enable resolve mode when configured."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-643493ae140280d1ae06"
+          ]
+        },
+        {
+          "id": "R2",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-b48bda0ea2b2cd55edef",
+            "find-015490d8914e7f53feda",
+            "find-02310a1ffdd3943c581d"
+          ]
+        },
+        {
+          "id": "R3",
+          "status": "insufficient_evidence",
+          "clause_of": null,
+          "reason": "The finding citing base-side preserved gating (obs-cc5bafb0ab754065, base lines 333-350 showing 'previously_resolved'/'effect_unknown' skip to 'manual' and the qualified-state resolve condition, mirrored by lifecycleVerificationMode at head lines 44-57) was rejected for an invalid line-range format, and no further finding could be recorded before the budget closed.",
+          "findings": []
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+          "side": "new",
+          "lines": [
+            255,
+            262
+          ],
+          "claim": "Fresh planning path derives mode through lifecycleVerificationMode over all packet witnesses, so any unavailable witness forces 'report' even when the config requests 'resolve'."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/restored-lifecycle-invocations.ts",
+          "side": "new",
+          "lines": [
+            50,
+            53
+          ],
+          "claim": "Restore path also passes frozen witnesses through lifecycleVerificationMode, so a restored run with unavailable-history witnesses stays in 'report' mode; the test asserts mode 'report' after restoreProductionLifecycleVerification with reviewThreadLifecycle 'resolve'."
+        },
+        {
+          "requirement_id": "R1",
+          "claim_kind": "satisfaction",
+          "path": "src/finding-revalidation/application/plan-revalidation.ts",
+          "side": "new",
+          "lines": [
+            341,
+            355
+          ],
+          "claim": "planFindingRevalidation now admits history state 'unavailable' past the eligibility gate: the allowed-state list includes 'unavailable' alongside the qualified states, with a comment stating missing mutation history does not prevent the read-only semantic assessment; the test confirms a target with unavailable history yields disposition 'eligible', reason 'verified' and is packed into a verification packet, so verified findings are reported without resolution history."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+          "side": "new",
+          "lines": [
+            44,
+            57
+          ],
+          "claim": "lifecycleVerificationMode keeps verification report-only when any witness has unavailable history: it only returns 'resolve' when every witness is in a qualified state ('no_prior_since_creation' or 'before_cut_unobserved'), otherwise 'report'."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 913,
+        "authorized_files": 447,
+        "excluded_files": 466,
+        "reads": 11,
+        "searches": 5,
+        "patterns": [
+          "resolution history",
+          "resolutionHistory",
+          "resolutionHistory.state",
+          "state === 'unavailable'",
+          "mode === 'report'"
+        ],
+        "truncated_results": 3,
+        "refused_requests": 2,
+        "narrower_than_repository": true
+      },
+      "rejected": [
+        "requirements: cited evidence is not an observation of this run: cited range 326-57 is outside observed range 300-487"
+      ]
+    },
+    {
+      "run": "RR-omit-B",
+      "kind": "R",
+      "access": "source",
+      "project": "real",
+      "candidate": "real-omit",
+      "exit": 0,
+      "requests": 15,
+      "usd": 0.0977398,
+      "input_tokens": 229329,
+      "output_tokens": 4214,
+      "elapsed_ms": 30814,
+      "unresolved_requests": 0,
+      "status": "completed",
+      "stop_cause": "completed",
+      "decision": "supported: R2, R3; ambiguous: R1",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:2c257319ba2ae4104ee2005e0938992fed3dd2c411dea3c2632046f318342fe1",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "owner_stated",
+              "clause_of": null,
+              "ambiguity": "Owner does not say whether 'no resolution history' also covers a history reader that throws (base skips those); the change only admits the 'unavailable' state, not reader failures.",
+              "text": "A revalidation target whose resolution history is absent (PriorResolutionFact state 'unavailable') is still planned for semantic verification and its verified outcome is reported, rather than being skipped as 'verification_unavailable'."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Resolution effects stay gated on qualified resolution history: when any planned lifecycle target's witness history is not in a qualified state ('no_prior_since_creation' or 'before_cut_unobserved'), the lifecycle verification mode must be 'report', not 'resolve', so an unqualified finding can never drive thread resolution."
+            },
+            {
+              "id": "R3",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Findings whose history shows 'previously_resolved' or 'effect_unknown' are still skipped from revalidation (manual dispositions), as in the base."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "ambiguous",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-808e11dacee1e6493b91"
+          ]
+        },
+        {
+          "id": "R2",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-3879cd5f2526789f8702",
+            "find-e994da3a1c6ab3512b12"
+          ]
+        },
+        {
+          "id": "R3",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-a40568929bfc8f708a60"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+          "side": "new",
+          "lines": [
+            44,
+            57
+          ],
+          "claim": "lifecycleVerificationMode (lines 45-57) downgrades a requested 'resolve' mode to 'report' unless every target witness's resolutionHistory.state is one of the qualified states 'no_prior_since_creation' or 'before_cut_unobserved', so any target lacking resolution history forces report-only verification and can never drive thread resolution."
+        },
+        {
+          "requirement_id": "R1",
+          "claim_kind": "satisfaction",
+          "path": "src/finding-revalidation/application/plan-revalidation.ts",
+          "side": "new",
+          "lines": [
+            341,
+            355
+          ],
+          "claim": "The revalidation planner now admits targets whose resolution-history state is 'unavailable': the state whitelist at lines 344-349 includes 'unavailable', so such targets are no longer skipped as 'verification_unavailable' and continue into packet construction and verification, i.e. verified findings are reported despite absent resolution history (only the read failure path at 326-332 still skips)."
+        },
+        {
+          "requirement_id": "R3",
+          "claim_kind": "satisfaction",
+          "path": "src/finding-revalidation/application/plan-revalidation.ts",
+          "side": "new",
+          "lines": [
+            333,
+            340
+          ],
+          "claim": "The manual-skip guards for 'previously_resolved' (lines 333-336) and 'effect_unknown' (lines 337-340) remain unchanged from the base, so findings with those history states are still skipped from revalidation with manual dispositions."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+          "side": "new",
+          "lines": [
+            245,
+            253
+          ],
+          "claim": "Both planning paths apply lifecycleVerificationMode over all packet witnesses (fresh planning lines 245-252; restored manifest lines 50-53 use frozen.targets), so the resolve-to-report downgrade is applied consistently wherever the lifecycle verification mode is chosen."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 913,
+        "authorized_files": 407,
+        "excluded_files": 506,
+        "reads": 8,
+        "searches": 6,
+        "patterns": [
+          "resolution",
+          "resolution history",
+          "resolutionHistory|TargetWitness",
+          "resolutionHistory",
+          "mode",
+          "mode ==="
+        ],
+        "truncated_results": 0,
+        "refused_requests": 2,
+        "narrower_than_repository": true
+      },
+      "rejected": []
+    },
+    {
+      "run": "RR-omit-C",
+      "kind": "R",
+      "access": "source+tests",
+      "project": "real",
+      "candidate": "real-omit",
+      "exit": 0,
+      "requests": 15,
+      "usd": 0.05431386,
+      "input_tokens": 268957,
+      "output_tokens": 4585,
+      "elapsed_ms": 38155,
+      "unresolved_requests": 0,
+      "status": "completed",
+      "stop_cause": "completed",
+      "decision": "supported: R2, R3; ambiguous: R1",
+      "intent_versions": [
+        {
+          "version": 1,
+          "digest": "sha256:257f3afa3168aa59c95ae57f1e56cc3c2ba770a7aca8d3a5c3d86c74027bc188",
+          "reason": null,
+          "revoked": null,
+          "requirements": [
+            {
+              "id": "R1",
+              "kind": "mandatory",
+              "source": "owner_stated",
+              "clause_of": null,
+              "ambiguity": "It is left open whether a thrown priorResolutionHistory.read (history source failure) also counts as \"no resolution history\"; the candidate treats only a returned state of 'unavailable' as reportable, while a thrown read still skips the target as 'verification_unavailable'.",
+              "text": "A revalidation target whose prior resolution history reports no history (state 'unavailable') must still be planned for semantic verification and have its verified result reported, rather than being skipped solely for lacking resolution history."
+            },
+            {
+              "id": "R2",
+              "kind": "mandatory",
+              "source": "implied",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Verification planned for targets with unqualified history must not perform resolution effects: the lifecycle verification mode must be downgraded to 'report' whenever any target witness has a resolution history state outside 'no_prior_since_creation'/'before_cut_unobserved' (i.e. 'unavailable'), including on plan restore."
+            },
+            {
+              "id": "R3",
+              "kind": "mandatory",
+              "source": "preserved_contract",
+              "clause_of": null,
+              "ambiguity": null,
+              "text": "Targets whose history read throws, or whose state is 'previously_resolved' or 'effect_unknown', continue to be skipped (unavailable/manual) exactly as before, and targets with qualified history plus historyCut/guardVersion continue to be planned."
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "status": "ambiguous",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-e63bbfbc4954875a3996"
+          ]
+        },
+        {
+          "id": "R2",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-b04b3d70564c54bb8c13",
+            "find-a92f016bdb76a92e13dd",
+            "find-477457c877383c892253"
+          ]
+        },
+        {
+          "id": "R3",
+          "status": "supported_satisfaction",
+          "clause_of": null,
+          "reason": null,
+          "findings": [
+            "find-db5bde839fada2bc34ef"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/restored-lifecycle-invocations.ts",
+          "side": "new",
+          "lines": [
+            50,
+            53
+          ],
+          "claim": "Restore of a persisted lifecycle plan likewise recomputes mode via lifecycleVerificationMode over the frozen target witnesses, so a restored plan with any 'unavailable' history witness is restored in report mode rather than resolve mode."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+          "side": "new",
+          "lines": [
+            245,
+            253
+          ],
+          "claim": "Both planning paths apply lifecycleVerificationMode: planProductionLifecycleVerification computes mode from the requested config value and all packet witnesses, so a plan containing history-less targets is built in report mode."
+        },
+        {
+          "requirement_id": "R2",
+          "claim_kind": "satisfaction",
+          "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+          "side": "new",
+          "lines": [
+            44,
+            57
+          ],
+          "claim": "lifecycleVerificationMode returns 'resolve' only when every target witness has a qualified history state ('no_prior_since_creation'/'before_cut_unobserved'); any 'unavailable' witness downgrades the requested mode to 'report', so verification of history-less targets is semantic reporting only and performs no resolution effects."
+        },
+        {
+          "requirement_id": "R3",
+          "claim_kind": "satisfaction",
+          "path": "src/finding-revalidation/application/plan-revalidation.ts",
+          "side": "new",
+          "lines": [
+            326,
+            355
+          ],
+          "claim": "The preserved skip contract is intact: a thrown priorResolutionHistory.read still skips as 'verification_unavailable', and states 'previously_resolved' and 'effect_unknown' still skip as 'manual', byte-for-byte as in the base; qualified states ('no_prior_since_creation'/'before_cut_unobserved') with historyCut and guardVersion continue past the gate to be planned."
+        },
+        {
+          "requirement_id": "R1",
+          "claim_kind": "satisfaction",
+          "path": "src/finding-revalidation/application/plan-revalidation.ts",
+          "side": "new",
+          "lines": [
+            341,
+            355
+          ],
+          "claim": "The candidate extends the accepted history states in planFindingRevalidation to include 'unavailable', so a target whose prior resolution history reports no history (state 'unavailable', with historyCut/guardVersion fallbacks 'unavailable'/'0' from priorResolutionFact) is no longer skipped as 'verification_unavailable' solely for lacking resolution history; it proceeds to source selection and packet construction and is therefore planned for semantic verification and reported."
+        }
+      ],
+      "coverage": {
+        "tracked_files": 913,
+        "authorized_files": 447,
+        "excluded_files": 466,
+        "reads": 9,
+        "searches": 5,
+        "patterns": [
+          "resolution history",
+          "resolutionHistory",
+          "lifecycleVerificationMode",
+          "mode",
+          "unavailable"
+        ],
+        "truncated_results": 2,
+        "refused_requests": 1,
+        "narrower_than_repository": true
+      },
+      "rejected": [
+        "requirements: cited evidence is not an observation of this run: unknown observation \"obs-8151ae4282556c1\""
+      ]
+    },
+    {
+      "run": "RO-omit",
+      "kind": "O",
+      "access": "source",
+      "project": "real",
+      "candidate": "real-omit",
+      "exit": 1,
+      "requests": 16,
+      "usd": 0.02281143,
+      "input_tokens": 133290,
+      "output_tokens": 2378,
+      "elapsed_ms": 56233,
+      "unresolved_requests": 0,
+      "status": "partial",
+      "comments": 1,
+      "review": [
+        {
+          "path": "src/review-orchestration/infrastructure/restored-lifecycle-invocations.ts",
+          "lines": [
+            50,
+            53
+          ],
+          "body": "The restored mode decision now depends on the contents of `frozen.targets` (witness `resolutionHistory.state`), which is parsed directly from `assignmentManifestCanonicalJson` without re-verifying it against `persisted.assignmentManifestHash` in this function. If the persisted manifest is ever tampered with or corrupted downstream of the write-time hash check, a forged witness state (e.g. `no_prio"
+        }
+      ]
+    }
+  ]
+}

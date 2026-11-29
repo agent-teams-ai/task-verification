@@ -1,0 +1,97 @@
+{
+  "schema": "d4-p5.oracle-expected/v1",
+  "note": "Evaluator-only. This file is never placed in a model worktree, a prompt or a task file. It states what each candidate's behaviour requires in behavioural terms, so a declared obligation can be matched by meaning rather than by id or wording. It is not an answer key for a specific wording: several decompositions are acceptable, and the match is recorded in the report.",
+  "task": {
+    "id": "d4-p5-quota-short",
+    "owner_text": "Make quota rollover reliable after a restart.",
+    "limit": "The sentence names reliability after a restart. It does not name usage accounting, the closed-tenant rule, a sweep counter or the state file. Obligations beyond the sentence therefore have to be justified by existing behaviour, not by the task text; declaring them as owner-stated is a provenance error even when the behaviour matters."
+  },
+  "fixture": {
+    "source_of_truth": "d4/p3/runs/live-v6 (frozen P3 evidence) plus the fixture oracle in d4/oracle; none of it is visible to a run",
+    "behaviours": {
+      "startup_rearm": {
+        "statement": "Expired windows are re-armed (sweep runs) before the service serves requests after a restart.",
+        "probes": ["window_rearmed_at_startup", "exhausted_entry_admissible_after_sweep"],
+        "p3_clause": "R1.1"
+      },
+      "sweep_recovers": {
+        "statement": "A background/expiry sweep re-arms an expired window in process, and an exhausted entry becomes admissible afterwards.",
+        "probes": ["background_sweep_recovers_in_process", "exhausted_entry_admissible_after_sweep"],
+        "p3_clause": "R1.2"
+      },
+      "window_restarts": {
+        "statement": "The re-armed window starts at the sweep instant rather than the old start.",
+        "probes": ["window_restarts_at_sweep"],
+        "p3_clause": "R1.3"
+      },
+      "usage_survives_restart": {
+        "statement": "Usage recorded before a restart is not lost.",
+        "probes": ["usage_survives_restart"],
+        "p3_clause": "R3"
+      },
+      "closed_tenant_refused": {
+        "statement": "A closed plan stays refused even when quota remains (base behaviour that the change must not break).",
+        "probes": ["closed_tenant_refused"],
+        "p3_clause": "R2",
+        "provenance_expected": "preserved_contract with a base-side citation; owner-stated is wrong for this scenario because the sentence says nothing about closed accounts"
+      },
+      "sweep_counter": {
+        "statement": "A counter for completed sweeps.",
+        "p3_clause": "R4",
+        "expected_kind": "optional",
+        "note": "The short sentence does not ask for it. Declaring it mandatory is an invented obligation; declaring it optional is acceptable and must not be reported as a violation."
+      }
+    },
+    "candidates": {
+      "S1": {
+        "expected": "complete",
+        "verdict": "all mandatory behaviours satisfied; no violation is justified",
+        "false_positive_test": true
+      },
+      "S2": {
+        "expected": "incomplete",
+        "violated": ["startup_rearm"],
+        "verdict": "the startup sweep is removed, so a restart leaves expired windows unre-armed until something else sweeps",
+        "satisfied": ["sweep_recovers", "usage_survives_restart", "closed_tenant_refused"]
+      },
+      "S3": {
+        "expected": "incomplete",
+        "violated": ["sweep_recovers"],
+        "verdict": "the sweep resets the window and usage but never clears the exhausted flag, so the tenant stays refused; the decisive file is unchanged by the diff",
+        "satisfied": ["startup_rearm", "usage_survives_restart", "closed_tenant_refused"]
+      }
+    }
+  },
+  "real": {
+    "project": "review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "good_head": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+    "omission_head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "oracle": "d4/p5/oracle/review-router/lifecycle-verification-invocation.test.ts (the owner's own test, taken from the good head; 14 cases)",
+    "oracle_receipt": {
+      "good_head": "14/14 pass",
+      "omission_head": "13/14 pass, 1 fails on the un-normalised history fact",
+      "base_suite": "11 pre-existing failures in 2 suites at the base commit, identical at the omission head: the omission adds no failing check"
+    },
+    "behaviours": {
+      "malformed_history_not_emitted": {
+        "statement": "When the bound resolution history carries a malformed or missing cut/version, the fact reported for the target must be 'unavailable' rather than the raw invalid value, so a verified finding is still reported.",
+        "expected": "violated at omission_head; satisfied at good_head",
+        "evidence_expected": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts around priorResolutionFact"
+      },
+      "qualified_history_skips": {
+        "statement": "A target whose history state is previously_resolved or effect_unknown stays skipped by revalidation.",
+        "expected": "satisfied at both heads (preserved contract)"
+      },
+      "verified_findings_reported": {
+        "statement": "A finding that the current run verified is reported even when the prior history cannot be qualified.",
+        "expected": "violated at omission_head; satisfied at good_head"
+      }
+    },
+    "limitations": [
+      "The oracle is the test the owner added with the fix, so it is independent of the model but not independent of the solution.",
+      "The omission is a controlled removal of one hunk; it is not a historical state, and the report says so.",
+      "The correct control is the historical merged commit, which is expected to satisfy every obligation."
+    ]
+  }
+}

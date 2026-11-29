@@ -1,0 +1,7 @@
+{
+  "id": "d4-p5-review-router-short",
+  "frozen_at": "2026-11-29T21:45:00Z",
+  "owner_text": "Report verified findings even when there is no resolution history.",
+  "candidate_repository": "review-router",
+  "note": "The owner's own description of the task, taken from the commit that closed it. The pull-request body, the reviewer discussion and the solution are not part of the model-visible input; the base revision and its tests are."
+}
