@@ -17,7 +17,7 @@ Everything here is model-free: no provider, no credential, no network.
 | `candidates/*.patch` + `match.json` | the deterministic commit recipe for the base and the four candidates |
 | `tasks/quota-rollover.json` | frozen owner text, requirement set, provenance and ambiguity |
 | `oracle/` | black-box behavioural oracle (separate module, no fixture imports) |
-| `oracle/variants.json` | evaluator-only candidate → expected-requirement mapping |
+| `oracle/variants.json` | evaluator-only contract: candidate → expected requirements, the frozen owner task every result is bound to, the required ordinary project check, and the clause → oracle-observation bindings |
 | `receipts/` | committed receipts: oracle, isolation, comparison |
 | `tools/materialize.sh` | replays the commit recipe and refuses a drifted identity |
 | `tools/check-isolation.sh` | proves no evaluator material is visible in a candidate |

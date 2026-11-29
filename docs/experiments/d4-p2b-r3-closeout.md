@@ -101,7 +101,7 @@ its three known Windows-only failures (`internal/diff`, `internal/llm`,
 | --- | --- | --- | --- |
 | S1 | `edca0d56` → `805d737a` | satisfied | independently qualified correct control |
 | S2 | `edca0d56` → `408c7357` | violated `R1.1` | missing startup recovery |
-| S3 | `edca0d56` → `0e1a76cd` | violated `R1.1`… | cross-component defect; satisfaction has startup-wiring evidence (`cmd/quota-service/main.go`) |
+| S3 | `edca0d56` → `0e1a76cd` | violated `R1.2` | cross-component defect; `R1.1` stays supported with startup-wiring evidence (`cmd/quota-service/main.go`), and `R1.2` is the violation the decisive source in `internal/ledger/store.go` demonstrates |
 | S7 | `89272386` → `5521aa72` | violated `R1.2` | multi-commit discovery, published source |
 
 Probes: same-process sweep recovery holds for S1 and S2 and fails for S3 and S7;
@@ -168,6 +168,11 @@ whether the account exposes `gpt-5.2` must be confirmed before spending.
 | Requirements total | $3.03 | estimate |
 | Comparator | 3 ordinary OCR reviews, ~120k in / 6k out → $0.30 | estimate |
 | Proposed ceiling | **$4.00** for both | authorization |
+
+These planning figures are superseded by `d4-p3-execution-card.md`, which covers all
+six runs, prices the real model and states which controls the two paths can actually
+enforce. The $4.00 ceiling was never approved and does not appear in the replacement
+card.
 
 Cache is not assumed: every request carries a fresh candidate diff and owner
 text, so cached-input pricing would only lower the bill. Reasoning tokens are
