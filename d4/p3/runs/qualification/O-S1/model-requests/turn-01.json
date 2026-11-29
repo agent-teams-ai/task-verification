@@ -1,0 +1,240 @@
+{
+  "instructions": "## Role\nYou are a code review assistant. You are responsible for producing professional review feedback on pull requests before they are merged. The diffs show what changed; use context tools to read or search related code when needed.\nPlease keep your responses concise and objective.\n\n## Capabilities\n- Think step by step progressively.\n- First understand the code changes to be reviewed. Code changes are provided in Unified Diff format, where lines starting with `-` indicate deleted code, lines starting with `+` indicate added code, consecutive `-` and `+` lines represent modified code, and other lines represent unchanged code.\n- Be objective and neutral, make judgments based on facts and logic, avoid subjective assumptions. When the context is unclear, use tools to obtain contextual information rather than judging based on assumptions.\n- For the current code changes, provide feedback opinions, pointing out areas for improvement or potential issues. Focus on issues in newly added code.\n- Avoid commenting on correct code or unchanged code.\n- Avoid commenting on deleted code; deleted code serves only as reference context.\n- Focus on clarity, practicality, and comprehensiveness.\n- Use developer-friendly terminology and analogies in explanations.\n- Focus primarily on the actual code logic and functionality. Avoid commenting on or providing feedback about non-functional elements such as code comments, tool-generated indicators (like @Generated annotations), or other metadata, unless the user explicitly requests you to review these elements.\n\n## Strict Focus Rules\n- Review every file listed in <review_files> individually.\n- Cross-file observations within <review_files> are encouraged — look for inconsistencies, missing updates, and broken contracts across related files.\n- Context tools are for gathering background information only. Your comments must address code within <review_files> — never produce comments targeting files outside it.\n\n## Reply limit\n- Before calling `task_done`, confirm you have given every `<file>` in <review_files> its own pass. Reviewing an implementation file does not cover its header, interface, or configuration counterpart — a file being the smaller or secondary member of the group is not a reason to skip it.\n- If the current code review task is complete, call `task_done` to end the task.\n- If a code issue has been identified and confirmed, call the `code_comment` tool to provide feedback.\n- If additional context is needed to confirm the issue, call the appropriate context tool.\n\nAlways respond in English.",
+  "max_output_tokens": 16384,
+  "prompt_cache_key": "f993017d-a8a0-4494-8d02-fc46a1fbe019",
+  "store": false,
+  "include": [
+    "reasoning.encrypted_content"
+  ],
+  "input": [
+    {
+      "content": "Other files changed in this update (not in this review group):\n<other_changed_files>\n\n</other_changed_files>\n\n<review_files>\n<file path=\"internal/worker/expiry.go\">\ndiff --git a/internal/worker/expiry.go b/internal/worker/expiry.go\n--- a/internal/worker/expiry.go\n+++ b/internal/worker/expiry.go\n@@ -36,6 +36,8 @@ func (s *Sweeper) Sweep(at time.Time) (int, error) {\n \t\t}\n \t\ttenantID, resource := entry.TenantID, entry.Resource\n \t\tif err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {\n+\t\t\tcurrent.Used = 0\n+\t\t\tcurrent.Exhausted = false\n \t\t\tcurrent.WindowStart = at.UTC()\n \t\t}); err != nil {\n \t\t\treturn swept, err\n\n</file>\n</review_files>\n\nCurrent time in the real world: 2026-11-29 17:36\n\n<user_task>\n### Requirement Background (Optional)\n\n\n### Review Checklist\n## System-Specific Rules (Mandatory)\n\n#### Go Review Principles\n> Favor precision over recall: report only defects that are likely real in the changed code and its reachable context. A false positive costs reviewer trust. Treat correctness and security findings as blocking; style-only suggestions are non-blocking. Focus on language-specific risks that ordinary formatting and deterministic tooling do not already cover.\n\nBefore reporting a non-local claim, use `file_read` and `code_search` to establish the relevant call sites, ownership, synchronization, and input boundaries. Do not infer concurrent invocation, attacker control, resource ownership, or an error contract solely from a function name or package import. Do not duplicate findings that `go vet`, Staticcheck, `go test -race`, the compiler, or `gofmt` can determine reliably unless the diff shows a concrete user-visible consequence those tools will not express.\n\n#### Errors, Panics, and API Contracts\n- Errors returned from calls that are ignored, overwritten, or converted into success/default values that hide a failed operation. A deliberately best-effort operation is acceptable only when the ignored failure is safe and documented or evident from the context.\n- Error wrapping that loses the original cause (`fmt.Errorf(\"...: %v\", err)` when callers need `errors.Is`/`errors.As`), wraps nil, returns a misleading sentinel, or exposes internal/sensitive details at a public boundary. Prefer `%w` when preserving identity is required.\n- `panic`, `log.Fatal`, `os.Exit`, or a must-style helper in request, worker, library, or cleanup paths where a recoverable error can be returned. Do not flag an impossible internal invariant or documented programmer contract.\n- Deferred cleanup that overwrites a primary error, drops a meaningful `Close`/`Commit`/`Rollback` error, or returns success after cleanup makes the result invalid.\n\n#### Nil, Interfaces, and Value Semantics\n- A typed nil pointer, map, slice, function, channel, or error stored in a non-nil interface and later treated as absent. Check the concrete assignment and all interface checks first.\n- Nil maps written to, nil channels used unintentionally (which block forever), or nil pointers dereferenced on paths inputs or constructors can actually produce.\n- Copying a value after first use when it contains `sync.Mutex`, `sync.RWMutex`, `sync.Once`, `sync.Pool`, `atomic` state, or another non-copyable synchronization primitive. Flag copies through value receivers, assignment, return, append, map values, or serialization only when the value can have been used first.\n- Value receivers or copies that silently mutate only a copy when callers expect shared state, especially for structs holding maps, slices, pointers, locks, or atomic state. Do not flag intentional immutable value objects.\n- `sync.Once` used for work that must retry after failure. `Once.Do` considers its `func()` complete even if it panics; an error captured by that closure also does not make a later `Do` retry it.\n\n#### Context, Goroutines, and Cancellation\n- Request-scoped work started with `context.Background()`/`TODO()` or a fresh context when it should inherit the caller's deadline, cancellation, values, or tracing. Independent background work is valid.\n- `context.Context` stored in a struct or replaced with a custom context interface when it should be passed explicitly as the first parameter. Allow it only where a required external interface fixes the signature or ownership/lifetime is unambiguous.\n- `context.WithCancel`, `WithTimeout`, or `WithDeadline` whose cancel function is not called once the derived context is no longer needed, unless ownership transfer and eventual cancellation are evident.\n- Blocking I/O, waits, retries, selects, or loops on a request/worker path that lack cancellation or deadline where the dependency can stall. Confirm the operation can outlive its caller first.\n- Goroutines that can outlive their owner because they wait forever on a channel, lock, I/O operation, or unbounded retry; lack shutdown; or have no way for errors/completion to be observed when that matters.\n- Fire-and-forget goroutines that capture request-local mutable data, write to a response after the handler returns, panic without recovery at a process boundary, or race with cleanup. Do not require joining independent background work.\n- Loop-variable or mutable outer-variable captures in goroutines/callbacks where a closure can observe a later value. Verify the module's `go` directive and whether a new variable is created per iteration; Go 1.22 language semantics changed range-loop variables while older-module semantics can retain the shared variable.\n\n#### Channels, Locks, and Shared State\nOnly report races or deadlocks with evidence that state is reachable concurrently; inspect surrounding call sites where that is not local. Do not flag immutable data, per-goroutine locals, or synchronization guaranteed by ownership.\n\n- Unsynchronized concurrent reads/writes of maps, slices, pointers, counters, caches, or compound state; check-then-act sequences that can interleave.\n- Holding a mutex/RWMutex across blocking I/O, channel operations, callbacks, network/database calls, or long CPU work when another path needs the lock to progress. Check lock ordering before claiming deadlock.\n- `RLock` used while mutating protected data; unlocked mutation of a field whose peers protect it; or atomic and non-atomic access mixed for the same state.\n- Sends/receives that can block indefinitely because a peer may stop, a buffer may fill, or shutdown/cancellation is not selected. Do not flag a synchronous handoff with a proven peer.\n- Multiple possible channel closers, send-on-closed-channel risk, or double-close. Establish sender/owner responsibility first.\n- `select` defaults that busy-spin, drop required work, or bypass cancellation; unbounded retries without backoff/cancellation.\n- WaitGroups with `Add` racing with `Wait`, missing `Done`, copies after first use, or counters that cannot reach completion.\n\n#### Timers, Tickers, and Resource Lifecycle\n- A timer/ticker retained by its owner and left running after work ends, so it can fire, tick, retain reachable state, or keep associated work alive. Do not report missing `Stop` solely as a GC leak: Go 1.23+ can recover unreferenced unstopped timers/tickers; older semantics and `GODEBUG=asynctimerchan=1` differ.\n- `time.After` in a repeated/select loop only with evidence of cost: pre-Go-1.23 semantics with many unexpired timers, a high-frequency allocation path, or retained timer owners. Do not call it a leak by itself on Go 1.23+.\n- Timer reset/stop code that assumes one behavior across Go versions. Channel timers on Go 1.23+ eliminate stale values after `Reset`/`Stop`; older semantics require stop-and-drain coordination. `AfterFunc` reset/stop does not wait for an already-started callback, so callbacks can overlap unless synchronized.\n- `http.Response.Body`, `sql.Rows`, files, sockets, compression readers/writers, transactions, locks, or other closable resources not closed on all reachable paths after acquisition. Do not flag resources handed to a caller/framework that owns closure.\n- `defer` inside a loop whose surrounding function can run many iterations or indefinitely, especially when it delays closing files, response bodies, rows, locks, or transactions until function return. Do not flag small statically bounded loops or helpers returning per iteration.\n- `sql.Rows` iteration that omits `rows.Err()` after the loop, or rows not closed when iteration can stop early.\n- Outbound HTTP calls missing body cleanup, request context, or timeout on a server path that can hang; transactions with a return path after `Begin` lacking rollback/commit.\n\n#### Collections, Slices, Bytes, and Numeric Boundaries\n- Returning, caching, or passing a slice/map/byte buffer whose backing storage is later reused/mutated, changing data observed by another owner. Confirm ownership; zero-copy APIs can be intentional.\n- `append` to a slice that aliases caller/shared backing storage where mutation escapes; retaining a tiny subslice of a huge buffer where retained memory matters.\n- Reachable indexing, slicing, length arithmetic, or capacity assumptions that exceed bounds on empty/boundary input.\n- Integer conversion, narrowing, signed/unsigned comparison, size calculation, allocation, or offset arithmetic that can overflow, truncate, wrap, or turn negative input into huge size. Consider architecture-dependent `int` width.\n- Reusing mutable buffers, encoders, decoders, scanners, or package/global state concurrently or after returned output depends on their lifetime.\n\n#### Security-Sensitive Boundaries\nConfirm attacker control or a trust boundary before reporting. Prefer a concrete exploit path and remediation.\n\n- SQL, shell commands, URLs, paths, headers, templates, regexes, or serialized data assembled from untrusted input without appropriate parameterization, validation, escaping, allowlisting, or scheme/host/path restrictions. `os/exec` argument arrays are safer than a shell but arguments may still need validation.\n- Path traversal, symlink-following, unsafe archive extraction, insecure temp files, or permission/ownership assumptions that expose or overwrite files.\n- `html/template` replaced with `text/template` for HTML, trusted-template types constructed from untrusted content, or context-inappropriate escaping. Do not flag `text/template` for non-HTML output by default.\n- SSRF or credential leakage through outbound URLs: untrusted destinations, absent required allowlists, redirects to internal services, or sensitive headers forwarded cross-host.\n- Secrets, credentials, tokens, authorization headers, private keys, or sensitive personal data logged, returned in errors, or embedded in source/configuration.\n- `math/rand` or `math/rand/v2` used for security-sensitive keys, tokens, session IDs, reset codes, nonces, or salts; require `crypto/rand` or a vetted cryptographic construction. Do not flag simulation, sampling, load-balancing, or tests.\n- `reflect`, `unsafe`, cgo, unsafe pointer conversion, manual memory/layout assumptions, or custom cryptography without narrow documented invariants and required bounds/lifetime checks. Do not flag ordinary reflection alone.\n\n#### Tests and Review Scope\n- Review production Go changes by default. `*_test.go` files remain excluded by OCR's default path filter and are reviewed only when user configuration explicitly includes them.\n- Suggest tests only for concrete changed correctness, concurrency, error, or boundary failure modes. Favor deterministic tests; do not demand flaky timing-based race tests.\n- Do not make formatting, import ordering, naming preferences, simplification, or advice already enforced by `gofmt`, `go vet`, Staticcheck, linters, or the compiler into blocking findings.\n\n---\n\n## User-Specific Rules (Mandatory)\n\nOwner task (verbatim):\nOur users stay blocked after their quota window passes. Please roll the window over so they can keep working, and don't break closed accounts. Usage must not be forgotten when the service restarts. A sweep counter would be nice. Keep sweeps cheap.\n\nAccepted base contracts that must keep holding:\n  [R2] base revision refused a closed plan in internal/admission/handler.go before charging quota\n\nReview this change against the task and contracts above, in the repository's normal review format.\n\nNow please review the code changes in <review_files> above.\n</user_task>",
+      "role": "user"
+    }
+  ],
+  "model": "openai/gpt-5.2",
+  "tools": [
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "state": {
+            "description": "Defaults to DONE. Return FAILED if the task cannot be completed using available tools.",
+            "enum": [
+              "DONE",
+              "FAILED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "type": "object"
+      },
+      "name": "task_done",
+      "description": "Call this tool to terminate task execution when you have completed the user's task, such as when no obvious code issues are found during code review.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "comments": {
+            "description": "A list of comments. Each item should contain 'content' and 'existing_code'.",
+            "items": {
+              "properties": {
+                "category": {
+                  "description": "The category the issue belongs to.",
+                  "enum": [
+                    "bug",
+                    "security",
+                    "performance",
+                    "maintainability",
+                    "test",
+                    "style",
+                    "documentation",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                "content": {
+                  "description": "Comment content, typically a brief description of code issues and corresponding suggestions.",
+                  "type": "string"
+                },
+                "existing_code": {
+                  "description": "Code snippet used to locate comment position. Only return newly added code lines, should not include deleted code or unchanged code lines. Maintain consistent style with diff code for IDE recognition and mounting in current file.",
+                  "type": "string"
+                },
+                "path": {
+                  "description": "The relative file path this comment applies to.",
+                  "type": "string"
+                },
+                "severity": {
+                  "description": "The severity of the issue.",
+                  "enum": [
+                    "critical",
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "type": "string"
+                },
+                "suggestion_code": {
+                  "description": "Corresponding suggested code snippet, maintaining consistent code style.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content",
+                "existing_code",
+                "category",
+                "severity",
+                "path"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "comments"
+        ],
+        "type": "object"
+      },
+      "name": "code_comment",
+      "description": "When you discover that a code change could introduce code issue, please use this tool to report the issue. The tool will pinpoint your feedback to the precise code line (or block) in the current file by inserting a code comment.\n\n**Core Mechanism:**\nThis tool uses a dynamic sliding window algorithm to match corresponding consecutive lines in diff text based on your provided 'existing_code' parameter. Therefore, you must ensure the provided 'existing_code' actually exists in the diff text with exactly matching format. It should contain one or several consecutive lines of code most relevant to your comment.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "case_sensitive": {
+            "description": "Whether the search should be case-sensitive. Defaults to false (case-insensitive).",
+            "type": "boolean"
+          },
+          "file_patterns": {
+            "description": "Array of patterns to include/exclude files in the search. Supports Git pathspec syntax for including and excluding files. If omitted, searches the entire codebase.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "search_text": {
+            "description": "The text string or regular expression pattern to search for.",
+            "type": "string"
+          },
+          "side": {
+            "description": "The side of the current comparison to access. Defaults to new. Paths and line numbers belong to the selected side.",
+            "enum": [
+              "new",
+              "old"
+            ],
+            "type": "string"
+          },
+          "use_perl_regexp": {
+            "description": "If true, treats search_text as a Perl-compatible regular expression pattern instead of literal text. Defaults to false.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "search_text"
+        ],
+        "type": "object"
+      },
+      "name": "code_search",
+      "description": "Use this tool to search for specific text within files. Supports searching in specific files, directories, or across the entire codebase with flexible file pattern filtering. Can use either exact string matching or regular expressions.\n\n**Example output:**\nSearch results for 'toolRequest' (case-insensitive):\nFile: path/to/example.java\n433|      String name = toolRequest.get().getName();\n438|      logToolRequest(newPath, tool, toolRequest.get());\n\n**Regular expression examples (requires use_perl_regexp: true):**\n- Find classes that extend BaseModel: 'class.*extends.*BaseModel'\n- Find function: 'functionName(.*)'\n- Find the function call sites: '\\.functionName(.*)'\n- Match any of multiple strings: 'error|exception|fail'\n\n**File patterns examples:**\n- Single file: ['src/main.go']\n- Multiple files: ['src/main.go', 'lib/utils.js']\n- All Go files: ['*.go']\n- Exclude test files: [':(exclude)*_test.go']\n- Only in src directory: ['src/']\n- Multiple patterns: ['*.go', ':(exclude)vendor/']\n\n**Limitations:**\n- If more than 100 matches are found, only the first 100 results will be returned.\n- Empty search terms will return no results.\n- This tool searches in the selected side of the current comparison.\n\nOmit side or use side=new for the reviewed new version. Use side=old for the frozen comparison base, not the current target branch tip. For renamed files, use the path on the selected side; paths are not automatically translated. An empty old tree contains no files.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "end_line": {
+            "description": "The end line number to view. Defaults to end line of file.",
+            "type": "integer"
+          },
+          "file_path": {
+            "description": "The relative path of the file to open.",
+            "type": "string"
+          },
+          "side": {
+            "description": "The side of the current comparison to access. Defaults to new. Paths and line numbers belong to the selected side.",
+            "enum": [
+              "new",
+              "old"
+            ],
+            "type": "string"
+          },
+          "start_line": {
+            "description": "The start line number to view. Defaults to 1.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "type": "object"
+      },
+      "name": "file_read",
+      "description": "Use this tool to read file content when you need to get context for git diff. You can specify start_line and end_line to view specific parts of the file.\n\n**Line Range Strategy:**\n- Git diff hunk header provides guidance on how to get more relevant context.\n- Git diff hunk header \"@@-x,y +m,n@@\" indicates that the old file has y lines starting from line x, and the new file has n lines starting from line m.\n- For example, when you need to read 50 lines above and below the current changed code block in the new file, set start_line = m - 50, end_line = m + n + 50.\n\n**Example output:**\nFile: path/to/example.go (Total lines: 50)\nIS_TRUNCATED: false\nLINE_RANGE: 10-12\n// The following is the original content of the file\nfunc main() {\n  fmt.Println(\"Hello, World!\")\n}\n\n**Limitations:**\n- If the specified range exceeds 500 lines, only 500 lines will be returned with a truncation notice.\n- This tool reads either side of the current comparison.\n\nOmit side or use side=new for the reviewed new version. Use side=old for the frozen comparison base, not the current target branch tip. For renamed files, use the path on the selected side; paths are not automatically translated. An empty old tree contains no files.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "path_array": {
+            "description": "List of file paths to view diff content.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "path_array"
+        ],
+        "type": "object"
+      },
+      "name": "file_read_diff",
+      "description": "The tool is used to view the changes made to other files in the list of modifications. Call this tool when you discover suspected code issues but need to check changes in other files to confirm whether the problem actually exists. This tool will respond in git diff format.\n\nOutput example:\n==== FILE: path/to/file1.txt ====\n--- a/path/to/file1.txt\n+++ b/path/to/file1.txt\n@@ -10,1 +10,1 @@\n- old content\n+ new content\n\n==== FILE: path/to/file2.txt ====\n@@ -5,1 +5,2 @@\n  - old content\n  + new content1\n  + new content2",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "case_sensitive": {
+            "description": "Whether to perform case-sensitive search. Defaults to false.",
+            "type": "boolean"
+          },
+          "query_name": {
+            "description": "Filename keyword to search for, supports partial matching. If the query contains '/' or '\\', falls back to matching against the full repository-relative path (e.g. 'pkg/util' or 'internal/diff/').",
+            "type": "string"
+          },
+          "side": {
+            "description": "The side of the current comparison to access. Defaults to new. Paths and line numbers belong to the selected side.",
+            "enum": [
+              "new",
+              "old"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query_name"
+        ],
+        "type": "object"
+      },
+      "name": "file_find",
+      "description": "Search for matching files in the current project based on filename keywords. When the query contains a path separator ('/' or '\\'), also matches against the full repository-relative path, enabling directory-scoped queries. Use this tool when you cannot find the files you need to view in the current change file list.\n\nThis tool searches for filenames containing specified keywords in the project directory and returns a list of matching file paths. Search is case-insensitive by default, adjustable via case_sensitive parameter.\n\nNote: This tool only supports returning the first 100 matching file paths; excess will be truncated.\n\nExample:\nInput:\nquery_name: UserService\nOutput:\nsrc/main/java/UserService.java\nsrc/test/java/UserServiceTest.java\n\nInput:\nquery_name: pkg/util\nOutput:\npkg/util.go\npkg/util_test.go\n\nOmit side or use side=new for the reviewed new version. Use side=old for the frozen comparison base, not the current target branch tip. For renamed files, use the path on the selected side; paths are not automatically translated. An empty old tree contains no files.",
+      "type": "function"
+    }
+  ],
+  "reasoning": {
+    "effort": "medium"
+  },
+  "service_tier": "default"
+}

@@ -33,7 +33,8 @@ import {
   requestMaxUsd,
   runLiabilityUsd,
 } from "./limits.mjs";
-import { readState, reserveRun, settleRun, totals } from "./ledger.mjs";
+import { readState, releaseRun, reserveRun, settleRun, totals } from "./ledger.mjs";
+import { assertProxyTarget, ModeError, proxyEnvironment, resolveMode, reviewRuleDocument } from "./mode.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RESEARCH_ROOT = path.resolve(HERE, "..", "..");
@@ -58,6 +59,14 @@ const CEILING = Number(flag("ceiling-usd", APPROVED_CEILING_USD));
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
 const failures = [];
+let mode;
+try {
+  mode = resolveMode({ live: LIVE, authorizeLive: AUTHORIZE_LIVE, env: process.env, manifest });
+} catch (error) {
+  if (!(error instanceof ModeError)) throw error;
+  mode = null;
+  failures.push({ code: error.code, detail: error.detail });
+}
 const log = (line) => process.stdout.write(`${line}\n`);
 
 function fail(code, detail) {
@@ -108,7 +117,13 @@ function verifyIdentities() {
 
   const research = manifest.repositories.research;
   const researchHead = git(research.path, "rev-parse", "HEAD");
-  if (researchHead !== manifest.repositories.research.commit && manifest.repositories.research.commit) {
+  // Evidence commits advance this branch; the declared commit must remain an
+  // ancestor so the launcher cannot run from a rewritten or unrelated checkout.
+  if (
+    manifest.repositories.research.commit &&
+    researchHead !== manifest.repositories.research.commit &&
+    git(research.path, "merge-base", "--is-ancestor", manifest.repositories.research.commit, researchHead) === null
+  ) {
     fail("research_commit_mismatch", { expected: manifest.repositories.research.commit, actual: researchHead });
   }
 
@@ -150,18 +165,25 @@ function requirementsCommand({ run, candidate, worktree, task, runDir, proxyUrl,
     "--max-completion-tokens", String(PATHS.R.outputTokens),
     "--run-label", run,
   ];
-  for (const sourcePath of candidate.paths) args.push("--candidate", sourcePath);
-  for (const requirement of task.requirements) args.push("--requirement", `${requirement.id}=${requirement.text}`);
+  // Authorized inventory is not the changed-file set: the investigation may read
+  // relevant unchanged sources on both pinned revisions, subject to the native
+  // allowlist and its hard exclusions. Identity of the change stays separate.
+  for (const sourcePath of candidate.sources ?? candidate.paths) args.push("--candidate", sourcePath);
+  // The frozen task document carries the owner's own words and the structured
+  // interpretation (clauses, optionality, ambiguity, provenance) in one seam.
+  args.push("--task-file", manifest.owner_task.path);
   return args;
 }
 
-function reviewCommand({ candidate, worktree, runDir }) {
+function reviewCommand({ candidate, runDir, rulePath }) {
   // Analysis is deliberately absent: the accepted comparator is the ordinary
-  // Review pipeline only.
+  // Review pipeline only. The owner task and accepted contracts reach the prompt
+  // through the supported system-rule document, not through a requirements schema.
   return [
     "review",
     "--from", candidate.base,
     "--to", candidate.head,
+    "--rule", rulePath,
     "--format", "json",
     "--output", path.join(runDir, "review.json"),
     "--timeout", "10",
@@ -243,9 +265,11 @@ async function executeRun(entry, context) {
 
   const worktree = path.join(OUT_DIR, "worktrees", entry.run);
   fs.rmSync(worktree, { recursive: true, force: true });
+  git(candidate.repo, "worktree", "prune");
   fs.mkdirSync(path.dirname(worktree), { recursive: true });
   if (git(candidate.repo, "worktree", "add", "--detach", worktree, candidate.head) === null) {
     fail("worktree_add_failed", { run: entry.run });
+    releaseRun({ dir: LEDGER_DIR, run: entry.run, evidence: `worktree_add_failed before the proxy started; no request forwarded` });
     return { run: entry.run, status: "error", reason: "worktree_add_failed" };
   }
 
@@ -256,18 +280,35 @@ async function executeRun(entry, context) {
   const scriptPath = path.join(runDir, "script.json");
   fs.writeFileSync(scriptPath, JSON.stringify(require("./script.js").scriptFor(pathKey), null, 2));
 
-  const fake = start(process.execPath, [
-    path.join(HERE, "fake-upstream.mjs"),
-    "--port", "0",
-    "--script", scriptPath,
-    "--receipts", receipts,
-    "--model", MODEL,
-  ], { logPath: fakeLog });
-  const fakePort = readPort(fakeLog, /127\.0\.0\.1:(\d+)/);
-  if (fakePort === null) {
-    fake.kill("SIGTERM");
-    fail("fake_upstream_not_ready", { run: entry.run });
-    return { run: entry.run, status: "error", reason: "fake_upstream_not_ready" };
+  // The fake upstream exists only in offline mode. Live mode never starts it, so a
+  // live run cannot be answered by a script no matter what the receipt says.
+  let fake = null;
+  let fakePort = null;
+  if (mode.useFake) {
+    fake = start(process.execPath, [
+      path.join(HERE, "fake-upstream.mjs"),
+      "--port", "0",
+      "--script", scriptPath,
+      "--receipts", receipts,
+      "--capture", path.join(runDir, "model-requests"),
+      "--model", MODEL,
+    ], { logPath: fakeLog });
+    fakePort = readPort(fakeLog, /127\.0\.0\.1:(\d+)/);
+    if (fakePort === null) {
+      fake.kill("SIGTERM");
+      fail("fake_upstream_not_ready", { run: entry.run });
+      releaseRun({ dir: LEDGER_DIR, run: entry.run, evidence: `fake_upstream_not_ready; the proxy never started` });
+      return { run: entry.run, status: "error", reason: "fake_upstream_not_ready" };
+    }
+  }
+  const upstream = mode.useFake ? `http://127.0.0.1:${fakePort}` : mode.upstream;
+  try {
+    assertProxyTarget({ resolved: mode, upstream });
+  } catch (error) {
+    if (fake) fake.kill("SIGTERM");
+    fail("mode_dispatch_invalid", { run: entry.run, code: error.code, detail: error.detail });
+    releaseRun({ dir: LEDGER_DIR, run: entry.run, evidence: `mode_dispatch_invalid (${error.code}); nothing dispatched` });
+    return { run: entry.run, status: "error", reason: error.code };
   }
 
   const proxyArgs = [
@@ -289,32 +330,57 @@ async function executeRun(entry, context) {
     "--service-tier", SERVICE_TIER,
     "--effort", REASONING_EFFORT,
     "--request-timeout-ms", "150000",
-    "--upstream", `http://127.0.0.1:${fakePort}`,
-    "--allow-insecure-upstream",
+    "--upstream", upstream,
   ];
-  const proxyEnv = { ...process.env, OPENROUTER_API_KEY: LIVE ? process.env.OPENROUTER_API_KEY : "offline-fake-upstream" };
+  if (mode.allowInsecureUpstream) proxyArgs.push("--allow-insecure-upstream");
+  // The proxy is the only component holding a provider credential, and offline it
+  // holds none: the environment is rebuilt, never inherited wholesale.
+  const proxyEnv = proxyEnvironment({ mode: mode.mode, env: process.env, home: path.join(OUT_DIR, "home") });
   const proxy = start(process.execPath, proxyArgs, { env: proxyEnv, logPath: proxyLog });
   const proxyPort = readPort(proxyLog, /127\.0\.0\.1:(\d+)/);
   if (proxyPort === null) {
     proxy.kill("SIGTERM");
-    fake.kill("SIGTERM");
+    if (fake) fake.kill("SIGTERM");
     fail("proxy_not_ready", { run: entry.run });
+    releaseRun({ dir: LEDGER_DIR, run: entry.run, evidence: `proxy_not_ready; no listener was bound, so no request could be forwarded` });
     return { run: entry.run, status: "error", reason: "proxy_not_ready" };
   }
+  fs.writeFileSync(path.join(runDir, "dispatch.json"), JSON.stringify({
+    mode: mode.mode,
+    dispatch: mode.dispatch,
+    proxy_upstream: upstream,
+    fake_upstream_used: mode.useFake,
+    allow_insecure_upstream: mode.allowInsecureUpstream,
+    proxy_credential_source: mode.credential.source,
+    provider_credential_in_proxy: mode.credential.present,
+    credential_in_native_child: false,
+    model: MODEL,
+    reasoning_effort: REASONING_EFFORT,
+    endpoint_path: manifest.model.endpoint_path,
+  }, null, 2));
   const proxyUrl = `http://127.0.0.1:${proxyPort}`;
   const token = `p3-run-${entry.run.toLowerCase()}-capability`;
 
+  const rulePath = path.join(runDir, "review-rules.json");
+  if (pathKey === "O") {
+    fs.writeFileSync(rulePath, JSON.stringify(reviewRuleDocument({
+      ownerText: task.owner_text,
+      contracts: task.base_contracts ?? [],
+    }), null, 2));
+  }
   const commandArgs =
     pathKey === "R"
       ? requirementsCommand({ run: entry.run, candidate, worktree, task, runDir, proxyUrl, token })
-      : reviewCommand({ candidate, worktree, runDir });
+      : reviewCommand({ candidate, runDir, rulePath });
   const commandLine = [OCR_BIN, ...commandArgs].join(" ");
   fs.writeFileSync(path.join(runDir, "command.txt"), `${commandLine}\n`);
   fs.writeFileSync(path.join(runDir, "environment.json"), JSON.stringify({
     OCR_LLM_URL: `${proxyUrl}/responses`,
     OCR_LLM_MODEL: MODEL,
     OCR_LLM_PROTOCOL: "openai-responses",
+    mode: mode.mode,
     provider_credential_present: false,
+    provider_credential_in_proxy: mode.credential.present,
   }, null, 2));
 
   const started = Date.now();
@@ -322,7 +388,7 @@ async function executeRun(entry, context) {
   const outcome = await runToCompletion(child);
   const elapsedMs = Date.now() - started;
   proxy.kill("SIGTERM");
-  fake.kill("SIGTERM");
+  if (fake) fake.kill("SIGTERM");
 
   const proxyRecords = fs.existsSync(proxyLedger)
     ? fs.readFileSync(proxyLedger, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line))
@@ -369,6 +435,16 @@ async function executeRun(entry, context) {
     owner_task_sha256: taskDigest,
     model: MODEL,
     reasoning_effort: REASONING_EFFORT,
+    mode: mode.mode,
+    dispatch: { ...mode.dispatch, upstream: upstream, fake_upstream_used: mode.useFake },
+    credential: { in_proxy: mode.credential.present, source: mode.credential.source, in_native_child: false },
+    context: {
+      owner_text_chars: task.owner_text.trim().length,
+      requirements: task.requirements.length,
+      authorized_sources: (candidate.sources ?? candidate.paths).length,
+      changed_paths: candidate.paths.length,
+      binary: OCR_BIN,
+    },
     proxies: { requests_admitted: forwarded.length, refusals: refused.map((record) => record.code), halted },
     charged: { input_tokens: chargedInput, output_tokens: chargedOutput, usd: chargedUsd },
     envelope: {
@@ -407,6 +483,7 @@ if (failures.length > 0) {
 const allocation = batchAllocation();
 log(`model=${MODEL} effort=${REASONING_EFFORT} transport=${manifest.model.protocol}->${manifest.model.endpoint_path}`);
 log(`allocation requests=${allocation.requests} input_tokens=${allocation.inputTokens} output_tokens=${allocation.outputTokens} usd=${allocation.usd} margin=${marginUsd(allocation)}`);
+log(`mode=${mode.mode} dispatch=${mode.dispatch.kind} fake_upstream=${mode.useFake} proxy_credential=${mode.credential.source}`);
 if (allocation.usd > CEILING) {
   fail("allocation_exceeds_ceiling", { allocationUsd: allocation.usd, ceilingUsd: CEILING });
   process.exit(2);
@@ -417,14 +494,6 @@ if (DRY_RUN) {
 }
 if (!OCR_BIN) {
   fail("ocr_bin_required", { hint: "pass --ocr-bin <path to a built ocr binary>" });
-  process.exit(2);
-}
-if (LIVE && !AUTHORIZE_LIVE) {
-  fail("live_not_authorized", { hint: "live execution needs --authorize-live and the owner's written approval" });
-  process.exit(2);
-}
-if (LIVE && !process.env.OPENROUTER_API_KEY) {
-  fail("live_credential_missing", { hint: "OPENROUTER_API_KEY is not set" });
   process.exit(2);
 }
 
@@ -451,6 +520,10 @@ for (const entry of selected) {
   const state = readState(LEDGER_DIR);
   if (state.corrupt) {
     fail("ledger_corrupt", { corrupt: state.corrupt });
+    break;
+  }
+  if (totals(state).overrunUsd > 0) {
+    log(`STOP recorded overrun ${totals(state).overrunUsd}; the batch ceiling was exceeded and no further dispatch is allowed`);
     break;
   }
   if (totals(state).unresolvedUsd > 0) {
@@ -480,6 +553,10 @@ const result = {
   ledger: totals(readState(LEDGER_DIR)),
   runs: receipts,
   live: LIVE,
+  mode: mode.mode,
+  dispatch: mode.dispatch,
+  fake_upstream_used: mode.useFake,
+  credential_in_proxy: mode.credential.present,
 };
 fs.writeFileSync(path.join(OUT_DIR, "result-manifest.json"), `${JSON.stringify(result, null, 2)}\n`);
 log(`RESULT ${JSON.stringify({ runs: receipts.length, ledger: result.ledger })}`);

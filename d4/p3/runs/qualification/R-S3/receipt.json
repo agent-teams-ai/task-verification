@@ -1,0 +1,65 @@
+{
+  "schema": "d4-p3.run-receipt/v1",
+  "run": "R-S3",
+  "path": "R",
+  "candidate": "S3",
+  "candidate_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+  "candidate_head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+  "model": "openai/gpt-5.2",
+  "reasoning_effort": "medium",
+  "mode": "offline",
+  "dispatch": {
+    "kind": "fake",
+    "host": "127.0.0.1",
+    "loopback": true,
+    "upstream": "http://127.0.0.1:59042",
+    "fake_upstream_used": true
+  },
+  "credential": {
+    "in_proxy": false,
+    "source": "none",
+    "in_native_child": false
+  },
+  "context": {
+    "owner_text_chars": 247,
+    "requirements": 9,
+    "authorized_sources": 13,
+    "changed_paths": 1,
+    "binary": "D:/Project/_d4p1/ocr-p3.exe"
+  },
+  "proxies": {
+    "requests_admitted": 7,
+    "refusals": [],
+    "halted": null
+  },
+  "charged": {
+    "input_tokens": 51968,
+    "output_tokens": 768,
+    "usd": 0.101696
+  },
+  "envelope": {
+    "requests": 8,
+    "input_token_ceiling": 62016,
+    "output_token_ceiling": 8192,
+    "reserved_usd": 1.785728,
+    "per_request_max_usd": 0.223216
+  },
+  "native": {
+    "exit_code": 0,
+    "signal": null,
+    "elapsed_ms": 1005,
+    "command": "D:/Project/_d4p1/ocr-p3.exe requirements --repo D:\\Project\\_d4p1\\d4p3-b\\worktrees\\R-S3 --base edca0d56d5364d91ba77e51f8976408ce472f1b0 --head 0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746 --max-requests 8 --out D:\\Project\\_d4p1\\d4p3-b\\R-S3\\requirements --live --llm-url http://127.0.0.1:59043/responses --llm-token p3-run-r-s3-capability --model openai/gpt-5.2 --llm-protocol openai-responses --max-completion-tokens 8192 --run-label R-S3 --candidate README.md --candidate cmd/quota-service/main.go --candidate go.mod --candidate internal/admission/handler.go --candidate internal/admission/handler_test.go --candidate internal/clock/clock.go --candidate internal/ledger/store.go --candidate internal/ledger/store_test.go --candidate internal/tenant/tenant.go --candidate internal/tenant/tenant_test.go --candidate internal/worker/expiry.go --candidate internal/worker/expiry_test.go --candidate tenants.json --task-file D:/Project/_d4p1/tv/d4/tasks/quota-rollover.json",
+    "requirements_status": "completed",
+    "requirements_stop_cause": "completed",
+    "requirements_requests": 7,
+    "requirements_max_requests": 8
+  },
+  "status": "complete",
+  "partial": false,
+  "receipt_paths": {
+    "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-b\\R-S3\\proxy-ledger.jsonl",
+    "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-b\\R-S3\\upstream-receipts.jsonl",
+    "run_log": "D:\\Project\\_d4p1\\d4p3-b\\R-S3\\run.log"
+  },
+  "settled": true
+}

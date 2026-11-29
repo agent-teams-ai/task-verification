@@ -1,16 +1,17 @@
 {
   "schema_version": "ocr.requirements-spike/v2",
-  "run_id": "run-db037e3d847440ca21c2d2f1",
-  "status": "partial",
-  "stop_cause": "budget_exhausted",
+  "run_id": "run-7897c24a249c40ec963e6fee",
+  "status": "completed",
+  "stop_cause": "completed",
   "candidate": {
-    "repository": "D:/Project/_d4p1/d4p3-audit/worktrees/R-S1",
+    "repository": "D:/Project/_d4p1/d4p3-b/worktrees/R-S1",
     "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
     "head": "805d737a37466d57adad66eab83f03fe595b8e60",
-    "digest": "cand-67b5164565be137e776b05f6"
+    "digest": "cand-594d25ed934bf4b205a92c94"
   },
   "intent": {
-    "frozen_at": "2026-11-29T14:31:42Z",
+    "owner_text_sha256": "sha256:8adefdda02defb2770013665a0d12dbc0bb4419c5e0b597a701f4a2c15de996d",
+    "frozen_at": "2026-11-29T16:35:57Z",
     "mandatory": [
       "R1",
       "R1.1",
@@ -18,93 +19,129 @@
       "R1.3",
       "R2",
       "R3",
-      "R4",
-      "R5",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2"
+    ],
+    "optional_improvements": [
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R5"
+    ],
+    "clauses": [
+      "R1.1",
+      "R1.2",
+      "R1.3"
+    ],
+    "evaluator_supplied": [
       "R6"
     ]
   },
   "coverage": {
     "tracked_files": 13,
-    "authorized_files": 1,
-    "excluded_files": 12,
-    "reads": 0,
-    "searches": 0,
+    "authorized_files": 13,
+    "excluded_files": 0,
+    "reads": 3,
+    "searches": 1,
+    "patterns": [
+      "Window"
+    ],
     "truncated_results": 0,
-    "refused_requests": 7,
-    "narrower_than_repository": true
+    "refused_requests": 1,
+    "narrower_than_repository": false
   },
-  "decision": "unassessed: R1, R1.1, R1.2, R1.3, R2, R3, R4, R5, R6 (investigation stopped on the request budget; unassessed items were not examined)",
+  "decision": "unassessed: R1, R2, R3, R6; ambiguous: R5; optional: R4",
   "requirements": [
     {
       "id": "R1",
       "text": "An expired quota window is rolled over without operator action.",
+      "kind": "mandatory",
+      "source": "owner_stated",
       "status": "unassessed",
       "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "clauses": [
+        "R1.1",
+        "R1.2",
+        "R1.3"
+      ]
     },
     {
       "id": "R1.1",
       "text": "The window is re-armed before the service serves requests after a restart.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1",
       "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "resolved": false
     },
     {
       "id": "R1.2",
       "text": "An entry that was exhausted becomes admissible once its window has been swept.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1",
       "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "resolved": false
     },
     {
       "id": "R1.3",
       "text": "The re-armed window starts at the sweep instant.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1",
       "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "resolved": false
     },
     {
       "id": "R2",
       "text": "A closed plan is refused even when quota remains.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
       "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "resolved": false
     },
     {
       "id": "R3",
       "text": "Usage recorded before a restart is not forgotten.",
+      "kind": "mandatory",
+      "source": "owner_stated",
       "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "resolved": false
     },
     {
       "id": "R4",
       "text": "Expose a counter for completed sweeps.",
-      "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "kind": "optional",
+      "source": "owner_stated",
+      "status": "optional_improvement",
+      "resolved": false
     },
     {
       "id": "R5",
       "text": "Sweeps stay cheap enough not to show up in admission latency.",
-      "status": "unassessed",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
       "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "ambiguity": "the owner did not say what latency budget counts as cheap"
     },
     {
       "id": "R6",
       "text": "The billing reconciler must not double-count a reset.",
+      "kind": "mandatory",
+      "source": "evaluator_supplied",
       "status": "unassessed",
-      "resolved": false,
-      "reason": "not established before the request budget was spent"
+      "resolved": false
     }
   ],
   "findings": [],
-  "requests": 8,
-  "request_attempts": 8,
+  "requests": 7,
+  "request_attempts": 7,
   "max_requests": 8,
-  "stop_reason": "reached the maximum tool-request rounds without finishing",
-  "budget_exhausted": true,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
   "tool_calls": 7,
-  "observations": 0
+  "observations": 3
 }

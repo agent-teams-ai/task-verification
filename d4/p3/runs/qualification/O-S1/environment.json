@@ -1,6 +1,8 @@
 {
-  "OCR_LLM_URL": "http://127.0.0.1:65430/responses",
+  "OCR_LLM_URL": "http://127.0.0.1:59047/responses",
   "OCR_LLM_MODEL": "openai/gpt-5.2",
   "OCR_LLM_PROTOCOL": "openai-responses",
-  "provider_credential_present": false
+  "mode": "offline",
+  "provider_credential_present": false,
+  "provider_credential_in_proxy": false
 }

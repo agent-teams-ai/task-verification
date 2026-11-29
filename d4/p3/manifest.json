@@ -10,14 +10,15 @@
       "path": "D:/Project/_d4p1/p2a",
       "remote": "agent-teams-ai/open-code-review",
       "branch": "exp/d4-requirements-investigator",
-      "commit": "fdf4e4619ceaff723630ae84ef59f90a731df2b7",
+      "commit": "84686b7378df85641f70c321780334127975c472",
       "pull_request": "https://github.com/agent-teams-ai/open-code-review/pull/15",
-      "qualification_commit": "84686b7378df85641f70c321780334127975c472"
+      "qualification_commit": "b7b11802c5b963d51bdd3b06306ac4979eadbf4d"
     },
     "research": {
       "path": "D:/Project/_d4p1/tv",
       "remote": "agent-teams-ai/task-verification",
-      "branch": "exp/d4-requirements-investigator"
+      "branch": "exp/d4-requirements-investigator",
+      "commit": "73cbcd5880eb3a0c222a5e0fe2d3414a8de225ff"
     }
   },
   "model": {
@@ -28,7 +29,8 @@
     "reasoning_effort": "medium",
     "service_tier": "default",
     "upstream": "openrouter",
-    "availability": "unverified-no-credential-in-workspace"
+    "availability": "blocked-no-approved-credential",
+    "live_base_url": "https://openrouter.ai/api/v1"
   },
   "owner_task": {
     "path": "D:/Project/_d4p1/tv/d4/tasks/quota-rollover.json",
@@ -42,6 +44,21 @@
       "head": "805d737a37466d57adad66eab83f03fe595b8e60",
       "paths": [
         "internal/worker/expiry.go"
+      ],
+      "sources": [
+        "README.md",
+        "cmd/quota-service/main.go",
+        "go.mod",
+        "internal/admission/handler.go",
+        "internal/admission/handler_test.go",
+        "internal/clock/clock.go",
+        "internal/ledger/store.go",
+        "internal/ledger/store_test.go",
+        "internal/tenant/tenant.go",
+        "internal/tenant/tenant_test.go",
+        "internal/worker/expiry.go",
+        "internal/worker/expiry_test.go",
+        "tenants.json"
       ]
     },
     "S2": {
@@ -51,6 +68,21 @@
       "paths": [
         "cmd/quota-service/main.go",
         "internal/worker/expiry.go"
+      ],
+      "sources": [
+        "README.md",
+        "cmd/quota-service/main.go",
+        "go.mod",
+        "internal/admission/handler.go",
+        "internal/admission/handler_test.go",
+        "internal/clock/clock.go",
+        "internal/ledger/store.go",
+        "internal/ledger/store_test.go",
+        "internal/tenant/tenant.go",
+        "internal/tenant/tenant_test.go",
+        "internal/worker/expiry.go",
+        "internal/worker/expiry_test.go",
+        "tenants.json"
       ]
     },
     "S3": {
@@ -59,6 +91,21 @@
       "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
       "paths": [
         "internal/worker/expiry.go"
+      ],
+      "sources": [
+        "README.md",
+        "cmd/quota-service/main.go",
+        "go.mod",
+        "internal/admission/handler.go",
+        "internal/admission/handler_test.go",
+        "internal/clock/clock.go",
+        "internal/ledger/store.go",
+        "internal/ledger/store_test.go",
+        "internal/tenant/tenant.go",
+        "internal/tenant/tenant_test.go",
+        "internal/worker/expiry.go",
+        "internal/worker/expiry_test.go",
+        "tenants.json"
       ]
     }
   },
@@ -95,10 +142,11 @@
     }
   ],
   "limits": {
-    "approved_ceiling_usd": 11.0,
-    "input_body_bytes": 28160,
+    "approved_ceiling_usd": 15,
+    "input_body_bytes": 61440,
     "input_special_token_allowance": 576,
-    "input_token_ceiling": 28736,
+    "input_token_ceiling": 62016,
+    "probe_requests": 1,
     "paths": {
       "R": {
         "requests": 8,

@@ -17,12 +17,14 @@ import {
   RUN_MATRIX,
   batchAllocation,
   marginUsd,
+  requestMaxUsd,
   runLiabilityUsd,
 } from "../limits.mjs";
 import {
   LedgerError,
   ledgerPaths,
   readState,
+  releaseRun,
   replay,
   reserveRequest,
   reserveRun,
@@ -38,14 +40,15 @@ const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "d4-p3-ledger-"));
 
 test("the frozen allocation fits the approved ceiling and keeps a stated margin", () => {
   const allocation = batchAllocation();
-  assert.equal(allocation.requests, 48);
-  assert.equal(allocation.inputTokens, 48 * INPUT_TOKEN_CEILING);
-  assert.equal(allocation.outputTokens, 3 * 8 * 8192 + 3 * 8 * 16384);
-  assert.equal(allocation.usd, 10.67136);
+  // Six runs plus the one reserved compatibility probe.
+  assert.equal(allocation.requests, 6 * 8 + 1);
+  assert.equal(allocation.inputTokens, allocation.requests * INPUT_TOKEN_CEILING);
+  assert.equal(allocation.outputTokens, 3 * 8 * 8192 + 3 * 8 * 16384 + 16384);
+  assert.equal(allocation.usd, 13.804784);
   assert.ok(allocation.usd <= APPROVED_CEILING_USD);
-  assert.equal(marginUsd(allocation), 0.32864);
-  assert.equal(runLiabilityUsd("R"), 1.319808);
-  assert.equal(runLiabilityUsd("O"), 2.237312);
+  assert.equal(marginUsd(allocation), 1.195216);
+  assert.equal(runLiabilityUsd("R"), 1.785728);
+  assert.equal(runLiabilityUsd("O"), 2.703232);
 });
 
 test("a run reservation is written before the run and blocks the aggregate when it does not fit", () => {
@@ -56,11 +59,18 @@ test("a run reservation is written before the run and blocks the aggregate when 
   const state = readState(dir);
   assert.equal(state.reservedUsd, runLiabilityUsd("R"));
   assert.equal(state.requests["R-S1"] ?? 0, 0, "a run reservation is not a request");
-  // All six runs fit; the remaining margin admits exactly one more request.
+  // All six runs fit; what remains must be spent request by request and then stop.
   for (const run of ["R-S2", "R-S3", "O-S1", "O-S2", "O-S3"]) {
     assert.equal(reserveRun({ dir, run }).admitted, true, run);
   }
-  assert.equal(reserveRequest({ dir, run: "O-S3", requestKey: "last" }).admitted, true);
+  const perRequest = requestMaxUsd({ inputTokens: INPUT_TOKEN_CEILING, outputTokens: PATHS.O.outputTokens });
+  let admitted = 0;
+  while (totals(replay(dir)).remainingUsd >= perRequest) {
+    const result = reserveRequest({ dir, run: "O-S3", requestKey: `tail-${admitted}` });
+    assert.equal(result.admitted, true, `tail request ${admitted}`);
+    admitted += 1;
+  }
+  assert.ok(admitted > 0, "the margin admits no request at all");
   const over = reserveRequest({ dir, run: "O-S3", requestKey: "over" });
   assert.equal(over.admitted, false);
   assert.equal(over.reason, "aggregate_ceiling");
@@ -135,7 +145,8 @@ test("a crash leaves the run reservation in the ledger, and a restart cannot res
   // No settlement: this is what a killed process leaves behind. The request is
   // replayed on restart as a held reservation, never as a free slot.
   const state = readState(dir);
-  assert.equal(state.reservedUsd, Number((runLiabilityUsd("O") + 0.279664).toFixed(8)));
+  const perRequest = requestMaxUsd({ inputTokens: INPUT_TOKEN_CEILING, outputTokens: PATHS.O.outputTokens });
+  assert.equal(state.reservedUsd, Number((runLiabilityUsd("O") + perRequest).toFixed(8)));
   assert.equal(state.requests["O-S1"], 1);
   // An unresolved settlement keeps the liability and blocks reuse.
   settleRequest({ dir, requestKey: "k1", outcome: "unresolved" });
@@ -157,12 +168,17 @@ test("a corrupted ledger fails closed instead of starting from zero", () => {
 
 test("two processes competing for the last reservation cannot both be admitted", async () => {
   const dir = tempDir();
-  // All six runs are reserved, leaving one request slot inside the ceiling.
+  // All six runs are reserved; the leftover margin is then filled until exactly one
+  // request still fits, so both racers compete for the same slot.
   for (const run of ["R-S1", "R-S2", "R-S3", "O-S1", "O-S2", "O-S3"]) {
     assert.equal(reserveRun({ dir, run }).admitted, true, run);
   }
+  const perRequest = requestMaxUsd({ inputTokens: INPUT_TOKEN_CEILING, outputTokens: PATHS.O.outputTokens });
+  for (let index = 0; totals(replay(dir)).remainingUsd >= 2 * perRequest; index += 1) {
+    assert.equal(reserveRequest({ dir, run: "O-S1", requestKey: `fill-${index}` }).admitted, true);
+  }
   const remaining = totals(replay(dir)).remainingUsd;
-  assert.ok(remaining >= 0.279664 && remaining < 2 * 0.279664, `remaining ${remaining}`);
+  assert.ok(remaining >= perRequest && remaining < 2 * perRequest, `remaining ${remaining}`);
   const script = `
     const { reserveRequest } = await import(${JSON.stringify(LEDGER_MODULE)});
     const key = process.argv[1];
@@ -207,4 +223,81 @@ test("the frozen matrix declares all six runs and nothing else", () => {
   );
   assert.equal(RUN_MATRIX.filter((entry) => entry.path === "R").length, 3);
   assert.equal(RUN_MATRIX.filter((entry) => entry.path === "O").length, 3);
+});
+
+// A real charge is never reduced to the planning reservation. The provider bill is
+// the liability; a smaller reservation is a wrong estimate that must stay visible and
+// stop the batch instead of being silently absorbed.
+test("a charge above the reservation is recorded in full and stops the batch", () => {
+  const dir = tempDir();
+  reserveRun({ dir, run: "O-S1" });
+  reserveRequest({ dir, run: "O-S1", requestKey: "k1" });
+  const before = readState(dir).reservations.get("k1").maxUsd;
+  const after = settleRequest({ dir, requestKey: "k1", outcome: "settled", chargedUsd: before + 1.5 });
+  assert.equal(after.settledUsd, Math.round((before + 1.5) * 1e8) / 1e8, "charge was clamped to the reservation");
+  assert.ok(after.overrunUsd > 1.4, `overrun not recorded: ${after.overrunUsd}`);
+  const refused = reserveRequest({ dir, run: "O-S1", requestKey: "k2" });
+  assert.equal(refused.admitted, false, "an overrun batch admitted another request");
+  assert.equal(refused.reason, "ledger_overrun");
+});
+
+test("a charge exactly at and below the reservation records no overrun", () => {
+  for (const [key, delta] of [["exact", 0], ["below", -0.01]]) {
+    const dir = tempDir();
+    reserveRun({ dir, run: "O-S1" });
+    reserveRequest({ dir, run: "O-S1", requestKey: key });
+    const reserved = readState(dir).reservations.get(key).maxUsd;
+    const after = settleRequest({ dir, requestKey: key, outcome: "settled", chargedUsd: reserved + delta });
+    assert.equal(after.overrunUsd, 0, `${key}: unexpected overrun`);
+    assert.equal(after.settledUsd, Math.round((reserved + delta) * 1e8) / 1e8);
+  }
+});
+
+test("an overrun at run settlement keeps the actual charge and blocks restarts", () => {
+  const dir = tempDir();
+  reserveRun({ dir, run: "R-S1" });
+  const liability = runLiabilityUsd("R");
+  const after = settleRun({ dir, run: "R-S1", outcome: "settled", chargedUsd: liability + 0.25 });
+  assert.equal(after.settledUsd, Math.round((liability + 0.25) * 1e8) / 1e8);
+  assert.equal(after.overrunUsd, 0.25);
+  assert.throws(() => reserveRun({ dir, run: "R-S2" }), (error) => error.code === "ledger_overrun");
+});
+
+test("missing or invalid usage stays unresolved instead of becoming free", () => {
+  for (const charged of [null, Number.NaN]) {
+    const dir = tempDir();
+    reserveRun({ dir, run: "O-S2" });
+    reserveRequest({ dir, run: "O-S2", requestKey: "k1" });
+    const after = settleRequest({ dir, requestKey: "k1", outcome: "unresolved", chargedUsd: charged });
+    assert.ok(after.unresolvedUsd > 0, `usage ${charged} was treated as free`);
+    assert.equal(after.settledUsd, 0);
+  }
+  // A settlement claiming success without a number is a contradiction, not a zero.
+  const dir = tempDir();
+  reserveRun({ dir, run: "O-S2" });
+  reserveRequest({ dir, run: "O-S2", requestKey: "k1" });
+  assert.throws(
+    () => settleRequest({ dir, requestKey: "k1", outcome: "settled", chargedUsd: null }),
+    (error) => error.code === "settled_without_charge",
+  );
+});
+
+// A run that never dispatched may give its reservation back, but only with written
+// evidence and only while it has no request record: once a request exists, billing
+// may have happened and the liability must stay.
+test("a run releases its reservation only before any request, with evidence", () => {
+  const dir = tempDir();
+  reserveRun({ dir, run: "O-S3" });
+  assert.throws(() => releaseRun({ dir, run: "O-S3", evidence: " " }), (error) => error.code === "release_needs_evidence");
+  const after = releaseRun({ dir, run: "O-S3", evidence: "proxy never bound a listener" });
+  assert.equal(after.reservedUsd, 0);
+  assert.equal(after.committedUsd, 0);
+
+  const billed = tempDir();
+  reserveRun({ dir: billed, run: "O-S3" });
+  reserveRequest({ dir: billed, run: "O-S3", requestKey: "k1" });
+  assert.throws(
+    () => releaseRun({ dir: billed, run: "O-S3", evidence: "looks fine" }),
+    (error) => error.code === "run_may_have_billed",
+  );
 });

@@ -101,6 +101,7 @@ export function replay(dir) {
     order: [],
     settledUsd: 0,
     unresolvedUsd: 0,
+    overrunUsd: 0,
     reservedUsd: 0,
     requests: { total: 0 },
     corrupt: null,
@@ -163,9 +164,13 @@ export function replay(dir) {
       }
       state.reservedUsd = usd(state.reservedUsd - Number(entry.liabilityUsd));
       if (record.outcome === "settled" && Number.isFinite(record.chargedUsd)) {
-        entry.state = "settled";
-        entry.chargedUsd = usd(Math.min(record.chargedUsd, Number(entry.liabilityUsd)));
+        // Never clamp to the reservation: the provider billed what it billed, and a
+        // smaller planning estimate is an overrun to surface, not a discount.
+        entry.chargedUsd = usd(record.chargedUsd);
+        entry.overrunUsd = usd(Math.max(0, entry.chargedUsd - Number(entry.liabilityUsd)));
+        entry.state = entry.overrunUsd > 0 ? "overrun" : "settled";
         state.settledUsd = usd(state.settledUsd + entry.chargedUsd);
+        state.overrunUsd = usd(state.overrunUsd + entry.overrunUsd);
       } else {
         entry.state = "unresolved";
         state.unresolvedUsd = usd(state.unresolvedUsd + Number(entry.liabilityUsd));
@@ -194,9 +199,11 @@ export function replay(dir) {
       }
       state.reservedUsd = usd(state.reservedUsd - entry.maxUsd);
       if (record.outcome === "settled" && Number.isFinite(record.chargedUsd)) {
-        entry.state = "settled";
-        entry.chargedUsd = usd(Math.min(record.chargedUsd, entry.maxUsd));
+        entry.chargedUsd = usd(record.chargedUsd);
+        entry.overrunUsd = usd(Math.max(0, entry.chargedUsd - entry.maxUsd));
+        entry.state = entry.overrunUsd > 0 ? "overrun" : "settled";
         state.settledUsd = usd(state.settledUsd + entry.chargedUsd);
+        state.overrunUsd = usd(state.overrunUsd + entry.overrunUsd);
       } else {
         entry.state = "unresolved";
         state.unresolvedUsd = usd(state.unresolvedUsd + entry.maxUsd);
@@ -213,6 +220,7 @@ export function totals(state = {}) {
   const base = {
     settledUsd: 0,
     unresolvedUsd: 0,
+    overrunUsd: 0,
     reservedUsd: 0,
     requests: { total: 0 },
     corrupt: null,
@@ -222,6 +230,7 @@ export function totals(state = {}) {
   return {
     settledUsd: usd(base.settledUsd),
     unresolvedUsd: usd(base.unresolvedUsd),
+    overrunUsd: usd(base.overrunUsd ?? 0),
     reservedUsd: usd(base.reservedUsd),
     committedUsd: committed,
     remainingUsd: usd(APPROVED_CEILING_USD - committed),
@@ -234,6 +243,11 @@ function assertHealthy(dir) {
   const state = replay(dir);
   if (state.corrupt !== null) throw new LedgerError("ledger_corrupt", { corrupt: state.corrupt });
   const summary = totals(state);
+  if (summary.overrunUsd > 0) {
+    // A real charge above its reservation means the planning bound was wrong. The
+    // batch stays stopped until a human decides, and the excess stays recorded.
+    throw new LedgerError("ledger_overrun", { overrunUsd: summary.overrunUsd });
+  }
   if (summary.unresolvedUsd > 0) {
     throw new LedgerError("ledger_unresolved_liability", { unresolvedUsd: summary.unresolvedUsd });
   }
@@ -370,6 +384,27 @@ export function settleRun({ dir, run, outcome, chargedUsd = null, detail = {} })
 
 export function readState(dir) {
   return { ...replay(dir), totals: totals(replay(dir)) };
+}
+
+/**
+ * Releases a whole-run reservation for a run that provably never dispatched: the
+ * proxy was not started or never admitted a request. This is the only way a run
+ * reservation is given back; it requires written evidence, and it is refused once
+ * the run has any request record, because then billing may have occurred.
+ */
+export function releaseRun({ dir, run, evidence }) {
+  if (typeof evidence !== "string" || evidence.trim() === "") {
+    throw new LedgerError("release_needs_evidence");
+  }
+  return withLock(dir, () => {
+    const state = assertHealthy(dir);
+    const entry = state.runs.get(run);
+    if (!entry) throw new LedgerError("unknown_run_reservation", { run });
+    if (entry.state !== "reserved") throw new LedgerError("run_already_settled", { run, state: entry.state });
+    if (state.requests[run]) throw new LedgerError("run_may_have_billed", { run, requests: state.requests[run] });
+    append(dir, { type: "run_release", at: now(), run, evidence });
+    return totals(replay(dir));
+  });
 }
 
 /** Explicit reconciliation: releases a reservation proven never to have left the proxy. */

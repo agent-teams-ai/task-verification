@@ -1,0 +1,17 @@
+{
+  "mode": "offline",
+  "dispatch": {
+    "kind": "fake",
+    "host": "127.0.0.1",
+    "loopback": true
+  },
+  "proxy_upstream": "http://127.0.0.1:59046",
+  "fake_upstream_used": true,
+  "allow_insecure_upstream": true,
+  "proxy_credential_source": "none",
+  "provider_credential_in_proxy": false,
+  "credential_in_native_child": false,
+  "model": "openai/gpt-5.2",
+  "reasoning_effort": "medium",
+  "endpoint_path": "/responses"
+}

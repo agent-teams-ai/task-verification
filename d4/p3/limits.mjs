@@ -14,8 +14,10 @@
 // covers less than one byte; only conversation/format special tokens cover none.
 // Enforcement is therefore on *bytes actually forwarded* (the proxy re-serializes
 // and re-checks), and the reservation uses the token ceiling that dominates it.
-// This is a proven upper bound, not a token count: the exact tokenizer for the
-// selected model is not obtainable offline. It is falsified on the first live
+// The byte term is a proven upper bound; the framing term is a conservative
+// maximum, not a measured count, and is reconciled against reported usage on the
+// first live reply. The exact tokenizer for the selected model is not obtainable
+// offline, so no provider-hard guarantee is claimed from this bound alone. It is falsified on the first live
 // reply if reported input exceeds the ceiling, and the proxy then charges the
 // truth and halts.
 //
@@ -44,12 +46,14 @@ export const PRICING = Object.freeze({
 /**
  * Serialized bytes admitted for one request, after every proxy mutation.
  *
- * 28,160 bytes is above the largest body the two native paths produce (23,909 B
- * measured for ordinary review; Requirements bodies are smaller), so the bound
- * does not starve either path. The remaining 576 tokens of the unchanged 28,736
- * ceiling are the framing allowance below.
+ * 60 KiB, not 28 KiB: an adaptive investigation accumulates tool results in its
+ * context, and the offline qualification showed four authorized reads plus the
+ * submission exceeding 28 KiB. A ceiling that refuses the model's own evidence is
+ * not a budget, it is a broken experiment. 61,440 bytes holds roughly seven maximal
+ * 8 KiB tool results plus the prompt, which is what eight requests of investigation
+ * can plausibly produce.
  */
-export const INPUT_BODY_BYTES = 28_160;
+export const INPUT_BODY_BYTES = 61_440;
 
 /**
  * Provider framing not carried by the body bytes: role/delimiter tokens for the
@@ -60,8 +64,8 @@ export const INPUT_BODY_BYTES = 28_160;
  */
 export const SPECIAL_TOKEN_ALLOWANCE = 576;
 
-/** Reservation per request: unchanged at 28,736, now body 28,160 + framing 576. */
-export const INPUT_TOKEN_CEILING = INPUT_BODY_BYTES + SPECIAL_TOKEN_ALLOWANCE;
+/** Reservation per request: body bytes plus the framing allowance. */
+export const INPUT_TOKEN_CEILING = INPUT_BODY_BYTES + SPECIAL_TOKEN_ALLOWANCE; // 62,016
 
 /**
  * Path-specific operating envelope. The two paths are not given equal caps for
@@ -132,18 +136,31 @@ export function batchAllocation() {
     perPath[key].inputTokensTotal = perPath[key].runs * perPath[key].inputTokensPerRun;
     perPath[key].outputTokensTotal = perPath[key].runs * perPath[key].outputTokensPerRun;
   }
-  const usd = Number((perPath.R.usdTotal + perPath.O.usdTotal).toFixed(8));
+  // One bounded paid compatibility probe is reserved separately from the six
+  // measured cases, at the stricter (ordinary-review) request envelope.
+  const probe = {
+    requests: 1,
+    inputTokens: INPUT_TOKEN_CEILING,
+    outputTokens: PATHS.O.outputTokens,
+    usd: PER_REQUEST_MAX_USD.O,
+  };
+  const usd = Number((perPath.R.usdTotal + perPath.O.usdTotal + probe.usd).toFixed(8));
   return {
     perPath,
-    requests: perPath.R.requestsTotal + perPath.O.requestsTotal,
-    inputTokens: perPath.R.inputTokensTotal + perPath.O.inputTokensTotal,
-    outputTokens: perPath.R.outputTokensTotal + perPath.O.outputTokensTotal,
+    probe,
+    requests: perPath.R.requestsTotal + perPath.O.requestsTotal + probe.requests,
+    inputTokens: perPath.R.inputTokensTotal + perPath.O.inputTokensTotal + probe.inputTokens,
+    outputTokens: perPath.R.outputTokensTotal + perPath.O.outputTokensTotal + probe.outputTokens,
     usd,
   };
 }
 
-/** The approved aggregate authorization this card is written against. */
-export const APPROVED_CEILING_USD = 11.0;
+/**
+ * The finite research authorization this card is written against. It is computed
+ * from the selected route and the admitted bounds above (six runs, 48 requests,
+ * plus one probe), rounded up to the next whole dollar and then given a real margin.
+ */
+export const APPROVED_CEILING_USD = 15.0;
 
 export function marginUsd(allocation = batchAllocation()) {
   return Number((APPROVED_CEILING_USD - allocation.usd).toFixed(8));

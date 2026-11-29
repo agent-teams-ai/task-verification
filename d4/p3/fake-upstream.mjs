@@ -13,6 +13,7 @@
 // provider: normal, refusal, timeout, missing-usage, error, partial.
 import fs from "node:fs";
 import http from "node:http";
+import path from "node:path";
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
@@ -24,6 +25,9 @@ const PORT = Number(flag("port", 0));
 const SCENARIO = flag("scenario", "normal");
 const SCRIPT_FILE = flag("script", null);
 const RECEIPTS = flag("receipts", null);
+// --capture keeps the exact model-visible request body per turn, so qualification
+// can assert what the native loop actually sent instead of trusting a manifest.
+const CAPTURE = flag("capture", null);
 const MODEL = flag("model", "openai/gpt-5.2");
 
 const script = SCRIPT_FILE ? JSON.parse(fs.readFileSync(SCRIPT_FILE, "utf8")) : [];
@@ -75,6 +79,10 @@ const server = http.createServer((req, res) => {
       reasoningEffort: body?.reasoning?.effort ?? null,
       scenario: SCENARIO,
     });
+    if (CAPTURE !== null) {
+      fs.mkdirSync(CAPTURE, { recursive: true });
+      fs.writeFileSync(path.join(CAPTURE, `turn-${String(turn).padStart(2, "0")}.json`), `${JSON.stringify(body, null, 2)}\n`, { mode: 0o600 });
+    }
 
     if (SCENARIO === "refusal") {
       res.writeHead(429, { "content-type": "application/json" });

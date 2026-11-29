@@ -1,0 +1,232 @@
+{
+  "instructions": "You are a requirements investigator. You answer specific requirement questions about one\ncandidate revision of one repository.\n\nRules:\n- You may only read, find or search the authorized sources listed in the task message. Any\n  other path is refused with STATUS: unauthorized or STATUS: excluded and was not read.\n- Every conclusion must cite evidence you actually observed in this run. A source tool result\n  that carries an OBSERVATION id is citable; anything else is not.\n- A STATUS other than complete means the content was not fully shown. Missing or refused\n  content is never proof that something does not exist; say so instead of concluding absence.\n- Record one finding per requirement with submit_finding, then finish with submit_result.\n- One request is always reserved for the final submission. If the budget is nearly spent,\n  record the findings you have and submit rather than starting a new investigation.\n- If you cannot establish a requirement, say what blocked it. Do not invent evidence, line\n  numbers or identifiers.\n\nClaim kinds:\n- `claim_kind: \"satisfaction\"` means the observed source shows the requirement is met.\n- `claim_kind: \"violation\"` means the observed source shows the requirement is not met.\n  A violation needs source that demonstrates the failure, not merely a missing implementation\n  you did not find.\n- An optional requirement is advice. It can never be reported as a violation.\n- A requirement marked ambiguous carries an interpretation the owner left open. Report it as\n  ambiguous in the final summary; never turn one reading of it into a violation.\n\nRequirements may be clauses of a composite requirement. Report each clause separately: one\nclause can be violated while another stays unresolved, and the composite result keeps both.\n\nFinishing:\n- `submit_result` takes a summary and an optional `insufficient` list. Use that list for\n  requirements you examined and could not establish, with the reason (for example: the source\n  is outside this repository, or the search was truncated). Requirements you never examined\n  must be left out of it: they stay unassessed, which is a different fact from insufficient\n  evidence and from a violation.",
+  "max_output_tokens": 8192,
+  "prompt_cache_key": "bf3f182c-60b3-4ef2-86a7-71535acc25f1",
+  "store": false,
+  "include": [
+    "reasoning.encrypted_content"
+  ],
+  "input": [
+    {
+      "content": "Candidate: repository D:/Project/_d4p1/d4p3-b/worktrees/R-S1 at commit 805d737a37466d57adad66eab83f03fe595b8e60, base edca0d56d5364d91ba77e51f8976408ce472f1b0 (candidate id cand-594d25ed934bf4b205a92c94).\n\nOwner task (verbatim, as supplied):\nOur users stay blocked after their quota window passes. Please roll the window over so they can keep working, and don't break closed accounts. Usage must not be forgotten when the service restarts. A sweep counter would be nice. Keep sweeps cheap.\nThe requirements below are the frozen interpretation supplied with that task. Investigate them against the candidate; nothing in the candidate may widen or narrow them.\n\nAuthorized sources (the only files you may read, find or search):\n  - README.md\n  - cmd/quota-service/main.go\n  - go.mod\n  - internal/admission/handler.go\n  - internal/admission/handler_test.go\n  - internal/clock/clock.go\n  - internal/ledger/store.go\n  - internal/ledger/store_test.go\n  - internal/tenant/tenant.go\n  - internal/tenant/tenant_test.go\n  - internal/worker/expiry.go\n  - internal/worker/expiry_test.go\n  - tenants.json\n\nRequests available (final submission included): 8. One request is always reserved for the final submission.\n\nRequirements:\n  [R1] An expired quota window is rolled over without operator action. (owner-stated)\n  [R1.1] The window is re-armed before the service serves requests after a restart. (clause of R1; owner-stated)\n  [R1.2] An entry that was exhausted becomes admissible once its window has been swept. (clause of R1; owner-stated)\n  [R1.3] The re-armed window starts at the sweep instant. (clause of R1; owner-stated)\n  [R2] A closed plan is refused even when quota remains. (accepted base behaviour that must be preserved; provenance: base revision refused a closed plan in internal/admission/handler.go before charging quota)\n  [R3] Usage recorded before a restart is not forgotten. (owner-stated)\n  [R4] Expose a counter for completed sweeps. (optional: advice, never a violation; owner-stated)\n  [R5] Sweeps stay cheap enough not to show up in admission latency. (ambiguous: the owner did not say what latency budget counts as cheap; owner-stated)\n  [R6] The billing reconciler must not double-count a reset. (evaluator-supplied, not stated in the owner task (provenance: synthetic evaluator material: the frozen owner text says nothing about billing; added to exercise a requirement whose source is outside the repository, and never presented as owner-stated); assess it and do not report it as owner-stated)\n",
+      "role": "user"
+    },
+    {
+      "type": "function_call",
+      "call_id": "call_1_0",
+      "name": "file_read",
+      "arguments": "{\"file_path\":\"internal/worker/expiry.go\"}",
+      "status": "completed"
+    },
+    {
+      "call_id": "call_1_0",
+      "output": "STATUS: complete\nFile: internal/worker/expiry.go (Total lines: 63)\nIS_TRUNCATED: false\nLINE_RANGE: 1-63\n1|// SPDX-License-Identifier: Apache-2.0\n2|// Copyright 2026 agent-teams-ai Contributors\n3|\n4|// Package worker runs the background window rollover. Windows are fixed size and\n5|// start at the tenant's first request; a sweep re-arms every window that has\n6|// passed so a tenant can keep using the service without operator action.\n7|package worker\n8|\n9|import (\n10|\t\"time\"\n11|\n12|\t\"github.com/agent-teams-ai/task-verification/fixture/quota-service/internal/ledger\"\n13|)\n14|\n15|// Sweeper re-arms expired windows.\n16|type Sweeper struct {\n17|\tledger *ledger.Store\n18|\tnow    func() time.Time\n19|}\n20|\n21|// New builds a sweeper over one store.\n22|func New(store *ledger.Store, now func() time.Time) *Sweeper {\n23|\treturn &Sweeper{ledger: store, now: now}\n24|}\n25|\n26|// Sweep re-arms every entry whose window has elapsed and reports how many it\n27|// touched. It is safe to call at startup and from a ticker.\n28|func (s *Sweeper) Sweep(at time.Time) (int, error) {\n29|\tswept := 0\n30|\tfor _, entry := range s.ledger.Entries() {\n31|\t\tif entry.WindowSeconds <= 0 {\n32|\t\t\tcontinue\n33|\t\t}\n34|\t\tif at.Before(entry.WindowEnd()) {\n35|\t\t\tcontinue\n36|\t\t}\n37|\t\ttenantID, resource := entry.TenantID, entry.Resource\n38|\t\tif err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {\n39|\t\t\tcurrent.Used = 0\n40|\t\t\tcurrent.Exhausted = false\n41|\t\t\tcurrent.WindowStart = at.UTC()\n42|\t\t}); err != nil {\n43|\t\t\treturn swept, err\n44|\t\t}\n45|\t\tswept++\n46|\t}\n47|\treturn swept, nil\n48|}\n49|\n50|// Run sweeps on every tick until the channel closes.\n51|func (s *Sweeper) Run(every time.Duration, stop <-chan struct{}) {\n52|\tticker := time.NewTicker(every)\n53|\tdefer ticker.Stop()\n54|\tfor {\n55|\t\tselect {\n56|\t\tcase <-stop:\n57|\t\t\treturn\n58|\t\tcase <-ticker.C:\n59|\t\t\t_, _ = s.Sweep(s.now())\n60|\t\t}\n61|\t}\n62|}\n63|\n\nOBSERVATION: obs-c97a2032776f786f\n",
+      "type": "function_call_output"
+    }
+  ],
+  "model": "openai/gpt-5.2",
+  "tools": [
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "end_line": {
+            "type": "integer"
+          },
+          "file_path": {
+            "type": "string"
+          },
+          "side": {
+            "description": "Revision to read: new is the candidate head (default), old is the candidate base.",
+            "enum": [
+              "new",
+              "old"
+            ],
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "type": "object"
+      },
+      "name": "file_read",
+      "description": "Read an authorized source file at a bound revision. Returns STATUS, then numbered lines.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "case_sensitive": {
+            "type": "boolean"
+          },
+          "query_name": {
+            "type": "string"
+          },
+          "side": {
+            "description": "Revision to read: new is the candidate head (default), old is the candidate base.",
+            "enum": [
+              "new",
+              "old"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query_name"
+        ],
+        "type": "object"
+      },
+      "name": "file_find",
+      "description": "Find files by name inside the authorized inventory.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "case_sensitive": {
+            "type": "boolean"
+          },
+          "file_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "search_text": {
+            "type": "string"
+          },
+          "side": {
+            "description": "Revision to read: new is the candidate head (default), old is the candidate base.",
+            "enum": [
+              "new",
+              "old"
+            ],
+            "type": "string"
+          },
+          "use_perl_regexp": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "search_text"
+        ],
+        "type": "object"
+      },
+      "name": "code_search",
+      "description": "Search text inside the authorized inventory. An empty result is not proof of absence.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "path_array": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "path_array"
+        ],
+        "type": "object"
+      },
+      "name": "file_read_diff",
+      "description": "Read the candidate diff for authorized paths.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "insufficient": {
+            "description": "Requirements you examined but could not establish from authorized source, with the reason. Omit a requirement entirely rather than listing it here if you never examined it.",
+            "items": {
+              "properties": {
+                "reason": {
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "requirement_id",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "type": "object"
+      },
+      "name": "submit_result",
+      "description": "Declare the investigation finished and summarize what was established.",
+      "type": "function"
+    },
+    {
+      "strict": false,
+      "parameters": {
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "claim_kind": {
+            "description": "satisfaction when the observed source supports the requirement, violation when it demonstrates the requirement is not met.",
+            "enum": [
+              "satisfaction",
+              "violation"
+            ],
+            "type": "string"
+          },
+          "end_line": {
+            "type": "integer"
+          },
+          "observation_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "requirement_id": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requirement_id",
+          "path",
+          "observation_id",
+          "start_line",
+          "end_line",
+          "claim",
+          "claim_kind"
+        ],
+        "type": "object"
+      },
+      "name": "submit_finding",
+      "description": "Record one requirement decision backed by an observation_id returned by a source tool.",
+      "type": "function"
+    }
+  ],
+  "reasoning": {
+    "effort": "medium"
+  },
+  "service_tier": "default"
+}

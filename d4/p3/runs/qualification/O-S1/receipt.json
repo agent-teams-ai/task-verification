@@ -7,6 +7,26 @@
   "candidate_head": "805d737a37466d57adad66eab83f03fe595b8e60",
   "model": "openai/gpt-5.2",
   "reasoning_effort": "medium",
+  "mode": "offline",
+  "dispatch": {
+    "kind": "fake",
+    "host": "127.0.0.1",
+    "loopback": true,
+    "upstream": "http://127.0.0.1:59046",
+    "fake_upstream_used": true
+  },
+  "credential": {
+    "in_proxy": false,
+    "source": "none",
+    "in_native_child": false
+  },
+  "context": {
+    "owner_text_chars": 247,
+    "requirements": 9,
+    "authorized_sources": 13,
+    "changed_paths": 1,
+    "binary": "D:/Project/_d4p1/ocr-p3.exe"
+  },
   "proxies": {
     "requests_admitted": 1,
     "refusals": [],
@@ -19,16 +39,16 @@
   },
   "envelope": {
     "requests": 8,
-    "input_token_ceiling": 28736,
+    "input_token_ceiling": 62016,
     "output_token_ceiling": 16384,
-    "reserved_usd": 2.237312,
-    "per_request_max_usd": 0.279664
+    "reserved_usd": 2.703232,
+    "per_request_max_usd": 0.337904
   },
   "native": {
     "exit_code": 0,
     "signal": null,
-    "elapsed_ms": 7651,
-    "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --format json --output D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\review.json --timeout 10 --concurrency 1",
+    "elapsed_ms": 766,
+    "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --rule D:\\Project\\_d4p1\\d4p3-b\\O-S1\\review-rules.json --format json --output D:\\Project\\_d4p1\\d4p3-b\\O-S1\\review.json --timeout 10 --concurrency 1",
     "requirements_status": null,
     "requirements_stop_cause": null,
     "requirements_requests": null,
@@ -37,9 +57,9 @@
   "status": "complete",
   "partial": false,
   "receipt_paths": {
-    "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\proxy-ledger.jsonl",
-    "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\upstream-receipts.jsonl",
-    "run_log": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\run.log"
+    "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-b\\O-S1\\proxy-ledger.jsonl",
+    "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-b\\O-S1\\upstream-receipts.jsonl",
+    "run_log": "D:\\Project\\_d4p1\\d4p3-b\\O-S1\\run.log"
   },
   "settled": true
 }

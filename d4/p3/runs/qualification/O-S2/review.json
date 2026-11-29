@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "llm": {
+    "model": "openai/gpt-5.2"
+  },
+  "message": "Review complete: 0 finding(s) across 2 selected item(s).",
+  "summary": {
+    "files_reviewed": 2,
+    "comments": 0,
+    "total_tokens": 6272,
+    "input_tokens": 6144,
+    "output_tokens": 128,
+    "elapsed": "0s"
+  },
+  "tool_calls": {
+    "total": 0,
+    "by_tool": {},
+    "failure": 0,
+    "failure_by_tool": {},
+    "failure_details": []
+  },
+  "comments": [],
+  "groups": [
+    {
+      "label": "small change set",
+      "files": [
+        "cmd/quota-service/main.go",
+        "internal/worker/expiry.go"
+      ]
+    }
+  ],
+  "session_id": "3bcef55c-5db9-4a95-b628-b49e20827585",
+  "manifest": {
+    "schema_version": "ocr.run-manifest/v1",
+    "run_id": "3bcef55c-5db9-4a95-b628-b49e20827585",
+    "operation": "review",
+    "terminal_state": "complete",
+    "repository": {},
+    "input": {
+      "mode": "range",
+      "requested_from": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "requested_head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "resolved_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "resolved_head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "exact_range": "edca0d56d5364d91ba77e51f8976408ce472f1b0..408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "source_artifact_sha256": "42863b98d600cbc39c662c426671f9be9f3ffb57f5f386ede90b60215b1e2eb4"
+    },
+    "execution": {
+      "ocr_version": "dev",
+      "model": "openai/gpt-5.2",
+      "configured_concurrency": 1,
+      "max_tool_request_times": 100,
+      "rule_config_sha256": "b7ef1ee66ba1310c5c5d1451d87480716670950f852952cbb886fda27ba1a7b3",
+      "runtime_config_sha256": "241ed7d5596f568eda05c76ed3d0fe31aaa6febe2a0279fcfa44089f29b0e3ca"
+    },
+    "coverage": {
+      "selected": [
+        {
+          "item_id": "2679ed2462bfb0ba13264ee6dfad0cd4b8621fddd489893421151cd17575c4a1",
+          "path": "cmd/quota-service/main.go",
+          "fingerprint": "308c09ad77eb8eb19d23af499606e6d1e3251c5d8e3e0930881edf01a0c570d0"
+        },
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "c07d5cc199d653061de1d4dd443f9fa900d72126e7c92c8031884b5c2178fe4c"
+        }
+      ],
+      "completed": [
+        {
+          "item_id": "2679ed2462bfb0ba13264ee6dfad0cd4b8621fddd489893421151cd17575c4a1",
+          "path": "cmd/quota-service/main.go",
+          "fingerprint": "308c09ad77eb8eb19d23af499606e6d1e3251c5d8e3e0930881edf01a0c570d0"
+        },
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "c07d5cc199d653061de1d4dd443f9fa900d72126e7c92c8031884b5c2178fe4c"
+        }
+      ],
+      "reused": [],
+      "failed": [],
+      "waived": [],
+      "excluded": []
+    },
+    "elapsed_ms": 334
+  }
+}
