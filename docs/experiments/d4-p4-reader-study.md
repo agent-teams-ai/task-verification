@@ -1,6 +1,7 @@
 # D4-P4 — reader value, evidence presentation and cost reconciliation
 
-Status: **`D4_P4_READER_PACKETS_READY — AWAITING_REAL_READER_RESPONSES`**
+Status: **`D4_P4_1_AWAITING_READER_RESPONSES`** — the P4 package is ready and was verified again
+(`D4_P4_READER_PACKETS_READY`); no reader response exists yet, so nothing is scored. See §11.
 
 This phase did not run inference. It turns the frozen P3 comparison into a study the owner
 can actually answer, corrects the one presentation defect P3 found, and reconciles what the
@@ -161,9 +162,18 @@ per-request, and the evidence does not identify the upstream that set it.
 ceiling; at the same effective rate, a request that used the full ceiling would bill about USD
 0.30 — ten times the per-request reservation. The byte cap and the request cap bounded the work
 as designed; the **dollar reservation, priced at list, does not bound what the provider
-charges.** The frozen envelope stays as executed. If another live batch is ever run, the
-reservation should be priced from the observed maximum effective rate (roughly 3× list), or the
-control should be a token cap rather than a dollar figure.
+charges.** The frozen envelope stays as executed. Add to that the provider side: the key itself
+carries `limit: 10`, so an account-level spending limit was a second, independently enforced
+safeguard for the whole programme — not the proxy reservation.
+
+So the reservation is **not** a demonstrated hard monetary guarantee under arbitrary provider
+pricing, and must not be described as one. Provider-reported charges are preserved in the
+ledgers, historical account totals reconcile, and the exact upstream price basis remains
+unidentified wherever `observedProvider` is absent. If a later paid experiment becomes
+necessary, correcting the reservation assumption is a prerequisite: price it from the observed
+maximum effective rate (roughly 3× list), cap tokens rather than dollars, or obtain an
+independently enforceable provider-side ceiling. No ledger value is changed and no paid request
+was made to investigate this.
 
 ## 6. Evidence presentation correction (OCR `5ca4fa0`)
 
@@ -254,3 +264,27 @@ Read `d4-p4/packets/01` … `06` in order, fill in `reader/response-template.md`
 time, and return the file. Nothing else is needed, and no further paid inference is planned.
 The moment the returned file exists it is hashed, and only then is it compared with the known
 intent of each candidate under the frozen rubric.
+
+## 11. P4.1 verification — no reader response yet
+
+Re-checked on 2026-11-29 against research `871f9cc` and OCR `5ca4fa0`:
+
+- Six packets exist, and each cites its own appendix entry; all six cited hashes equal the
+  hash of the frozen file itself. The appendix is numbered `01`–`06` once each.
+- All eleven package checks and all thirty-seven P3 checks pass; the six raw outputs still match
+  `d4/p3/runs/live-v6/freeze.sha256` and were not touched.
+- Packet identity and order are stable: every packet, the rubric, the template and the appendix
+  index still match `d4-p4/freeze.sha256`, which was written before any response existed.
+- No executable markup, wallet address or instruction-like text appears in any packet. The
+  ordinary-review contamination stays untrusted data: the sanitiser removed only a 257-character
+  tail of unrelated text (wallet address, Chinese prose, script markup) from one
+  `suggestion_code`, kept the rest of the code and the review claim verbatim, and left the raw
+  file unchanged. The original claim is preserved in `d4/p3/runs/live-v6/O-S2/review.json` and in
+  the appendix link.
+- **No reader response exists.** The template is unfilled, there is no response file in
+  `docs/experiments/d4-p4/reader/` or anywhere else in the research or OCR tree, and no owner
+  comment on PR #15 carries template content. Maintainer engineering approvals are not treated
+  as reader-study responses.
+
+Consequently no scoring was performed, no oracle comparison was run against reader answers, and
+no adoption recommendation is made. The reader-value assessment stops at this boundary.
