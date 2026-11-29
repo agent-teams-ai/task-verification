@@ -67,7 +67,7 @@ function receiptFor(scenario) {
   for (const id of expected.satisfied) requirements[id] = "pass";
   for (const id of expected.violated) requirements[id] = "fail";
   return {
-    schema: "d4.quota-oracle-receipt/v1",
+    schema: "d4.quota-oracle-receipt/v2",
     variant: scenario,
     base: identity.base,
     head: identity.head,
