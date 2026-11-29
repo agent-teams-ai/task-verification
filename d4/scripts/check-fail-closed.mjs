@@ -28,7 +28,10 @@ function requirementsFor(scenario, override = () => null) {
   const rows = [];
   const add = (id, status) => {
     const forced = override(id, status);
-    rows.push({ id, status: forced || status, resolved: (forced || status) === "supported_satisfaction" });
+    const effective = forced || status;
+    const row = { id, status: effective, resolved: effective === "supported_satisfaction" };
+    if (effective === "insufficient_evidence") row.reason = "synthetic: source is outside the repository";
+    rows.push(row);
   };
   for (const id of expected.satisfied) add(id, "supported_satisfaction");
   for (const id of expected.violated) add(id, "confirmed_violation");

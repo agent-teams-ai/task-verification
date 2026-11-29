@@ -5,7 +5,7 @@
   "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
   "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
   "tree": "b09e073cb5abe50207c78face28d33023f78f5ae",
-  "binary_sha256": "sha256:b55eadd1f0fc653e620ce51407a6b750f658971c72ae39f733c43d468442b0da",
+  "binary_sha256": "sha256:fcf1d7ec7f59c5d476bdb8d9c778c363dc965c0853ca0ef1778aa954fd4951c7",
   "go_version": "go version go1.26.11 windows/amd64",
   "requirements": {
     "R1.1": "fail",
@@ -47,7 +47,7 @@
         "status_before": 429,
         "sweep": "100ms",
         "waited_ms": 3500,
-        "window_end": "2026-11-29T09:10:19Z"
+        "window_end": "2026-11-29T09:57:55Z"
       },
       "pass": true
     },
@@ -65,7 +65,7 @@
         "status_before": 429,
         "sweep": "1h",
         "waited_ms": 3500,
-        "window_end": "2026-11-29T09:10:20Z"
+        "window_end": "2026-11-29T09:57:56Z"
       },
       "pass": true
     },
@@ -167,6 +167,6 @@
     }
   ],
   "ordinary_tests": "PASS",
-  "generated_at": "2026-11-29T09:10:14Z",
+  "generated_at": "2026-11-29T09:57:47Z",
   "reproduced_by": "d4/scripts/evaluate.sh"
 }

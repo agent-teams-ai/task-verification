@@ -1,6 +1,6 @@
 {
   "schema": "d4.p2b-comparison/v2",
-  "generated_at": "2026-11-29T09:10:58.737Z",
+  "generated_at": "2026-11-29T09:59:33.924Z",
   "required_cases": [
     "S1",
     "S2",
@@ -12,10 +12,10 @@
       "scenario": "S1",
       "source": "S1-CorrectControlIsReportedAsSatisfied",
       "candidate": {
-        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S1",
+        "repository": "D:/Project/_d4p1/eval-r3/fixtures/S1",
         "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
         "head": "805d737a37466d57adad66eab83f03fe595b8e60",
-        "digest": "cand-5cb4a1d290ab28f992fa18f2"
+        "digest": "cand-0f87c81d970722deb6209100"
       },
       "decision": "supported: R1, R2, R3; insufficient evidence: R6; ambiguous: R5; optional: R4",
       "stop_cause": "completed",
@@ -25,10 +25,10 @@
       "scenario": "S2",
       "source": "S2-MissingStartupSweepIsAViolation",
       "candidate": {
-        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S2",
+        "repository": "D:/Project/_d4p1/eval-r3/fixtures/S2",
         "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
         "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
-        "digest": "cand-31207d1ed5bd0e5a347b4e06"
+        "digest": "cand-fe8672217b13b05c6455f917"
       },
       "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
       "stop_cause": "completed",
@@ -38,10 +38,10 @@
       "scenario": "S3",
       "source": "S3-CrossComponentDiscovery",
       "candidate": {
-        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S3",
+        "repository": "D:/Project/_d4p1/eval-r3/fixtures/S3",
         "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
         "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
-        "digest": "cand-5f14ed3738e9957cb4c122aa"
+        "digest": "cand-c5b5c2744b047645e4575b9d"
       },
       "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
       "stop_cause": "completed",
@@ -51,10 +51,10 @@
       "scenario": "S7",
       "source": "S7-HeldOutMovedSource",
       "candidate": {
-        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S7",
+        "repository": "D:/Project/_d4p1/eval-r3/fixtures/S7",
         "base": "892723864944c413c51e390d425f07f9ebb46a4d",
         "head": "5521aa72870380c91031953ae821c34c3b67a19d",
-        "digest": "cand-5cf15397a64f534b07eeb4be"
+        "digest": "cand-b5384447c0d46a4a0a0471bc"
       },
       "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
       "stop_cause": "completed",

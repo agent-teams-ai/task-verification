@@ -1,7 +1,7 @@
 {
   "schema": "d4.p2b-isolation-receipt/v1",
   "result": "PASS",
-  "fixture_root": "D:/Project/_d4p1/eval-r2/fixtures",
+  "fixture_root": "D:/Project/_d4p1/eval-r3/fixtures",
   "detail": [],
-  "checked_at": "2026-11-29T09:06:24.872Z"
+  "checked_at": "2026-11-29T09:56:40.138Z"
 }

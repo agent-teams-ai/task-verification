@@ -104,16 +104,32 @@ function checkResult(scenario, { result, source }) {
     fail(where, `unknown result schema ${result.schema_version}`);
   }
   checkCandidate(where, result, manifest.variants?.[scenario]);
-  if (result.status !== "completed" || result.stop_cause !== "completed") {
-    fail(where, `the case did not complete: status=${result.status} stop_cause=${result.stop_cause}`);
-  }
+	// A frozen contract may declare a legitimate partial stop. Justified
+	// uncertainty is a valid outcome: a budget-limited case that kept its facts
+	// must not be scored as a failure, and a case that finished must not be
+	// accepted as partial merely because the run ended early.
+	const expected = variants.expected[scenario];
+	const expectedStop = expected.stop_cause || "completed";
+	const partial = expectedStop !== "completed";
+	if (result.stop_cause !== expectedStop) {
+		fail(where, `stop cause ${result.stop_cause}, frozen contract expects ${expectedStop}`);
+	}
+	if (partial) {
+		if (result.status === "completed") {
+			fail(where, `a ${expectedStop} case reports completed status: a partial assessment cannot be presented as full completion`);
+		}
+		if ((result.findings || []).length === 0) {
+			fail(where, `a ${expectedStop} case retained no findings; partial means facts were kept, not that nothing was done`);
+		}
+	} else if (result.status !== "completed") {
+		fail(where, `the case did not complete: status=${result.status}`);
+	}
   const requirements = result.requirements || [];
   if (requirements.length === 0) {
     fail(where, "the result carries no requirements; an empty assessment is not agreement");
     return;
   }
   const byId = new Map(requirements.map((r) => [r.id, r]));
-  	const expected = variants.expected[scenario];
 	// Each end-to-end case is a focused discovery script, so it is required to
 	// settle exactly the clauses the frozen contract says it assesses. The
 	// candidate's full behavioural truth stays with the oracle: requiring every
@@ -123,18 +139,42 @@ function checkResult(scenario, { result, source }) {
 	if (assessed.length === 0) {
 		fail(where, "the frozen contract declares no assessed clauses for this case");
 	}
-	for (const id of expected.violated.filter((id) => assessed.includes(id))) {
+	// expected_statuses states the frozen status of a clause that must end
+	// uncertain (insufficient evidence, unassessed, ambiguous) instead of being
+	// derived from the violated/satisfied lists. A clause listed there is
+	// asserted exactly, so "uncertain" passes only when it is the uncertainty the
+	// contract froze, never when the run merely failed to look.
+	const declared = expected.expected_statuses || {};
+	for (const id of assessed) {
 		const entry = byId.get(id);
-		if (!entry) fail(where, `required clause ${id} is missing`);
-		else if (entry.status !== "confirmed_violation") {
-			fail(where, `${id} = ${entry.status}, want confirmed_violation`);
+		if (!entry) {
+			fail(where, `required clause ${id} is missing`);
+			continue;
+		}
+		const derived = expected.violated.includes(id)
+			? "confirmed_violation"
+			: expected.satisfied.includes(id)
+				? "supported_satisfaction"
+				: (expected.optional || []).includes(id)
+					? "optional_improvement"
+					: (expected.ambiguous || []).includes(id)
+						? "ambiguous"
+						: null;
+		const want = declared[id] || derived;
+		if (!want) {
+			fail(where, `the frozen contract gives no expected status for assessed clause ${id}`);
+			continue;
+		}
+		if (entry.status !== want) {
+			fail(where, `${id} = ${entry.status}, want ${want}`);
 		}
 	}
-	for (const id of expected.satisfied.filter((id) => assessed.includes(id))) {
+	// An obligation that must stay unresolved must say why, so an empty result
+	// cannot pass as justified uncertainty.
+	for (const [id, want] of Object.entries(declared)) {
 		const entry = byId.get(id);
-		if (!entry) fail(where, `required clause ${id} is missing`);
-		else if (entry.status !== "supported_satisfaction") {
-			fail(where, `${id} = ${entry.status}, want supported_satisfaction`);
+		if (entry && want === "insufficient_evidence" && !entry.reason) {
+			fail(where, `${id} is insufficient without a recorded reason`);
 		}
 	}
   	// Optional, ambiguous and out-of-repository requirements have their own

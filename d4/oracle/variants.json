@@ -1,6 +1,6 @@
 {
   "schema": "d4.p2b-variant-map/v1",
-  "note": "Evaluator-only. Never placed in a fixture worktree, a commit message or a task prompt. The oracle produces behaviour; this file states which frozen requirement each observed failure violates. The assessed list names the clauses each end-to-end case is required to settle; a candidate's full truth is still the violated/satisfied pair used by the oracle.",
+  "note": "Evaluator-only. Never placed in a fixture worktree, a commit message or a task prompt. The oracle produces behaviour; this file states which frozen requirement each observed failure violates. The assessed list names the clauses each end-to-end case is required to settle; a candidate's full truth is still the violated/satisfied pair used by the oracle. stop_cause states the frozen stop; expected_statuses states a status that must end uncertain rather than settled.",
   "scenario_labels": {
     "S1": "complete control",
     "S2": "missing required behaviour",
@@ -39,8 +39,14 @@
         "R2",
         "R3",
         "R4",
-        "R5"
-      ]
+        "R5",
+        "R6"
+      ],
+      "stop_cause": "completed",
+      "expected_statuses": {
+        "R5": "ambiguous",
+        "R6": "insufficient_evidence"
+      }
     },
     "S2": {
       "violated": [
@@ -63,7 +69,8 @@
       "role": "development",
       "assessed": [
         "R1.1"
-      ]
+      ],
+      "stop_cause": "completed"
     },
     "S3": {
       "violated": [
@@ -87,7 +94,8 @@
       "assessed": [
         "R1.1",
         "R1.2"
-      ]
+      ],
+      "stop_cause": "completed"
     },
     "S7": {
       "violated": [
@@ -111,7 +119,8 @@
       "mechanism": "S3",
       "assessed": [
         "R1.2"
-      ]
+      ],
+      "stop_cause": "completed"
     }
   },
   "uncovered": {

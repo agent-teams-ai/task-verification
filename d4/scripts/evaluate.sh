@@ -76,4 +76,7 @@ node "$d4/scripts/check-fail-closed.mjs" \
   "$d4/oracle/variants.json" "$d4/candidates/match.json" \
   "$d4/scripts/compare-results.mjs" "$work/fail-closed"
 
+echo "== 7. justified uncertainty must be accepted, not smoothed over =="
+node "$d4/scripts/check-uncertainty.mjs" "$d4/scripts/compare-results.mjs" "$work/uncertainty"
+
 echo "done; receipts in $receipts"
