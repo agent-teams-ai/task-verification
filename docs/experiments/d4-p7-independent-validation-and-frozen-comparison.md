@@ -25,7 +25,8 @@ model and endpoint it would run with.
 [46313375010](https://github.com/agent-teams-ai/open-code-review/actions/runs/46313375010) **failed**:
 the P6 file split left `import ()` in `internal/requirementstask/tools_util.go`, `gofmt -s` rewrites
 it, and `make check` + `git diff --exit-code` therefore failed on an otherwise clean tree. P6 had
-been reported as qualified. Fixed in `54ba6ce` (one empty block removed, no behaviour change).
+been reported as qualified. Fixed in `54ba6ce` (one empty block removed, no behaviour change); Managed OCR CI
+run [46315705087](https://github.com/agent-teams-ai/open-code-review/actions/runs/46315705087) then passed on that head.
 
 Also corrected by this phase's independent checks: the P6 corpus registry was **not** a validated
 corpus (see §2), and the P5 reconciliation gap is now explained (§5, prior liabilities).
@@ -218,7 +219,7 @@ evidence, not reliability; this phase has neither.
 | P7 design tests | 9/9 pass |
 | Secret scan | no provider key, token or credential in any changed file; the registry and design quote only public metadata |
 | Shared upstream touchpoints | none added by P6/P7 — the diff `e9aff15..54ba6ce` touches only owned files (27 files, +2,593/−2,144) |
-| CI | P6 run 46313375010 **failed**; fix pushed as `54ba6ce`, run 46315705087 |
+| CI | P6 run 46313375010 **failed**; fix pushed as `54ba6ce`, run [46315705087](https://github.com/agent-teams-ai/open-code-review/actions/runs/46315705087) **passed** |
 
 ## 8. Limitations
 
