@@ -1,6 +1,8 @@
 # D4-P5 — autonomous task understanding and real-project qualification
 
-Status: **`D4_P5_COMPLETE — AUTONOMOUS_AND_REAL_PROJECT_QUALIFIED`**
+Status: **`D4_P5_COMPLETE — AUTONOMOUS_AND_REAL_PROJECT_QUALIFIED; ONE_REPRODUCED_INTERPRETIVE_GAP; GENERALIZATION_UNQUALIFIED`**
+
+P6 reconciliation: the two provider-terminated runs (`RR-omit-C` and the ordinary-review 24-request run) are environment failures, not successful evaluations. Only `RR-omit-B`'s false completion and the completed fixture controls count as completed real-project evidence.
 
 Ten measured runs of one adaptive task: the native Requirements Investigator launched with only the
 owner's sentence (no requirement inventory), the same investigator with the repository's own tests

@@ -1,6 +1,6 @@
 # D4 — Adaptive OCR Requirements Investigation: living plan
 
-**Status: ACTIVE — P3 and P4 delivered; P5 delivered `D4_P5_COMPLETE` (autonomous short-task interpretation plus a real-repository qualification, with one reproduced interpretive gap and a provider-side budget stop). Next priorities are the value-shape fix, the reproducible corpus, the owner's new mechanism hypotheses, and bringing the owned module into the 400-line policy. Human reader value remains unmeasured and is not a blocker.**  
+**Status: ACTIVE — P3, P4 and P5 delivered; P6 offline work delivered: 400-line guard and refactor, initial corpus, external mechanism review, prompt-level value-shape guidance. Live BEFORE/AFTER remains blocked by the exhausted provider workspace budget. Human reader value remains unmeasured and is not a blocker.**  
 **Owner direction updated: 2026-11-29.** Working-plan maintainer: Hassan. Decision/report reader: Iliya.
 
 This opening section is the current operational plan. The owner has delegated routine engineering and experimental decisions, including the model, provider, reasoning profile, request/token limits and reasonable spending within the agreed research scope. The earlier separate P1/P2/P3 permission requests, historical budget proposals and wait-for-owner instructions below and in the old execution card are superseded. Preserve historical evidence and distinguish the authorization to proceed from evidence of work actually performed.

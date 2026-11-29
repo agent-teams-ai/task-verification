@@ -1,0 +1,59 @@
+{
+  "schema": "d4.corpus/v1",
+  "cases": [
+    {
+      "id": "fixture-quota-s1-correct-control",
+      "project": "quota-service",
+      "status": "qualified",
+      "base_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
+      "head_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
+      "task_complexity": "short",
+      "repository_complexity": "small",
+      "classification": "correct",
+      "owner_task_hash": "sha256:pending",
+      "verification_commands": ["go test ./..."],
+      "evaluator_truth_isolated": true
+    },
+    {
+      "id": "fixture-quota-s2-missing-feature",
+      "project": "quota-service",
+      "status": "qualified",
+      "base_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
+      "head_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
+      "task_complexity": "short",
+      "repository_complexity": "small",
+      "classification": "incomplete",
+      "owner_task_hash": "sha256:pending",
+      "verification_commands": ["go test ./..."],
+      "evaluator_truth_isolated": true
+    },
+    {
+      "id": "review-router-good-head",
+      "project": "review-router",
+      "status": "qualified",
+      "base_commit": "f69e348a",
+      "head_commit": "460ddc95",
+      "task_complexity": "short",
+      "repository_complexity": "large",
+      "classification": "correct",
+      "owner_task_hash": "sha256:pending",
+      "verification_commands": ["npm test"],
+      "evaluator_truth_isolated": true
+    },
+    {
+      "id": "review-router-omit-3439b317",
+      "project": "review-router",
+      "status": "qualified",
+      "base_commit": "f69e348a",
+      "head_commit": "3439b317",
+      "task_complexity": "short",
+      "repository_complexity": "large",
+      "classification": "incomplete",
+      "owner_task_hash": "sha256:pending",
+      "verification_commands": ["npm test"],
+      "evaluator_truth_isolated": true
+    }
+  ],
+  "qualified_count": 4,
+  "candidate_count": 0
+}
