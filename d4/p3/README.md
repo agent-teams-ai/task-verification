@@ -65,8 +65,8 @@ Not proven:
   not authorized. `openai/gpt-5.2` is listed by the provider at the prices used here;
   that does not establish account access.
 - **Exact billed input tokens.** The admission bound is
-  `serialized body bytes + 64`, a proven upper bound for a byte-level tokenizer, not a
-  token count. It is falsified on the first live reply if reported input exceeds the
+  `forwarded body bytes (≤ 28,160) + 576 framing tokens`, a proven upper bound for the
+  byte term and a conservative maximum for the framing term, not a token count. It is falsified on the first live reply if reported input exceeds the
   ceiling; the proxy then charges the truth and halts.
 - **Live provider behaviour.** The fake upstream is not a provider: it proves the
   control path, not model quality, latency, rate limits or the real usage fields.

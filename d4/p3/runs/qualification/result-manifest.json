@@ -1,10 +1,10 @@
 {
   "schema": "d4-p3.result-manifest/v1",
-  "generated_at": "2026-11-29T13:52:19.599Z",
+  "generated_at": "2026-11-29T14:31:50.919Z",
   "manifest": "D:\\Project\\_d4p1\\tv\\d4\\p3\\manifest.json",
   "identity": {
-    "ocr_commit": "fdf4e4619ceaff723630ae84ef59f90a731df2b7",
-    "research_commit": "baa4d5c20bef237a544bbccb280a1df56c8b4045",
+    "ocr_commit": "84686b7378df85641f70c321780334127975c472",
+    "research_commit": "d4c7b075c4002c170f53175de4a1346b79f19e35",
     "owner_task_sha256": "8adefdda02defb2770013665a0d12dbc0bb4419c5e0b597a701f4a2c15de996d"
   },
   "allocation": {
@@ -79,8 +79,8 @@
       "native": {
         "exit_code": 0,
         "signal": null,
-        "elapsed_ms": 591,
-        "command": "D:/Project/_d4p1/ocr-p3.exe requirements --repo D:\\Project\\_d4p1\\d4p3-out3\\worktrees\\R-S1 --base edca0d56d5364d91ba77e51f8976408ce472f1b0 --head 805d737a37466d57adad66eab83f03fe595b8e60 --max-requests 8 --out D:\\Project\\_d4p1\\d4p3-out3\\R-S1\\requirements --live --llm-url http://127.0.0.1:55155/responses --llm-token p3-run-r-s1-capability --model openai/gpt-5.2 --llm-protocol openai-responses --max-completion-tokens 8192 --run-label R-S1 --candidate internal/worker/expiry.go --requirement R1=An expired quota window is rolled over without operator action. --requirement R1.1=The window is re-armed before the service serves requests after a restart. --requirement R1.2=An entry that was exhausted becomes admissible once its window has been swept. --requirement R1.3=The re-armed window starts at the sweep instant. --requirement R2=A closed plan is refused even when quota remains. --requirement R3=Usage recorded before a restart is not forgotten. --requirement R4=Expose a counter for completed sweeps. --requirement R5=Sweeps stay cheap enough not to show up in admission latency. --requirement R6=The billing reconciler must not double-count a reset.",
+        "elapsed_ms": 3276,
+        "command": "D:/Project/_d4p1/ocr-p3.exe requirements --repo D:\\Project\\_d4p1\\d4p3-audit\\worktrees\\R-S1 --base edca0d56d5364d91ba77e51f8976408ce472f1b0 --head 805d737a37466d57adad66eab83f03fe595b8e60 --max-requests 8 --out D:\\Project\\_d4p1\\d4p3-audit\\R-S1\\requirements --live --llm-url http://127.0.0.1:65383/responses --llm-token p3-run-r-s1-capability --model openai/gpt-5.2 --llm-protocol openai-responses --max-completion-tokens 8192 --run-label R-S1 --candidate internal/worker/expiry.go --requirement R1=An expired quota window is rolled over without operator action. --requirement R1.1=The window is re-armed before the service serves requests after a restart. --requirement R1.2=An entry that was exhausted becomes admissible once its window has been swept. --requirement R1.3=The re-armed window starts at the sweep instant. --requirement R2=A closed plan is refused even when quota remains. --requirement R3=Usage recorded before a restart is not forgotten. --requirement R4=Expose a counter for completed sweeps. --requirement R5=Sweeps stay cheap enough not to show up in admission latency. --requirement R6=The billing reconciler must not double-count a reset.",
         "requirements_status": "partial",
         "requirements_stop_cause": "budget_exhausted",
         "requirements_requests": 8,
@@ -89,9 +89,9 @@
       "status": "partial",
       "partial": true,
       "receipt_paths": {
-        "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-out3\\R-S1\\proxy-ledger.jsonl",
-        "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-out3\\R-S1\\upstream-receipts.jsonl",
-        "run_log": "D:\\Project\\_d4p1\\d4p3-out3\\R-S1\\run.log"
+        "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-audit\\R-S1\\proxy-ledger.jsonl",
+        "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-audit\\R-S1\\upstream-receipts.jsonl",
+        "run_log": "D:\\Project\\_d4p1\\d4p3-audit\\R-S1\\run.log"
       },
       "settled": true
     },
@@ -124,8 +124,8 @@
       "native": {
         "exit_code": 0,
         "signal": null,
-        "elapsed_ms": 1012,
-        "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --format json --output D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\review.json --timeout 10 --concurrency 1",
+        "elapsed_ms": 7651,
+        "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --format json --output D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\review.json --timeout 10 --concurrency 1",
         "requirements_status": null,
         "requirements_stop_cause": null,
         "requirements_requests": null,
@@ -134,9 +134,9 @@
       "status": "complete",
       "partial": false,
       "receipt_paths": {
-        "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\proxy-ledger.jsonl",
-        "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\upstream-receipts.jsonl",
-        "run_log": "D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\run.log"
+        "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\proxy-ledger.jsonl",
+        "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\upstream-receipts.jsonl",
+        "run_log": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\run.log"
       },
       "settled": true
     }

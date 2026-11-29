@@ -18,6 +18,15 @@ been run for this card and no live request has been dispatched.
 P1 `c38a6be` and P2a `454d0ee` remain ancestors. The P0 integration adds one commit
 on top of the P2b-R4 head; it rewrites nothing and changes no default behaviour.
 
+**P0.1 audit corrections** (this commit): the input framing allowance was raised from
+64 to 576 tokens and the body bound lowered from 28,672 to 28,160 bytes with the total
+reservation unchanged; the launcher's baseline check was corrected to require the
+frozen baseline as an ancestor *and* — for a live run — the reviewed integration
+commit as HEAD, instead of rejecting the committed integration state; three adversarial
+proxy tests were added. The arithmetic was recomputed independently of `limits.mjs`
+and matched to the cent: 1.319808 + 1.319808 + 1.319808 + 2.237312 + 2.237312 +
+2.237312 = 10.671360.
+
 ## 2. The comparator, corrected
 
 The earlier card named `ocr review --analysis` as ordinary OCR. That command runs the
@@ -99,11 +108,27 @@ is not given to either path.
 
 ## 5. Per-request and per-run envelope
 
-Input admission is `serialized body bytes ≤ 28,672` at the proxy, reserved as 28,736
-tokens (bytes + 64 format-token allowance). That is a **proven upper bound**, not a
-token count: a byte-level tokenizer never emits more tokens than bytes, and only
-format special tokens cover none. The bound is falsified by the first live reply whose
-reported input exceeds it; the proxy then charges the truth and halts.
+Input admission is `forwarded body bytes ≤ 28,160` at the proxy, reserved as 28,736
+  tokens: 28,160 body bytes plus a **576-token framing allowance**. The byte term is a
+  proven upper bound on the tokens those bytes can occupy (a byte-level tokenizer never
+  emits more tokens than bytes); the framing term covers what the provider adds outside
+  the body (role delimiters, response-format wrappers, tool-call boundaries) and is a
+  conservative maximum for a request of this shape, not a measured count.
+
+  Three checks make the claim auditable rather than assumed:
+
+  1. the byte ceiling is enforced on the **forwarded** payload, after the proxy injects
+     the output ceiling and the reasoning profile — a body admitted at the received
+     ceiling is refused once those injections grow it;
+  2. the reservation (28,736) is never below `forwarded bytes + 576`, asserted in
+     `d4/p3/tests/proxy-restart.test.mjs`;
+  3. the first live reply whose reported input exceeds 28,736 is charged at its true
+     value and halts the stage, so the error is bounded by one request and is visible.
+
+  The P0 figure of 28,672 bytes with a 64-token allowance was withdrawn in the P0.1
+  audit: 64 tokens is not demonstrably above provider framing. The total reservation is
+  unchanged, so no cost moved. The largest forwarded body measured on either native
+  path is 23,966 bytes, so the tighter byte bound does not starve them.
 
 | Run | Path | Max requests | Max input tokens | Max output/reasoning tokens | Max USD liability |
 | --- | --- | --- | --- | --- | --- |
@@ -136,7 +161,9 @@ admitted requests at their maximum permitted cost.
 The margin above is thin but real: the envelope is *enforced*, so exceeding it stops
 the batch rather than overspending. If Iliya wants scientific headroom (10 requests
 per path instead of 8), the bound becomes **12.730368**, which needs a **13.00**
-ceiling. The trade-off is explicit: 8 requests per Requirements run allow up to 6
+ceiling. A second, cheaper option if medium reasoning turns out to exhaust the
+Requirements output cap: raise that cap from 8,192 to 12,288 tokens, which costs
+**12.047616** and also needs **13.00**. Neither option is adopted silently here. The trade-off is explicit: 8 requests per Requirements run allow up to 6
 investigation rounds plus compression and finalization, which is enough to see
 whether the model investigates usefully, but a model that spends two rounds on one
 source may end partial more often. Partial runs are recorded as outcomes, not retried
@@ -175,6 +202,9 @@ with the real binary, the real proxy and a scripted Responses-API upstream.
 | Batch ceiling, run cap, duplicate key, corruption, unresolved liability | run | `tests/ledger.test.mjs` (12 tests) |
 | Two processes competing for the last reservation | run | `tests/ledger.test.mjs` |
 | Reasoned effort actually forwarded is `medium` on both paths | run | proxy ledger `injectedReasoningEffort` ×9 |
+| Reservation covers forwarded bytes plus the framing allowance | run | `the reservation dominates every forwarded byte…` |
+| Body at the byte ceiling refused after proxy mutations | run | `a body at the byte ceiling is refused once proxy mutations grow it` |
+| Malformed body refused before dispatch | run | `malformed JSON is refused before dispatch` |
 
 Totals of the two qualification runs: 9 admitted requests, 0 refusals, 0 halts,
 $0.107520 charged, native reports retained (Requirements `partial`, review `complete`).
@@ -207,6 +237,17 @@ bypasses the proxy is still unbounded in requests. The curve is therefore titled
 - The fake upstream proves the control path, not model quality, latency or limits.
 - If a live run halts mid-batch, the remaining runs do not start until reconciliation;
   that is a stop, not a retry.
+- **Next-family suite (D3 regression suite) does not run in this workspace.**
+  `synthetic/next-family/lib/measure.mjs` imports the pinned Gateway SDK at
+  `<research>/../agent-teams-ai-task-verification-m2/.isolation-tmp/d12/sdk-src/packages/account-gateway/dist/llm/index.js`.
+  That path is produced only by the CI qualification procedure, which clones
+  `SDK_COMMIT 539418d5935a9e336d480b128a1cdb93c1daa6e1`, installs it with pnpm and packs
+  it; the packed artifact is not retained in the repository and this audit does not
+  fetch it. `proxy-limits.test.mjs` and `serialize.test.mjs` fail at import for that
+  reason (reproduced with the proxy change stashed, so it predates P0). The proxy
+  behaviours they cover that this experiment relies on are exercised by
+  `d4/p3/tests/proxy-restart.test.mjs` (11 tests) against the same proxy file, but the
+  D3 suite itself is **not** claimed to pass.
 
 ## 11. Decisions for Iliya
 
@@ -220,3 +261,13 @@ bypasses the proxy is still unbounded in requests. The curve is therefore titled
    oracle truth only after all six are scored.
 5. **Confirm that a partial run is a result**, not a reason to re-run with a larger
    envelope.
+
+### The exact permission requested
+
+> Iliya: I am asking for permission to spend at most **USD 11.00** on six real-model
+> runs of the frozen S1/S2/S3 comparison, plus one read-only `GET /v1/models` call that
+> costs nothing, using `openai/gpt-5.2` on OpenRouter with reasoning effort `medium`,
+> at most 8 requests per run and 48 in total. If you prefer more headroom, say
+> **USD 13.00** instead, which buys 10 requests per run or a larger Requirements output
+> cap. Nothing runs until you answer, and the launcher stops the batch if any ceiling
+> is reached.

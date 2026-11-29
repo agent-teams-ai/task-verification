@@ -10,7 +10,7 @@
     "total_tokens": 6272,
     "input_tokens": 6144,
     "output_tokens": 128,
-    "elapsed": "0s"
+    "elapsed": "6s"
   },
   "tool_calls": {
     "total": 0,
@@ -28,10 +28,10 @@
       ]
     }
   ],
-  "session_id": "e7f03b98-ad70-426f-8382-42a4824ddc06",
+  "session_id": "d40fe93d-5d44-4c39-bfc9-c11adafa90dd",
   "manifest": {
     "schema_version": "ocr.run-manifest/v1",
-    "run_id": "e7f03b98-ad70-426f-8382-42a4824ddc06",
+    "run_id": "d40fe93d-5d44-4c39-bfc9-c11adafa90dd",
     "operation": "review",
     "terminal_state": "complete",
     "repository": {},
@@ -50,7 +50,7 @@
       "configured_concurrency": 1,
       "max_tool_request_times": 100,
       "rule_config_sha256": "77361ee3e7a3ab0b4ab3b6fbe56c09c7c02e83722fcce12db220c2af88cd9d4e",
-      "runtime_config_sha256": "f458b8b10a87935d6db6c0d4ebc803a24caa6a0719d53393e11fdab140fa14dc"
+      "runtime_config_sha256": "32b30d9b118ebe1f8d12297347dedb8a8d62ce02dcbab3a581f9e3786ca91d8d"
     },
     "coverage": {
       "selected": [
@@ -72,6 +72,6 @@
       "waived": [],
       "excluded": []
     },
-    "elapsed_ms": 423
+    "elapsed_ms": 6428
   }
 }

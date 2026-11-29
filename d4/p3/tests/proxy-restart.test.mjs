@@ -10,7 +10,14 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { INPUT_BODY_BYTES, INPUT_TOKEN_CEILING, MODEL, REASONING_EFFORT, SERVICE_TIER } from "../limits.mjs";
+import {
+  INPUT_BODY_BYTES,
+  INPUT_TOKEN_CEILING,
+  MODEL,
+  REASONING_EFFORT,
+  SERVICE_TIER,
+  SPECIAL_TOKEN_ALLOWANCE,
+} from "../limits.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROXY = path.join(HERE, "..", "..", "..", "synthetic", "tooling", "openrouter-bounded-proxy.mjs");
@@ -142,6 +149,65 @@ test("an in-flight reservation survives a kill and halts the restarted stage", a
     assert.equal(error.error.message, "proxy_halted");
   } finally {
     await second.stop();
+  }
+});
+
+// The reservation must dominate what is actually forwarded, after the proxy has
+// injected the output ceiling and the reasoning profile. That is the only version of
+// the bound that can be defended: the provider tokenizes the forwarded bytes.
+test("the reservation dominates every forwarded byte plus the framing allowance", async () => {
+  const dir = tempDir();
+  const pair = await startPair({ dir, maxRequests: 1 });
+  try {
+    const payload = { model: MODEL, input: "y".repeat(INPUT_BODY_BYTES - 600) };
+    const response = await call(pair.url, JSON.stringify(payload));
+    assert.equal(response.status, 200);
+    const log = fs.readFileSync(pair.ledger, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+    const reserved = log.find((entry) => entry.decision === "reserved");
+    const forwarded = log.find((entry) => entry.decision === "forwarded");
+    assert.equal(reserved.reservedIn, INPUT_TOKEN_CEILING);
+    assert.ok(
+      reserved.reservedIn - forwarded.forwardedBytes >= SPECIAL_TOKEN_ALLOWANCE,
+      `reservation ${reserved.reservedIn} does not leave ${SPECIAL_TOKEN_ALLOWANCE} tokens over ${forwarded.forwardedBytes} forwarded bytes`,
+    );
+  } finally {
+    await pair.stop();
+  }
+});
+
+// A body admitted at the byte ceiling is still refused when the proxy's own
+// injections would push the forwarded payload past it: the check runs on the final
+// bytes, not the received ones.
+test("a body at the byte ceiling is refused once proxy mutations grow it", async () => {
+  const dir = tempDir();
+  const pair = await startPair({ dir, maxRequests: 2 });
+  try {
+    const empty = JSON.stringify({ model: MODEL, input: "" });
+    const pad = INPUT_BODY_BYTES - Buffer.byteLength(empty);
+    const padded = JSON.stringify({ model: MODEL, input: "z".repeat(pad) });
+    assert.equal(Buffer.byteLength(padded), INPUT_BODY_BYTES);
+    assert.doesNotThrow(() => JSON.parse(padded));
+    const refused = await call(pair.url, padded);
+    assert.equal(refused.status, 413);
+    const body = await refused.json();
+    assert.match(JSON.stringify(body), /proxy_forward_bytes_exceeded|proxy_input_ceiling_exceeded/);
+    const log = fs.readFileSync(pair.ledger, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+    assert.equal(log.filter((entry) => entry.decision === "forwarded").length, 0);
+  } finally {
+    await pair.stop();
+  }
+});
+
+test("malformed JSON is refused before dispatch", async () => {
+  const dir = tempDir();
+  const pair = await startPair({ dir, maxRequests: 2 });
+  try {
+    const refused = await call(pair.url, '{"model": "openai/gpt-5.2", "input": ');
+    assert.ok([400, 413].includes(refused.status), `status ${refused.status}`);
+    const log = fs.readFileSync(pair.ledger, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+    assert.equal(log.filter((entry) => entry.decision === "forwarded").length, 0);
+  } finally {
+    await pair.stop();
   }
 });
 

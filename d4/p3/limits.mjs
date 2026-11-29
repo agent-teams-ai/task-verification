@@ -41,9 +41,26 @@ export const PRICING = Object.freeze({
   retrieved: "2026-11-29",
 });
 
-/** Serialized body bytes admitted for one request. */
-export const INPUT_BODY_BYTES = 28_672;
-export const SPECIAL_TOKEN_ALLOWANCE = 64;
+/**
+ * Serialized bytes admitted for one request, after every proxy mutation.
+ *
+ * 28,160 bytes is above the largest body the two native paths produce (23,909 B
+ * measured for ordinary review; Requirements bodies are smaller), so the bound
+ * does not starve either path. The remaining 576 tokens of the unchanged 28,736
+ * ceiling are the framing allowance below.
+ */
+export const INPUT_BODY_BYTES = 28_160;
+
+/**
+ * Provider framing not carried by the body bytes: role/delimiter tokens for the
+ * conversation, response-format wrappers and tool-call boundaries. It is not
+ * derivable offline and is not a token count; it is a conservative maximum for a
+ * request this shape (tens of messages, a handful of tool schemas), and it is
+ * checked against reported usage on the first live reply.
+ */
+export const SPECIAL_TOKEN_ALLOWANCE = 576;
+
+/** Reservation per request: unchanged at 28,736, now body 28,160 + framing 576. */
 export const INPUT_TOKEN_CEILING = INPUT_BODY_BYTES + SPECIAL_TOKEN_ALLOWANCE;
 
 /**

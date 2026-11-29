@@ -27,8 +27,8 @@
   "native": {
     "exit_code": 0,
     "signal": null,
-    "elapsed_ms": 1012,
-    "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --format json --output D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\review.json --timeout 10 --concurrency 1",
+    "elapsed_ms": 7651,
+    "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --format json --output D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\review.json --timeout 10 --concurrency 1",
     "requirements_status": null,
     "requirements_stop_cause": null,
     "requirements_requests": null,
@@ -37,9 +37,9 @@
   "status": "complete",
   "partial": false,
   "receipt_paths": {
-    "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\proxy-ledger.jsonl",
-    "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\upstream-receipts.jsonl",
-    "run_log": "D:\\Project\\_d4p1\\d4p3-out3\\O-S1\\run.log"
+    "proxy_ledger": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\proxy-ledger.jsonl",
+    "upstream_receipts": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\upstream-receipts.jsonl",
+    "run_log": "D:\\Project\\_d4p1\\d4p3-audit\\O-S1\\run.log"
   },
   "settled": true
 }

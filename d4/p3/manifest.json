@@ -96,8 +96,8 @@
   ],
   "limits": {
     "approved_ceiling_usd": 11.0,
-    "input_body_bytes": 28672,
-    "input_special_token_allowance": 64,
+    "input_body_bytes": 28160,
+    "input_special_token_allowance": 576,
     "input_token_ceiling": 28736,
     "paths": {
       "R": {

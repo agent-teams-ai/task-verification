@@ -89,11 +89,15 @@ const sha256 = (buffer) => crypto.createHash("sha256").update(buffer).digest("he
 function verifyIdentities() {
   const ocr = manifest.repositories.ocr;
   const head = git(ocr.path, "rev-parse", "HEAD");
-  if (head !== ocr.commit) fail("ocr_commit_mismatch", { expected: ocr.commit, actual: head });
-  // The frozen baseline must remain an ancestor: the P0 integration may add
+  // The frozen baseline must be HEAD or an ancestor of it: the P0 integration adds
   // commits, but it may not rewrite or silently advance past the qualified state.
+  // An unrelated HEAD (a different branch checked out by mistake) is refused.
   if (head !== ocr.commit && git(ocr.path, "merge-base", "--is-ancestor", ocr.commit, head) === null) {
-    fail("ocr_baseline_not_ancestor", { baseline: ocr.commit, head });
+    fail("ocr_commit_mismatch", { expected: ocr.commit, actual: head });
+  }
+  // A live run must run the reviewed integration commit, not merely its baseline.
+  if (ocr.qualification_commit && head !== ocr.qualification_commit) {
+    fail("ocr_qualification_commit_mismatch", { expected: ocr.qualification_commit, actual: head });
   }
   // A live run must start from a committed state; offline qualification may carry
   // the integration changes and records their diff digest instead.
