@@ -137,3 +137,94 @@ refused with no content and no observation produced.
 See `d4/README.md`. The one-line entry point is
 `OCR_REPO=<ocr checkout> d4/scripts/evaluate.sh <work-dir>`; it writes the receipts
 listed above and exits non-zero when the qualification is not `PASS`.
+
+## 10. R2 corrections (2026-11-29)
+
+The maintainer review of D4-P2b found that the oracle's receipt identity, the
+background-recovery probe and the evaluation gate were weaker than the report
+claimed. This section is versioned evidence for the correction; sections 1–9 are
+preserved as the original record.
+
+### 10.1 Receipt identity now comes from the manifest
+
+Before: `d4/oracle/main.go` recorded `base = git rev-parse HEAD~1`. For S2 and S7,
+whose histories contain two commits, that is not the candidate base in
+`d4/candidates/match.json`. S2's receipt said base `805d737a…` while the manifest
+base is `edca0d56…`.
+
+Now: `-base` and `-head` are required flags, sourced from the frozen manifest by
+`scripts/evaluate.sh`, and verified against the repository (`HEAD` must equal the
+manifest head, and the manifest base must resolve to itself) before any probe runs.
+A missing flag is an error, not a fallback.
+
+Receipt schema is now `d4.quota-oracle-receipt/v2`. The previous receipts remain
+in git history at `475fb85`; their digests are recorded here so the replacement is
+auditable rather than silent:
+
+| Receipt | v1 digest (475fb85, first 16) | v2 digest (first 16) |
+| ------- | ----------------------------- | -------------------- |
+| S1      | c2b2f8d735929227              | 940e4d09c8c1add5     |
+| S2      | 00d4ea31822b696c              | d01f43345a7e6ade     |
+| S3      | 49678fea011123e0              | 138d526732f5f43a     |
+| S7      | e86d2a14b11baa66              | 32191b4815270589     |
+
+### 10.2 Startup recovery and background recovery are separate probes
+
+`probeExhaustThenRestart` (startup sweep, process restarted with a later pinned
+clock) and `probeExhaustThenTick` (restart, then wait for a tick) both restarted
+the service, so the startup sweep could satisfy an intended background-worker
+check. That is no longer the evidence for background recovery.
+
+`background_sweep_recovers_in_process` runs one process on the real clock with a
+two-second window and a 100 ms sweeper interval, exhausts the quota, waits 3.5 s
+without restarting, and checks admission again. The listen address is random per
+process and `/healthz` must still answer, so an unchanged address is evidence that
+no restart occurred.
+
+`background_recovery_requires_a_worker` is the negative control: the same
+scenario with `-sweep 1h`. It must not recover, which is what makes the live probe
+evidence about the worker rather than about admission-time laziness.
+
+Observed on the corrected receipts:
+
+| Variant | in-process background recovery | worker-disabled control |
+| ------- | ------------------------------ | ----------------------- |
+| S1      | recovered                      | not recovered           |
+| S2      | recovered                      | not recovered           |
+| S3      | stayed refused                 | not recovered           |
+| S7      | stayed refused                 | not recovered           |
+
+### 10.3 Evaluation fails closed
+
+`scripts/compare-results.mjs` is now `d4.p2b-comparison/v2` and exits non-zero
+unless every required case produced a result, every result completes, every
+candidate head/base matches the manifest, every required clause is settled in the
+frozen direction, no unexpected violation appears, optional/ambiguous/out-of-repo
+requirements keep their own statuses, coverage is non-empty, the owner text digest
+is frozen, every required receipt exists at the current schema with matching
+identity and digests, and both required probes agree with the frozen truth.
+
+`scripts/check-fail-closed.mjs` encodes the three maintainer counterexamples as
+executable regressions:
+
+| Case | Construction | Expected | Observed |
+| ---- | ------------ | -------- | -------- |
+| baseline | complete consistent set | exit 0 | exit 0 |
+| A | only S1, `requirements: []`, other cases absent | non-zero | exit 1 |
+| B | R5 and R6 reported satisfied | non-zero | exit 1 |
+| C | S3 without its expected violation | non-zero | exit 1 |
+
+### 10.4 Requirement provenance
+
+R6 was labelled `owner_stated` although the frozen owner text never mentions
+billing. It is now `evaluator_supplied` with provenance naming the evaluator, and
+the OCR intent record reports it separately from the owner-derived set instead of
+counting it as mandatory.
+
+### 10.5 What this still does not prove
+
+- No model ran: these are substrate and ground-truth qualifications.
+- The evaluated cases are focused discovery scripts; each is required to settle
+  only the clauses in its `assessed` list, which is stated in `oracle/variants.json`.
+- S7's mechanism is S3's; it remains a source-discovery case, not an independent
+  defect.

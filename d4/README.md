@@ -87,3 +87,17 @@ requirement ids and oracle paths, and records the result in
 `receipts/isolation.json`. The OCR end-to-end suite additionally attempts to read
 the oracle and the fixture's git metadata through the review tool and requires the
 attempts to be refused.
+
+## R2 correction notes
+
+Receipts are `d4.quota-oracle-receipt/v2` and require `-base`/`-head` from
+`candidates/match.json`; `HEAD~1` is never used. Evaluation is fail-closed and the
+three review counterexamples run as regressions:
+
+```
+node d4/scripts/check-fail-closed.mjs d4/oracle/variants.json \
+  d4/candidates/match.json d4/scripts/compare-results.mjs <work-dir>
+```
+
+See `docs/experiments/d4-p2b-quota-fixture.md` §10 for the corrected identities,
+receipt digests and probe results.
