@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "llm": {
+    "model": "openai/gpt-5.2"
+  },
+  "message": "Review complete: 0 finding(s) across 1 selected item(s).",
+  "summary": {
+    "files_reviewed": 1,
+    "comments": 0,
+    "total_tokens": 6272,
+    "input_tokens": 6144,
+    "output_tokens": 128,
+    "elapsed": "0s"
+  },
+  "tool_calls": {
+    "total": 0,
+    "by_tool": {},
+    "failure": 0,
+    "failure_by_tool": {},
+    "failure_details": []
+  },
+  "comments": [],
+  "groups": [
+    {
+      "label": "internal/worker/expiry.go",
+      "files": [
+        "internal/worker/expiry.go"
+      ]
+    }
+  ],
+  "session_id": "e7f03b98-ad70-426f-8382-42a4824ddc06",
+  "manifest": {
+    "schema_version": "ocr.run-manifest/v1",
+    "run_id": "e7f03b98-ad70-426f-8382-42a4824ddc06",
+    "operation": "review",
+    "terminal_state": "complete",
+    "repository": {},
+    "input": {
+      "mode": "range",
+      "requested_from": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "requested_head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "resolved_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "resolved_head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "exact_range": "edca0d56d5364d91ba77e51f8976408ce472f1b0..805d737a37466d57adad66eab83f03fe595b8e60",
+      "source_artifact_sha256": "3b5d34abcf7201ed4bc2c3194807fb9bf13b3ea601c3d8ffbbb24c2f6fc0f189"
+    },
+    "execution": {
+      "ocr_version": "dev",
+      "model": "openai/gpt-5.2",
+      "configured_concurrency": 1,
+      "max_tool_request_times": 100,
+      "rule_config_sha256": "77361ee3e7a3ab0b4ab3b6fbe56c09c7c02e83722fcce12db220c2af88cd9d4e",
+      "runtime_config_sha256": "f458b8b10a87935d6db6c0d4ebc803a24caa6a0719d53393e11fdab140fa14dc"
+    },
+    "coverage": {
+      "selected": [
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "c07d5cc199d653061de1d4dd443f9fa900d72126e7c92c8031884b5c2178fe4c"
+        }
+      ],
+      "completed": [
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "c07d5cc199d653061de1d4dd443f9fa900d72126e7c92c8031884b5c2178fe4c"
+        }
+      ],
+      "reused": [],
+      "failed": [],
+      "waived": [],
+      "excluded": []
+    },
+    "elapsed_ms": 423
+  }
+}

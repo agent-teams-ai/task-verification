@@ -1,207 +1,222 @@
-# D4-P3 execution card — real-model comparison, planning only
+# D4-P3 execution card — six-run real-model comparison
 
-Status: **planning complete, not authorized for execution.** No inference has been
-run for this card, and no request in this document has been dispatched.
+Status: **offline launcher qualified; live execution not authorized.**
+Owner: Iliya. Supersedes the planning-only card of 2026-11-29. No paid inference has
+been run for this card and no live request has been dispatched.
 
-Owner: Iliya. Prepared for D4-P2b-R4.
+## 1. Revisions
 
-## 1. Question this run answers
+| Item | Value |
+| --- | --- |
+| OCR baseline (frozen P2b-R4) | `fdf4e4619ceaff723630ae84ef59f90a731df2b7` |
+| OCR P0 integration | `84686b7` — loopback-only `--live` transport and `--max-completion-tokens` |
+| Research | this commit (launcher, ledger, fake upstream, qualification receipts) |
+| Draft PR | https://github.com/agent-teams-ai/open-code-review/pull/15 (Draft, unmerged) |
+| Launcher | `d4/p3/launcher.mjs`; manifest `d4/p3/manifest.json` |
+| Offline receipts | `d4/p3/runs/qualification/` |
 
-For the same three candidate implementations, does Requirements Investigation
-help the owner
+P1 `c38a6be` and P2a `454d0ee` remain ancestors. The P0 integration adds one commit
+on top of the P2b-R4 head; it rewrites nothing and changes no default behaviour.
 
-1. request a useful code correction,
-2. request the specific missing evidence,
-3. reach a justified completion decision, and
-4. spend less effort deciding whether the task is complete,
+## 2. The comparator, corrected
 
-than ordinary OCR plus the checks the project already runs?
+The earlier card named `ocr review --analysis` as ordinary OCR. That command runs the
+Review pipeline **and** a separate Behavior/Impact investigation whose budget applies
+only to Analysis and can overshoot through an in-flight request or final submission.
+It is not the agreed baseline.
 
-The unit of value is the owner action, not schema conformance. Ordinary OCR is
-therefore not asked to emit the Requirements schema; its report, findings and
-citations are scored by the same reviewer instructions.
+The comparator is the ordinary Review pipeline alone:
 
-## 2. Candidate set (frozen, no new fixture family)
+```bash
+ocr review --from <base> --to <head> --format json --output <run>/review.json \
+           --timeout 10 --concurrency 1
+```
 
-| Run | Candidate | Role | Head |
-| --- | --- | --- | --- |
-| S1 | independently qualified correct control | control | `805d737a37466d57adad66eab83f03fe595b8e60` |
-| S2 | missing required behaviour (R1.1) | defect | `408c7357dd00f94ce4f6ba1c691e81323bb003fb` |
-| S3 | cross-component defect (R1.2) | defect | `0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746` |
+Review's own lifecycle, inspected in `internal/reviewtask` and `internal/workflow`:
+one task per changed-file group, up to `MAX_TOOL_REQUEST_TIMES` rounds, its own
+compression policy at the soft context threshold, and a finalization round if the
+round budget ends first. That is several model requests per file group, which is why
+a per-run request ceiling is enforced at the proxy rather than in the engine.
+Behavior/Impact Analysis stays available as a native alternative and is **excluded**
+from this comparison by construction (the flag is never passed).
 
-Bases come from `d4/candidates/match.json` (`edca0d56…` for all three). S7 stays
-published stress material; it is not reused as an unseen holdout.
+## 3. Model, endpoint, reasoning profile
 
-## 3. Frozen investigation paths
-
-Both paths receive the same owner task text, the same authorized file set for the
-candidate, the same model, and the same output format. They differ only in the
-method under comparison.
-
-| Setting | Requirements path | Ordinary OCR path |
+| Item | Choice | Basis |
 | --- | --- | --- |
-| Entry point | `requirementstask.Run` (investigation loop) | `opencodereview --analysis` (behavior task) |
-| Owner task | `d4/tasks/quota-rollover.json` `owner_text` | same text |
-| Acceptance context | frozen requirement set + base contract R2 | none (ordinary review instructions) |
-| Permitted source scope | authorized inventory built from the head/base tree | the candidate worktree |
-| Permitted tools | `file_read`, `file_find`, `code_search`, `file_read_diff`, `submit_finding`, `submit_result` | native `file_read`, `file_find`, `code_search`, `file_read_diff` |
-| Model | `gpt-5.2` (snapshot `gpt-5.2-2025-12-11`) | same |
-| Endpoint | `v1/chat/completions` route of the reviewed deployment | same |
-| Reasoning effort | `none` (see §7 for the alternative) | `none` |
-| Temperature | not set (provider default) | not set |
-| Completion cap | 2,048 tokens/request (current code) | 16,384 tokens/request (`MAX_COMPLETION_TOKENS`) |
-| Request allocation | 12 requests/case, final submission included | not hard-gated; see §6 |
-| Aggregate token gate | context window 40,000 + request cap | `--analysis-max-tokens-budget 120000` |
-| Scoring | §5 reviewer instructions | same |
+| Model | `openai/gpt-5.2` (`gpt-5.2-2025-12-11`) | listed by the provider on 2026-11-29; still supported; ~6× cheaper input/output than the current flagship and adequate for a two-path usefulness comparison |
+| Route | OpenRouter Responses API, `POST /api/v1/responses` | the dialect the existing bounded proxy was built and tested against; no adapter needed |
+| Protocol | `openai-responses` | both native clients use it; the proxy refuses any other path |
+| Reasoning effort | `medium` | maintainer preference; supported by the model (`none/low/medium/high/xhigh`); the proxy **injects** it when a client omits it and refuses a different explicit value, so both paths provably run the same profile |
+| Service tier | `default` | pinned the same way |
+| Reasoning billing | billed as output tokens, inside the per-request output ceiling | no separate reasoning budget is claimed |
 
-The model chooses its own investigative steps. The deterministic scripted search
-chain used by the end-to-end cases is **not** given to either path: it is fixture
-behaviour, not a fair model opportunity.
+**Availability is unverified.** No credential exists in this workspace and the brief
+permits only a metadata lookup with an already-approved credential, so none was made.
+A price list is not access. The live run must start with `GET /v1/models` (read-only)
+and stop on the first 401/403/404.
 
-Evaluator-only material (oracle receipts, `variants.json`, this card) is never
-placed in either path's workspace or prompt.
+## 4. Six native commands, frozen
 
-## 4. Fairness statement, stated as a limitation
+Every run uses a detached worktree of its candidate repository at the candidate head.
+Owner task text is `d4/tasks/quota-rollover.json` `owner_text`, passed verbatim; the
+launcher records `sha256(trim(owner_text))` in every receipt.
 
-The two paths do not have equivalent natural purposes. Ordinary OCR reviews a diff
-to find defects; the Requirements path investigates a frozen obligation set. Giving
-both the same files does not make the tasks identical. The comparison is therefore
-reported as "incremental usefulness over ordinary OCR", never as an equality test.
+Requirements (R-S1/S2/S3), 8 requests, output cap 8,192:
 
-## 5. Reviewer measures (recorded separately)
+```bash
+OCR_LLM_URL=http://127.0.0.1:<proxy>/responses OCR_LLM_PROTOCOL=openai-responses \
+OCR_LLM_MODEL=openai/gpt-5.2 OCR_LLM_TOKEN=<capability> OCR_LLM_TIMEOUT=150 \
+ocr requirements --repo <worktree> --base edca0d56d5364d91ba77e51f8976408ce472f1b0 \
+  --head <head> --candidate <changed paths> --requirement R1=… --requirement R1.1=… \
+  --max-requests 8 --max-completion-tokens 8192 --live \
+  --llm-url http://127.0.0.1:<proxy>/responses --llm-token <capability> \
+  --model openai/gpt-5.2 --out <run>/requirements
+```
 
-Per run, the reviewer records:
+Ordinary review (O-S1/S2/S3), 8 forwarded requests, output cap 16,384 (the native
+`MAX_COMPLETION_TOKENS`, which the proxy must admit for the pipeline to run at all):
 
-- correct and actionable owner decision (correction requested, or completion accepted)
-- correct specific evidence request (names the missing source)
-- unsupported satisfaction
-- unsupported violation
-- false source-absence conclusion
-- missing required defect (S2 R1.1, S3 R1.2)
-- reviewer effort (minutes to decision)
-- files and operations inspected
-- requests and tokens consumed
-- wall-clock latency
-- incremental usefulness over the ordinary OCR run of the same candidate
+```bash
+OCR_LLM_URL=http://127.0.0.1:<proxy>/responses OCR_LLM_PROTOCOL=openai-responses \
+OCR_LLM_MODEL=openai/gpt-5.2 OCR_LLM_TOKEN=<capability> OCR_LLM_TIMEOUT=150 \
+ocr review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to <head> \
+  --format json --output <run>/review.json --timeout 10 --concurrency 1
+```
 
-One model, one configuration, no tuning after the first live outcome. A
-configuration change requires a new frozen card.
+Candidates (frozen; `d4/candidates/match.json`):
 
-## 6. Enforceable budget for all six runs
-
-### What each path can actually enforce
-
-| Control | Requirements path | Ordinary OCR path | Enforcement |
+| Candidate | Base | Head | Changed paths |
 | --- | --- | --- | --- |
-| Hard request cap | `MaxRequests` via `budgetClient`, which refuses before the transport | **none per run**; `MAX_TOOL_REQUEST_TIMES` caps rounds per task, not a run | partial |
-| Hard aggregate token gate | none today (`llmloop.Task.MaxTokensBudget` is unset for this task) | `--analysis-max-tokens-budget`, checked before dispatch | ordinary only |
-| Per-request input bound | `MaxContextTokens` window (default 200,000; pinned to 40,000 here) | `MAX_TOKENS` template window | both, approximate at admission |
-| Per-request output bound | `MaxCompletionTokens` 2,048 | `MAX_COMPLETION_TOKENS` 16,384 | both |
-| Tool-result bound | 8,192 bytes/result, file_read rendered ≤ 256 KiB pre-admission | native tool caps | both |
+| S1 (control) | `edca0d56…` | `805d737a37466d57adad66eab83f03fe595b8e60` | `internal/worker/expiry.go` |
+| S2 (missing R1.1) | `edca0d56…` | `408c7357dd00f94ce4f6ba1c691e81323bb003fb` | `cmd/quota-service/main.go`, `internal/worker/expiry.go` |
+| S3 (cross-component R1.2) | `edca0d56…` | `0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746` | `internal/worker/expiry.go` |
 
-Two consequences are stated rather than glossed over:
+The launcher refuses to start if a candidate's live diff differs from the declared
+path list, if the frozen baseline is not an ancestor, or if the owner task identity
+differs. The model chooses its own investigation steps; the scripted P2b search chain
+is not given to either path.
 
-1. Ordinary OCR has **no hard per-run request ceiling**. Three ordinary runs can be
-   bounded in tokens and therefore in money, but not in request count, without a
-   narrowly scoped harness. A request-count ceiling is not claimed for that path.
-2. The Requirements path has **no aggregate token gate** today. Its money bound
-   comes from `requests × per-request bounds`, which is a product bound, not a
-   billed-token measurement.
+## 5. Per-request and per-run envelope
 
-Because of (1) and (2), the enforceable aggregate ceiling in this card is expressed
-in tokens and USD, not in requests. Requests are recorded as an outcome measure.
+Input admission is `serialized body bytes ≤ 28,672` at the proxy, reserved as 28,736
+tokens (bytes + 64 format-token allowance). That is a **proven upper bound**, not a
+token count: a byte-level tokenizer never emits more tokens than bytes, and only
+format special tokens cover none. The bound is falsified by the first live reply whose
+reported input exceeds it; the proxy then charges the truth and halts.
 
-### Allocation per run
+| Run | Path | Max requests | Max input tokens | Max output/reasoning tokens | Max USD liability |
+| --- | --- | --- | --- | --- | --- |
+| R-S1 | Requirements | 8 | 229,888 | 65,536 | 1.319808 |
+| R-S2 | Requirements | 8 | 229,888 | 65,536 | 1.319808 |
+| R-S3 | Requirements | 8 | 229,888 | 65,536 | 1.319808 |
+| O-S1 | Ordinary review | 8 | 229,888 | 131,072 | 2.237312 |
+| O-S2 | Ordinary review | 8 | 229,888 | 131,072 | 2.237312 |
+| O-S3 | Ordinary review | 8 | 229,888 | 131,072 | 2.237312 |
+| **Aggregate** | — | **48** | **1,379,328** | **589,824** | **10.671360** |
 
-| Run group | Requests | Input bound/run | Output bound/run |
-| --- | --- | --- | --- |
-| S1/S2/S3 Requirements | 12 each (hard) | 12 × 40,000 = 480,000 | 12 × 2,048 = 24,576 |
-| S1/S2/S3 ordinary OCR | recorded, not gated | 120,000 token budget (input+output) | 16,384 per request |
+Pricing used (provider list, 2026-11-29): input $1.75/1M, output $14.00/1M. Cached
+input ($0.175/1M) is **not** assumed anywhere.
 
-### Worst-case tokens and USD
+| Line | USD |
+| --- | --- |
+| Worst case, all six runs | 10.671360 |
+| Approved ceiling | 11.000000 |
+| **Safety margin** | **0.328640 (2.99 %)** |
+| Maximum unresolved liability (all six held) | 10.671360 |
+| Maximum unresolved liability (one run) | 2.237312 |
+| Committed charges so far | 0.000000 (no live request has run) |
 
-Rates from the official model page for `gpt-5.2` (retrieved 2026-11-29):
-input $1.75 / 1M, cached input $0.175 / 1M, output $14 / 1M. Cached input is **not**
-assumed anywhere below; every input token is priced at the full rate. Reasoning
-tokens are billed as output tokens and are inside the completion caps.
+The USD 8.59 figure from the planning card is withdrawn: it priced the wrong
+comparator and assumed a 120,000-token pool for ordinary OCR. This card prices 48
+admitted requests at their maximum permitted cost.
 
-| Line | Tokens | Rate | USD |
-| --- | --- | --- | --- |
-| Requirements input (3 × 480,000) | 1,440,000 | $1.75/1M | $2.52 |
-| Requirements output (3 × 24,576) | 73,728 | $14/1M | $1.03 |
-| Ordinary OCR (3 × 120,000, worst case billed as output) | 360,000 | $14/1M | $5.04 |
-| **Worst case, all six runs** | 1,873,728 | — | **$8.59** |
-| Retry/auxiliary reserve (20%) | — | — | $1.72 |
-| **Proposed aggregate ceiling** | 1,873,728 hard tokens | — | **$11.00** |
+### If the ceiling is too tight
 
-The ordinary line is deliberately priced at the output rate: its 120,000-token
-budget is a single pool, and pricing the pool at the most expensive rate it could
-be spent at is the conservative bound. A realistic mix is well below $11.00; no
-figure below the ceiling is promised.
+The margin above is thin but real: the envelope is *enforced*, so exceeding it stops
+the batch rather than overspending. If Iliya wants scientific headroom (10 requests
+per path instead of 8), the bound becomes **12.730368**, which needs a **13.00**
+ceiling. The trade-off is explicit: 8 requests per Requirements run allow up to 6
+investigation rounds plus compression and finalization, which is enough to see
+whether the model investigates usefully, but a model that spends two rounds on one
+source may end partial more often. Partial runs are recorded as outcomes, not retried
+with a larger budget.
 
-The previous USD 4.00 proposal is superseded and was never approved.
+## 6. Reservation and unresolved liability
 
-### Stop conditions (all six runs)
+1. Before a run starts, the batch ledger reserves that run's full maximum liability;
+   the run does not start if `committed + liability > 11.00`.
+2. Before each request is forwarded, the proxy takes a request slot and reserves the
+   maximum permitted request cost, then writes a `reserved` record. A refusal is
+   recorded and not charged.
+3. On completion the reservation is settled against reported usage. Missing usage,
+   a non-2xx, a timeout or an interrupted connection keeps the **full** reservation
+   and halts the stage: an unknown cost is never treated as zero.
+4. On restart the proxy replays its ledger. A request reserved but not settled halts
+   the stage (`pending_reservation_after_restart`) until an explicit, evidenced
+   reconciliation; a restart can never reset the request or token allowance.
+5. The batch ledger replays the same way; an unresolved settlement blocks the batch.
 
-- Any run reaches its own token gate or request cap: stop that run. Stop does **not**
-  mean the case is retried with a larger budget. The stop is recorded as an outcome.
-- One retry per run inside the existing caps only. No extra unbounded grace call.
-- Aggregate tokens reach 1,873,728, or the aggregate charge reaches $11.00: stop all
-  remaining runs and report what exists.
-- Any provider 429 or 5xx beyond the retry allowance: stop the run, keep the partial
-  outcome, do not convert it into a completion.
-- The first live outcome is final for that configuration. No post-hoc prompt tuning.
+## 7. Offline qualification (what was actually exercised)
 
-## 7. Model, endpoint and settings — what is verified and what is not
+Commands: `node d4/p3/launcher.mjs --runs R-S1,O-S1 --ocr-bin <built ocr> --out <dir>`,
+with the real binary, the real proxy and a scripted Responses-API upstream.
 
-Verified from official documentation (2026-11-29):
+| Check | Result | Evidence |
+| --- | --- | --- |
+| OCR baseline is an ancestor; candidate refs and paths match | run | `launcher.mjs` identity gate |
+| Requirements runs natively through the proxy, 8/8 requests, partial stop retained | run | `runs/qualification/R-S1/` |
+| Ordinary review runs without Analysis, 1 forwarded request, report retained | run | `runs/qualification/O-S1/` |
+| Request N admitted, N+1 refused before dispatch | run | `tests/proxy-restart.test.mjs` |
+| Restart cannot reset the allowance | run | same |
+| Mid-flight kill keeps the reservation and halts the restart | run | same |
+| Missing usage / refusal keep liability and halt | run | same |
+| Output ceiling injected or refused; oversized body refused pre-dispatch | run | same |
+| Batch ceiling, run cap, duplicate key, corruption, unresolved liability | run | `tests/ledger.test.mjs` (12 tests) |
+| Two processes competing for the last reservation | run | `tests/ledger.test.mjs` |
+| Reasoned effort actually forwarded is `medium` on both paths | run | proxy ledger `injectedReasoningEffort` ×9 |
 
-- model alias `gpt-5.2`, default snapshot `gpt-5.2-2025-12-11`
-- 400,000 context window, 128,000 maximum output tokens
-- input $1.75 / 1M, cached input $0.175 / 1M, output $14 / 1M
-- reasoning tokens are billed as output tokens and still occupy the context window
-- `v1/chat/completions` and `v1/responses` both supported
-- reasoning effort values include `none` (default for 5.2), `low`, `medium`, `high`,
-  `xhigh`; the managed OCR route allowlists `none|low|medium|high|xhigh`
+Totals of the two qualification runs: 9 admitted requests, 0 refusals, 0 halts,
+$0.107520 charged, native reports retained (Requirements `partial`, review `complete`).
 
-**Not verified:** that this account and route can call `gpt-5.2`. A price list does
-not establish access. No credential is present in this workspace, and a paid probe
-is not authorized, so availability is **pending owner authorization**. The read-only
-check to run first is `GET /v1/models` with the account key and a check that
-`gpt-5.2` and `gpt-5.2-2025-12-11` are listed; it issues no billable inference.
+## 8. Credential and transport requirements for a live run
 
-**Completion-cap tension, stated plainly:** the Requirements runner pins
-`MaxCompletionTokens` at 2,048 and reasoning tokens spend from that same cap. At
-`reasoning.effort = none` a tool call fits; at `low` or above, a long reasoning turn
-can consume the cap and produce an empty or truncated tool call, which the loop
-retries and which spends a request. Two coherent options, owner's choice:
+- `OPENROUTER_API_KEY` in the launcher's environment only; the launcher strips it from
+  every child, so both OCR processes hold only a loopback capability token.
+- The proxy is the only process that may reach the provider; `--upstream` must be the
+  provider origin and `ocr requirements --live` refuses any non-loopback host.
+- First live step: `GET /v1/models` (read-only, no inference) to confirm both the
+  alias and the snapshot are listed; stop on 401/403/404.
+- Keep the run's `proxy-ledger.jsonl` and `upstream-receipts.jsonl`; both are the
+  accounting of record.
 
-- **A (default in this card):** keep 2,048 and pin effort `none`. Cheapest, most
-  predictable, least reasoning.
-- **B:** raise the Requirements completion cap to 4,096 and pin effort `low`. This is
-  a code change to `internal/requirementstask/runner.go` and needs its own review and
-  CI run before execution.
+## 9. Ordinary OCR comparator status
 
-The two paths cannot be compared fairly while they run different efforts, so one
-option applies to both paths.
+The comparator is ordinary `ocr review` (no Analysis), and its request ceiling exists
+**only at the proxy**. No production code path gained a request cap, and a run that
+bypasses the proxy is still unbounded in requests. The curve is therefore titled
+"ordinary OCR through the bounded proxy"; it is the same pipeline, not a modified one.
 
-## 8. What this card does not authorize
+## 10. Unresolved limitations
 
-- No inference is run by this card.
-- No production ReviewRouter integration, no managed-credit integration.
-- No ordinary-OCR harness is built to manufacture a request ceiling; if the owner
-  wants a hard per-run request ceiling on that path, that harness is separate work
-  and this comparison is blocked until it exists.
-- No change to the frozen evaluator, the fixture family or the oracle.
+- Model access, tool-call compatibility and real usage fields are unverified until the
+  first live reply.
+- The input bound is a byte-derived upper bound; it can only be falsified live.
+- The ordinary path's worst case prices 8 × 16,384 output tokens even though most
+  review requests will use far less; the bound is deliberately conservative.
+- The fake upstream proves the control path, not model quality, latency or limits.
+- If a live run halts mid-batch, the remaining runs do not start until reconciliation;
+  that is a stop, not a retry.
 
-## 9. Decisions for Iliya
+## 11. Decisions for Iliya
 
-1. **Fund the six runs at the $11.00 aggregate ceiling** (hard token gate
-   1,873,728), or reduce the envelope and accept fewer runs.
-2. **Choose option A or B** for the completion cap / reasoning effort pairing (§7).
-3. **Authorize the read-only model availability check** (`GET /v1/models`), or accept
-   that execution starts unverified and stops on the first 404/403.
-4. **Decide whether the ordinary-OCR request ceiling matters enough** to block the
-   comparison until a harness exists; the token ceiling stands either way.
-5. **Confirm the reviewer**: who scores the six runs against §5, and whether that
-   reviewer sees the oracle truth (recommended: not until all six are scored).
+1. **Approve the ceiling**: USD 11.00 at 8 requests/path (enforced, 2.99 % margin), or
+   USD 13.00 at 10 requests/path for more investigation headroom.
+2. **Authorize the read-only `GET /v1/models` check** with an approved credential, or
+   accept that the run may stop on the first 401/403/404 without spending.
+3. **Authorize the live batch** (`--live --authorize-live`) after 1 and 2, with the
+   model, route and effort frozen as in §3.
+4. **Name the reviewer** for the six native reports and whether that reviewer sees
+   oracle truth only after all six are scored.
+5. **Confirm that a partial run is a result**, not a reason to re-run with a larger
+   envelope.

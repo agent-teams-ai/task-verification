@@ -1,0 +1,110 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-7d7c46f180fa6b30ea3543d3",
+  "status": "partial",
+  "stop_cause": "budget_exhausted",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/d4p3-out3/worktrees/R-S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-d9dcba21c7162d891b7640de"
+  },
+  "intent": {
+    "frozen_at": "2026-11-29T13:52:17Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R1.2",
+      "R1.3",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 1,
+    "excluded_files": 12,
+    "reads": 0,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 7,
+    "narrower_than_repository": true
+  },
+  "decision": "unassessed: R1, R1.1, R1.2, R1.3, R2, R3, R4, R5, R6 (investigation stopped on the request budget; unassessed items were not examined)",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "An expired quota window is rolled over without operator action.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R1.1",
+      "text": "The window is re-armed before the service serves requests after a restart.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R1.2",
+      "text": "An entry that was exhausted becomes admissible once its window has been swept.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R1.3",
+      "text": "The re-armed window starts at the sweep instant.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R2",
+      "text": "A closed plan is refused even when quota remains.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R3",
+      "text": "Usage recorded before a restart is not forgotten.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R4",
+      "text": "Expose a counter for completed sweeps.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R5",
+      "text": "Sweeps stay cheap enough not to show up in admission latency.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    },
+    {
+      "id": "R6",
+      "text": "The billing reconciler must not double-count a reset.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established before the request budget was spent"
+    }
+  ],
+  "findings": [],
+  "requests": 8,
+  "request_attempts": 8,
+  "max_requests": 8,
+  "stop_reason": "reached the maximum tool-request rounds without finishing",
+  "budget_exhausted": true,
+  "tool_calls": 7,
+  "observations": 0
+}

@@ -62,6 +62,20 @@ const STAGE = typeof args.stage === 'string' ? args.stage : 'unlabelled';
 const LEDGER = typeof args.ledger === 'string' ? args.ledger : null;
 const PORT = num(args.port, 0);
 
+// D4-P3 additions, both opt-in so every existing stage keeps its exact behaviour.
+//
+// --reserve-records writes a `reserved` record before forwarding, so a process that
+// dies mid-flight leaves evidence of the request it may have paid for.
+// --ledger-replay rebuilds the request/token accounting from the ledger before the
+// first admission, so a restart cannot reset the allowance; a reservation with no
+// settlement halts the stage instead of being silently forgotten.
+const RESERVE_RECORDS = Boolean(args['reserve-records']);
+const LEDGER_REPLAY = Boolean(args['ledger-replay']);
+// --inject-profile pins the reasoning effort and service tier into a body that
+// omits them, so two different clients run the same profile. Opt-in: every
+// existing stage must keep forwarding exactly the bytes it received.
+const INJECT_PROFILE = Boolean(args['inject-profile']);
+
 const MAX_REQUESTS = num(args['max-requests'], 6);
 const MAX_INPUT_TOKENS = num(args['max-input-tokens'], 120_000);
 const MAX_OUTPUT_TOKENS = num(args['max-output-tokens'], 24_000);
@@ -225,6 +239,51 @@ const state = {
   halted: null,
 };
 
+/**
+ * Rebuilds accounting from an existing ledger. Only records this proxy wrote are
+ * read; a malformed line, or a reservation that never settled, halts the stage
+ * rather than starting from zero.
+ */
+function replayLedger() {
+  if (!LEDGER_REPLAY || LEDGER === null || !fs.existsSync(LEDGER)) return;
+  const pending = new Map();
+  let corrupt = null;
+  for (const [index, line] of fs.readFileSync(LEDGER, 'utf8').split('\n').entries()) {
+    if (line.trim() === '') continue;
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      corrupt = `malformed_line:${index + 1}`;
+      break;
+    }
+    if (entry.decision === 'reserved') {
+      pending.set(entry.i, entry);
+      continue;
+    }
+    if (entry.decision === 'forwarded') {
+      pending.delete(entry.i);
+      state.requests = Math.max(state.requests, Number(entry.i) || 0);
+      state.chargedInput += Number(entry.chargedInputTokens) || 0;
+      state.chargedOutput += Number(entry.chargedOutputTokens) || 0;
+      if (typeof entry.halted === 'string' && entry.halted !== '') state.halted = entry.halted;
+    }
+  }
+  if (corrupt !== null) {
+    state.halted = `ledger_${corrupt}`;
+    return;
+  }
+  for (const entry of pending.values()) {
+    // The request may have reached the provider; its cost is unknown, so the full
+    // reservation is kept and the stage halts pending explicit reconciliation.
+    state.requests = Math.max(state.requests, Number(entry.i) || 0);
+    state.chargedInput += Number(entry.reservedIn) || 0;
+    state.chargedOutput += Number(entry.reservedOut) || 0;
+    state.halted = 'pending_reservation_after_restart';
+  }
+}
+replayLedger();
+
 function record(entry) {
   if (LEDGER === null) return;
   fs.appendFileSync(
@@ -343,9 +402,25 @@ const server = http.createServer(async (req, res) => {
   // grow the payload, so this is a second, independent pre-dispatch refusal instead
   // of an assumption that the forwarded body equals the received body.
   let injectedOutput = null;
+  let injectedEffort = null;
+  let injectedTier = null;
   if (parsed !== null && typeof parsed === 'object' && declaredOutput === undefined) {
     parsed.max_output_tokens = REQ_OUTPUT_CEILING;
     injectedOutput = REQ_OUTPUT_CEILING;
+  }
+  // Both native paths must run the same reasoning profile. A caller that omits
+  // `reasoning.effort` (the OCR clients do not serialize it unless configured) is
+  // given the pinned effort here rather than being trusted to have set it; an
+  // explicit different value was already refused above.
+  if (INJECT_PROFILE && parsed !== null && typeof parsed === 'object') {
+    if (parsed.reasoning === undefined || parsed.reasoning === null) {
+      parsed.reasoning = { effort: PINNED_EFFORT };
+      injectedEffort = PINNED_EFFORT;
+    }
+    if (parsed.service_tier === undefined) {
+      parsed.service_tier = PINNED_TIER;
+      injectedTier = PINNED_TIER;
+    }
   }
   const payload = parsed === null ? raw : Buffer.from(JSON.stringify(parsed), 'utf8');
   const forwardedBytes = payload.length;
@@ -387,6 +462,9 @@ const server = http.createServer(async (req, res) => {
   const slot = state.requests;
   const reservedIn = REQ_INPUT_CEILING;
   const reservedOut = REQ_OUTPUT_CEILING;
+  if (RESERVE_RECORDS) {
+    record({ i: slot, decision: 'reserved', reservedIn, reservedOut, model, requestedEffort: effort, attemptedAt: new Date().toISOString() });
+  }
 
   // ---- end critical section -------------------------------------------------
 
@@ -439,6 +517,8 @@ const server = http.createServer(async (req, res) => {
       inputTokenCeiling: REQ_INPUT_CEILING,
       inputTokensEstimate: estIn,
       injectedMaxOutputTokens: injectedOutput,
+      injectedReasoningEffort: injectedEffort,
+      injectedServiceTier: injectedTier,
       status,
       observedModel: observed.model,
       observedProvider: observed.provider,

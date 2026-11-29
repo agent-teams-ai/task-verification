@@ -1,0 +1,113 @@
+{
+  "schema": "d4-p3.manifest/v1",
+  "phase": "P0-offline-qualification",
+  "authorization": {
+    "live_execution": false,
+    "note": "This manifest qualifies the launcher offline. It authorizes no paid inference; a live run requires the owner's separate written approval of the ceiling in the execution card."
+  },
+  "repositories": {
+    "ocr": {
+      "path": "D:/Project/_d4p1/p2a",
+      "remote": "agent-teams-ai/open-code-review",
+      "branch": "exp/d4-requirements-investigator",
+      "commit": "fdf4e4619ceaff723630ae84ef59f90a731df2b7",
+      "pull_request": "https://github.com/agent-teams-ai/open-code-review/pull/15",
+      "qualification_commit": "84686b7378df85641f70c321780334127975c472"
+    },
+    "research": {
+      "path": "D:/Project/_d4p1/tv",
+      "remote": "agent-teams-ai/task-verification",
+      "branch": "exp/d4-requirements-investigator"
+    }
+  },
+  "model": {
+    "id": "openai/gpt-5.2",
+    "snapshot": "gpt-5.2-2025-12-11",
+    "protocol": "openai-responses",
+    "endpoint_path": "/responses",
+    "reasoning_effort": "medium",
+    "service_tier": "default",
+    "upstream": "openrouter",
+    "availability": "unverified-no-credential-in-workspace"
+  },
+  "owner_task": {
+    "path": "D:/Project/_d4p1/tv/d4/tasks/quota-rollover.json",
+    "digest_field": "owner_text_sha256",
+    "binding": "each run receives owner_text verbatim; the launcher hashes the exact bytes it passes and records the digest"
+  },
+  "candidates": {
+    "S1": {
+      "repo": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "paths": [
+        "internal/worker/expiry.go"
+      ]
+    },
+    "S2": {
+      "repo": "D:/Project/_d4p1/eval-r3/fixtures/S2",
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "paths": [
+        "cmd/quota-service/main.go",
+        "internal/worker/expiry.go"
+      ]
+    },
+    "S3": {
+      "repo": "D:/Project/_d4p1/eval-r3/fixtures/S3",
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "paths": [
+        "internal/worker/expiry.go"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run": "R-S1",
+      "candidate": "S1",
+      "path": "R"
+    },
+    {
+      "run": "R-S2",
+      "candidate": "S2",
+      "path": "R"
+    },
+    {
+      "run": "R-S3",
+      "candidate": "S3",
+      "path": "R"
+    },
+    {
+      "run": "O-S1",
+      "candidate": "S1",
+      "path": "O"
+    },
+    {
+      "run": "O-S2",
+      "candidate": "S2",
+      "path": "O"
+    },
+    {
+      "run": "O-S3",
+      "candidate": "S3",
+      "path": "O"
+    }
+  ],
+  "limits": {
+    "approved_ceiling_usd": 11.0,
+    "input_body_bytes": 28672,
+    "input_special_token_allowance": 64,
+    "input_token_ceiling": 28736,
+    "paths": {
+      "R": {
+        "requests": 8,
+        "output_tokens": 8192
+      },
+      "O": {
+        "requests": 8,
+        "output_tokens": 16384
+      }
+    }
+  }
+}
