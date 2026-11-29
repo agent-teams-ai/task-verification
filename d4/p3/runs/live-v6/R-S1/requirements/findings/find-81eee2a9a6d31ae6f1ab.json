@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-81eee2a9a6d31ae6f1ab",
+  "candidate_id": "cand-a4f1800884f124db9df4791a",
+  "run_id": "run-c529f695772866c5ce396c8e",
+  "requirement_id": "R3",
+  "path": "internal/ledger/store.go",
+  "side": "new",
+  "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+  "observation_id": "obs-d219895af915fb53",
+  "evidence_sha256": "sha256:2c7d8955d0879c582d894085d780b3f0a3ba298a4bf9a63e6e0f38c0b09fa93d",
+  "start_line": 71,
+  "end_line": 88,
+  "claim": "R3: Store.Open loads persisted entry state from disk at startup; usage (Used) is persisted via save() on every mutation, so usage survives restart.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:16.6620216Z"
+}

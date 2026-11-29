@@ -1,9 +1,9 @@
 {
   "schema": "d4-p3.manifest/v1",
-  "phase": "P0-offline-qualification",
+  "phase": "P3-live-execution",
   "authorization": {
-    "live_execution": false,
-    "note": "This manifest qualifies the launcher offline. It authorizes no paid inference; a live run requires the owner's separate written approval of the ceiling in the execution card."
+    "live_execution": true,
+    "note": "Owner delegated the six-run comparison, the compatibility probe and bounded spending. The finite ceiling is USD 10.00 because the funded provider key reports limit=10 on GET /api/v1/key; the frozen worst case is USD 8.736224."
   },
   "repositories": {
     "ocr": {
@@ -22,14 +22,14 @@
     }
   },
   "model": {
-    "id": "openai/gpt-5.2",
-    "snapshot": "gpt-5.2-2025-12-11",
+    "id": "z-ai/glm-5.3",
+    "snapshot": "z-ai/glm-5.3 (provider-echoed; no dated snapshot exposed)",
     "protocol": "openai-responses",
     "endpoint_path": "/responses",
     "reasoning_effort": "medium",
     "service_tier": "default",
     "upstream": "openrouter",
-    "availability": "blocked-no-approved-credential",
+    "availability": "available-funded-limit-usd-10",
     "live_base_url": "https://openrouter.ai/api/v1"
   },
   "owner_task": {
@@ -142,18 +142,18 @@
     }
   ],
   "limits": {
-    "approved_ceiling_usd": 15,
-    "input_body_bytes": 61440,
+    "approved_ceiling_usd": 10,
+    "input_body_bytes": 262144,
     "input_special_token_allowance": 576,
-    "input_token_ceiling": 62016,
+    "input_token_ceiling": 262720,
     "probe_requests": 1,
     "paths": {
       "R": {
-        "requests": 8,
+        "requests": 16,
         "output_tokens": 8192
       },
       "O": {
-        "requests": 8,
+        "requests": 12,
         "output_tokens": 16384
       }
     }

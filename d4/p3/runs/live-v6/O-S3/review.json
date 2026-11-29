@@ -1,0 +1,113 @@
+{
+  "status": "complete",
+  "llm": {
+    "model": "z-ai/glm-5.3"
+  },
+  "message": "Review complete: 2 finding(s) across 1 selected item(s).",
+  "summary": {
+    "files_reviewed": 1,
+    "comments": 2,
+    "total_tokens": 88103,
+    "input_tokens": 84996,
+    "output_tokens": 3107,
+    "cache_read_tokens": 64320,
+    "elapsed": "43s"
+  },
+  "tool_calls": {
+    "total": 10,
+    "by_tool": {
+      "code_comment": 2,
+      "code_search": 2,
+      "file_read": 6
+    },
+    "failure": 1,
+    "failure_by_tool": {
+      "file_read": 1
+    },
+    "failure_details": [
+      {
+        "tool_call_number": 7,
+        "tool_name": "file_read",
+        "file_path": "internal/worker/expiry.go",
+        "arguments": "{\"file_path\": \"internal/ledger/ledger.go\"}",
+        "error": "file \"internal/ledger/ledger.go\" not found: git show 0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746:internal/ledger/ledger.go: exit status 128: fatal: path 'internal/ledger/ledger.go' does not exist in '0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746'\n"
+      }
+    ]
+  },
+  "comments": [
+    {
+      "path": "internal/worker/expiry.go",
+      "content": "The expiry decision is made on the Entries() snapshot, but the mutation runs later under the store lock. If another Sweep (doc says Sweep is safe at startup and from a ticker, so they can overlap) rolls the window between snapshot and Update, this callback unconditionally zeroes Used and restarts WindowStart, discarding usage already admitted into the fresh window. Re-verify expiry inside the callback — it's a cheap guard and keeps the reset atomic with the decision.",
+      "suggestion_code": "if err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {\n\t\t\tif at.Before(current.WindowEnd()) {\n\t\t\t\treturn // another sweep already rolled this window\n\t\t\t}\n\t\t\tcurrent.Used = 0\n\t\t\tcurrent.Exhausted = false\n\t\t\tcurrent.WindowStart = at.UTC()\n\t\t}); err != nil {",
+      "existing_code": "if err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {\n\t\t\tcurrent.Used = 0\n\t\t\tcurrent.WindowStart = at.UTC()\n\t\t}); err != nil {",
+      "start_line": 38,
+      "end_line": 41,
+      "category": "bug",
+      "severity": "medium"
+    },
+    {
+      "path": "internal/worker/expiry.go",
+      "content": "Sweeping resets the counters but not the persisted Exhausted flag. ledger.Entry's doc is explicit: \"Callers that reset usage must therefore clear the flag as well, or the tenant stays refused while the counters read zero.\" Admit refuses whenever existing.Exhausted is set, so an exhausted tenant whose window has elapsed still gets ErrExhausted after this sweep — the exact 'users stay blocked after the window passes' bug this change is meant to fix. Clear the flag inside the mutate callback, alongside the counter reset.",
+      "suggestion_code": "current.Used = 0\n\t\t\tcurrent.Exhausted = false\n\t\t\tcurrent.WindowStart = at.UTC()",
+      "existing_code": "current.Used = 0\n\t\t\tcurrent.WindowStart = at.UTC()",
+      "start_line": 39,
+      "end_line": 40,
+      "category": "bug",
+      "severity": "critical"
+    }
+  ],
+  "groups": [
+    {
+      "label": "internal/worker/expiry.go",
+      "files": [
+        "internal/worker/expiry.go"
+      ]
+    }
+  ],
+  "session_id": "cfa97cea-6d72-4d09-a7b3-1e63180f5271",
+  "manifest": {
+    "schema_version": "ocr.run-manifest/v1",
+    "run_id": "cfa97cea-6d72-4d09-a7b3-1e63180f5271",
+    "operation": "review",
+    "terminal_state": "complete",
+    "repository": {},
+    "input": {
+      "mode": "range",
+      "requested_from": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "requested_head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "resolved_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "resolved_head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "exact_range": "edca0d56d5364d91ba77e51f8976408ce472f1b0..0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "source_artifact_sha256": "511cbe2ec6aa4b7789448b927ff06ee7f4fe35d7d488ddf8846eee821a2cafd0"
+    },
+    "execution": {
+      "ocr_version": "dev",
+      "model": "z-ai/glm-5.3",
+      "configured_concurrency": 1,
+      "max_tool_request_times": 100,
+      "rule_config_sha256": "b7ef1ee66ba1310c5c5d1451d87480716670950f852952cbb886fda27ba1a7b3",
+      "runtime_config_sha256": "65223bb1b6e2ed7d0d9c685d84c720fcc63b89345ee5313605d176c80419838e"
+    },
+    "coverage": {
+      "selected": [
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "74fff0c85332a8e49897f14869ba86cdabc08735f9616e165f2fcd53d7561377"
+        }
+      ],
+      "completed": [
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "74fff0c85332a8e49897f14869ba86cdabc08735f9616e165f2fcd53d7561377"
+        }
+      ],
+      "reused": [],
+      "failed": [],
+      "waived": [],
+      "excluded": []
+    },
+    "elapsed_ms": 42941
+  }
+}

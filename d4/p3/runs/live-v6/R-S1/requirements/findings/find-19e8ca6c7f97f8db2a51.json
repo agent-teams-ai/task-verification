@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-19e8ca6c7f97f8db2a51",
+  "candidate_id": "cand-a4f1800884f124db9df4791a",
+  "run_id": "run-c529f695772866c5ce396c8e",
+  "requirement_id": "R2",
+  "path": "internal/admission/handler.go",
+  "side": "new",
+  "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c",
+  "observation_id": "obs-ed26db709a0ee6c2",
+  "evidence_sha256": "sha256:1161f84bfc8a5891394b5031cc9569ad4de8d6d12151b0ec94383dd221d133f6",
+  "start_line": 84,
+  "end_line": 87,
+  "claim": "R2: A closed plan is refused before quota is charged: handler checks caller.Closed and returns 429 \"tenant_closed\" before calling store.Admit.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:16.6159614Z"
+}

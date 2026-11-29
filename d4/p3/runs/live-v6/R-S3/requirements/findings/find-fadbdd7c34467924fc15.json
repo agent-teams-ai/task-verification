@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-fadbdd7c34467924fc15",
+  "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+  "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+  "requirement_id": "R2",
+  "path": "internal/admission/handler.go",
+  "side": "new",
+  "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c",
+  "observation_id": "obs-ed26db709a0ee6c2",
+  "evidence_sha256": "sha256:1161f84bfc8a5891394b5031cc9569ad4de8d6d12151b0ec94383dd221d133f6",
+  "start_line": 84,
+  "end_line": 88,
+  "claim": "Satisfaction: the admission handler checks caller.Closed and returns HTTP 429 with reason \"tenant_closed\" (lines 84-87) before calling store.Admit (line 88), so a closed plan is refused even when quota remains and without charging quota. TestClosedTenantIsRefusedWhenItHasUsage (internal/admission/handler_test.go lines 66-77, obs-ce5445cdd2fca99f) confirms a closed tenant is refused with \"tenant_closed\" while it still has unused allowance.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:01:45.0496291Z"
+}

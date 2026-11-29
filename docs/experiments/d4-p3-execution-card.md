@@ -1,8 +1,28 @@
 # D4-P3 execution card — six-run real-model comparison
 
-Status: **offline launcher qualified; live execution not authorized.**
-Owner: Iliya. Supersedes the planning-only card of 2026-11-29. No paid inference has
-been run for this card and no live request has been dispatched.
+Status: **live comparison executed and evaluated.** All six frozen runs completed on a
+real provider inside a USD 10.00 ceiling; see §0 for the executed configuration and
+[the live report](d4-p3-live-comparison.md) for the assessment.
+
+## 0. Executed configuration (supersedes the §3–§5 numbers)
+
+Measured 2026-11-29. The envelope described in §3–§5 is the P0.1 *offline* envelope and is
+kept below as history; it could not fund an executed batch.
+
+| Item | Frozen value |
+| --- | --- |
+| Model | `z-ai/glm-5.3`, effort `medium`, `service_tier=default`, `POST /api/v1/responses` |
+| Input admission | 262,144 forwarded body bytes + 576-token framing = 262,720 tokens per request |
+| Requests | R 16 × 8,192 output; O 12 × 16,384 output; one compatibility probe (85 total) |
+| Worst case | USD 2.96014465 |
+| Finite ceiling | USD 10.00 — the funded key's own hard limit (`GET /api/v1/key`: `limit: 10`) |
+| Actual | USD 0.13884584 provider-reported for the six runs; USD 0.870055478 for every batch of the programme |
+| Result | all six `completed`; oracle-aligned on all three candidates |
+
+Three earlier batches — gpt-5.2 at 61,440 B, gpt-5.1 at 98,304 B, gpt-5.1-codex-mini at
+262,144 B — are preserved as defect evidence, not as measurements; §1 of
+[the live report](d4-p3-live-comparison.md) records what each one demonstrated.
+
 
 ## 1. Revisions
 

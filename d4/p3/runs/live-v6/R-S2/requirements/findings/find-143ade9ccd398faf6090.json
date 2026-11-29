@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-143ade9ccd398faf6090",
+  "candidate_id": "cand-17f47a1ff32cd8d4514838a1",
+  "run_id": "run-f66bf4dc38378ef82924bcb2",
+  "requirement_id": "R1",
+  "path": "internal/worker/expiry.go",
+  "side": "new",
+  "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+  "observation_id": "obs-c97a2032776f786f",
+  "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+  "start_line": 28,
+  "end_line": 62,
+  "claim": "Rollover happens without operator action: the Sweeper periodically re-arms every expired window in a background ticker loop (Sweep/Run), so no operator step is required.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:38.9468709Z"
+}

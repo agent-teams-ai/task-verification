@@ -1,0 +1,65 @@
+{
+  "schema": "d4-p3.run-receipt/v1",
+  "run": "R-S1",
+  "path": "R",
+  "candidate": "S1",
+  "candidate_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+  "candidate_head": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "model": "z-ai/glm-5.3",
+  "reasoning_effort": "medium",
+  "mode": "live",
+  "dispatch": {
+    "kind": "provider",
+    "host": "openrouter.ai",
+    "loopback": false,
+    "upstream": "https://openrouter.ai/api/v1",
+    "fake_upstream_used": false
+  },
+  "credential": {
+    "in_proxy": true,
+    "source": "env:OPENROUTER_API_KEY",
+    "in_native_child": false
+  },
+  "context": {
+    "owner_text_chars": 247,
+    "requirements": 9,
+    "authorized_sources": 13,
+    "changed_paths": 1,
+    "binary": "D:/Project/_d4p1/ocr-p3.exe"
+  },
+  "proxies": {
+    "requests_admitted": 9,
+    "refusals": [],
+    "halted": null
+  },
+  "charged": {
+    "input_tokens": 62532,
+    "output_tokens": 1383,
+    "usd": 0.00630719
+  },
+  "envelope": {
+    "requests": 16,
+    "input_token_ceiling": 262720,
+    "output_token_ceiling": 8192,
+    "reserved_usd": 0.47732688,
+    "per_request_max_usd": 0.02983293
+  },
+  "native": {
+    "exit_code": 0,
+    "signal": null,
+    "elapsed_ms": 11631,
+    "command": "D:/Project/_d4p1/ocr-p3.exe requirements --repo D:\\Project\\_d4p1\\p3-live\\v6\\worktrees\\R-S1 --base edca0d56d5364d91ba77e51f8976408ce472f1b0 --head 805d737a37466d57adad66eab83f03fe595b8e60 --max-requests 16 --out D:\\Project\\_d4p1\\p3-live\\v6\\R-S1\\requirements --live --llm-url http://127.0.0.1:65246/responses --llm-token p3-run-r-s1-capability --model z-ai/glm-5.3 --llm-protocol openai-responses --max-completion-tokens 8192 --run-label R-S1 --candidate README.md --candidate cmd/quota-service/main.go --candidate go.mod --candidate internal/admission/handler.go --candidate internal/admission/handler_test.go --candidate internal/clock/clock.go --candidate internal/ledger/store.go --candidate internal/ledger/store_test.go --candidate internal/tenant/tenant.go --candidate internal/tenant/tenant_test.go --candidate internal/worker/expiry.go --candidate internal/worker/expiry_test.go --candidate tenants.json --task-file D:/Project/_d4p1/tv/d4/tasks/quota-rollover.json",
+    "requirements_status": "completed",
+    "requirements_stop_cause": "completed",
+    "requirements_requests": 9,
+    "requirements_max_requests": 16
+  },
+  "status": "complete",
+  "partial": false,
+  "receipt_paths": {
+    "proxy_ledger": "D:\\Project\\_d4p1\\p3-live\\v6\\R-S1\\proxy-ledger.jsonl",
+    "upstream_receipts": "D:\\Project\\_d4p1\\p3-live\\v6\\R-S1\\upstream-receipts.jsonl",
+    "run_log": "D:\\Project\\_d4p1\\p3-live\\v6\\R-S1\\run.log"
+  },
+  "settled": true
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-5cbe6615db8c4aed92e6",
+  "candidate_id": "cand-17f47a1ff32cd8d4514838a1",
+  "run_id": "run-f66bf4dc38378ef82924bcb2",
+  "requirement_id": "R1.2",
+  "path": "internal/worker/expiry.go",
+  "side": "new",
+  "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+  "observation_id": "obs-c97a2032776f786f",
+  "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+  "start_line": 38,
+  "end_line": 48,
+  "claim": "An exhausted entry becomes admissible after a sweep: Sweep's Update mutator resets Used = 0 and Exhausted = false for every elapsed window, clearing the persisted exhausted flag that would otherwise keep the tenant refused; expiry_test.go exercises a fully consumed window (Admit 4/4 at start) and confirms it is swept.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:39.1012256Z"
+}

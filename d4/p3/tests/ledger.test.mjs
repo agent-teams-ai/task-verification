@@ -41,17 +41,18 @@ const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "d4-p3-ledger-"));
 test("the frozen allocation fits the approved ceiling and keeps a stated margin", () => {
   const allocation = batchAllocation();
   // Six runs plus the one reserved compatibility probe.
-  assert.equal(allocation.requests, 6 * 8 + 1);
+  assert.equal(allocation.requests, 3 * 16 + 3 * 12 + 1);
   assert.equal(allocation.inputTokens, allocation.requests * INPUT_TOKEN_CEILING);
-  assert.equal(allocation.outputTokens, 3 * 8 * 8192 + 3 * 8 * 16384 + 16384);
-  assert.equal(allocation.usd, 13.804784);
+  assert.equal(allocation.outputTokens, 3 * 16 * 8192 + 3 * 12 * 16384 + 16384);
+  // The funded provider key stops at USD 10.00; the frozen worst case must fit it.
+  assert.equal(allocation.usd, 2.96014465);
   assert.ok(allocation.usd <= APPROVED_CEILING_USD);
-  assert.equal(marginUsd(allocation), 1.195216);
-  assert.equal(runLiabilityUsd("R"), 1.785728);
-  assert.equal(runLiabilityUsd("O"), 2.703232);
+  assert.equal(marginUsd(allocation), 7.03985535);
+  assert.equal(runLiabilityUsd("R"), 0.47732688);
+  assert.equal(runLiabilityUsd("O"), 0.49562076);
 });
 
-test("a run reservation is written before the run and blocks the aggregate when it does not fit", () => {
+test("a run reservation is written before the run, six fit the ceiling and the run cap stops the next request", () => {
   const dir = tempDir();
   const first = reserveRun({ dir, run: "R-S1" });
   assert.equal(first.admitted, true);
@@ -63,17 +64,19 @@ test("a run reservation is written before the run and blocks the aggregate when 
   for (const run of ["R-S2", "R-S3", "O-S1", "O-S2", "O-S3"]) {
     assert.equal(reserveRun({ dir, run }).admitted, true, run);
   }
-  const perRequest = requestMaxUsd({ inputTokens: INPUT_TOKEN_CEILING, outputTokens: PATHS.O.outputTokens });
-  let admitted = 0;
-  while (totals(replay(dir)).remainingUsd >= perRequest) {
-    const result = reserveRequest({ dir, run: "O-S3", requestKey: `tail-${admitted}` });
-    assert.equal(result.admitted, true, `tail request ${admitted}`);
-    admitted += 1;
+  // The six run reservations are the batch's worst case and must fit the funded
+  // ceiling on their own. Requests are then reserved inside one run until its own
+  // cap stops them; the launcher never holds six run reservations while dispatching,
+  // because it settles each run before starting the next.
+  const reservedAll = totals(replay(dir)).committedUsd;
+  assert.equal(reservedAll, Number((runLiabilityUsd("R") * 3 + runLiabilityUsd("O") * 3).toFixed(8)));
+  assert.ok(reservedAll <= APPROVED_CEILING_USD, `six run reservations ${reservedAll} exceed the funded ceiling`);
+  for (let index = 0; index < PATHS.R.requests; index += 1) {
+    assert.equal(reserveRequest({ dir, run: "R-S3", requestKey: `R-S3:${index}` }).admitted, true, `R-S3 ${index}`);
   }
-  assert.ok(admitted > 0, "the margin admits no request at all");
-  const over = reserveRequest({ dir, run: "O-S3", requestKey: "over" });
+  const over = reserveRequest({ dir, run: "R-S3", requestKey: "over" });
   assert.equal(over.admitted, false);
-  assert.equal(over.reason, "aggregate_ceiling");
+  assert.equal(over.reason, "run_request_cap");
   assert.ok(totals(replay(dir)).remainingUsd >= 0);
 });
 
@@ -173,17 +176,20 @@ test("two processes competing for the last reservation cannot both be admitted",
   for (const run of ["R-S1", "R-S2", "R-S3", "O-S1", "O-S2", "O-S3"]) {
     assert.equal(reserveRun({ dir, run }).admitted, true, run);
   }
-  const perRequest = requestMaxUsd({ inputTokens: INPUT_TOKEN_CEILING, outputTokens: PATHS.O.outputTokens });
-  for (let index = 0; totals(replay(dir)).remainingUsd >= 2 * perRequest; index += 1) {
-    assert.equal(reserveRequest({ dir, run: "O-S1", requestKey: `fill-${index}` }).admitted, true);
+  // Fill the run to one request short of its cap so exactly one slot remains; the
+  // aggregate margin is far larger than one request, so the run cap and the ledger
+  // lock, not the ceiling, decide the winner.
+  const cap = PATHS.R.requests;
+  for (let index = 0; index < cap - 1; index += 1) {
+    assert.equal(reserveRequest({ dir, run: "R-S1", requestKey: `fill-${index}` }).admitted, true);
   }
   const remaining = totals(replay(dir)).remainingUsd;
-  assert.ok(remaining >= perRequest && remaining < 2 * perRequest, `remaining ${remaining}`);
+  assert.ok(remaining >= requestMaxUsd({ inputTokens: INPUT_TOKEN_CEILING, outputTokens: PATHS.R.outputTokens }), `remaining ${remaining}`);
   const script = `
     const { reserveRequest } = await import(${JSON.stringify(LEDGER_MODULE)});
     const key = process.argv[1];
     try {
-      const result = reserveRequest({ dir: ${JSON.stringify(dir)}, run: "O-S1", requestKey: key });
+      const result = reserveRequest({ dir: ${JSON.stringify(dir)}, run: "R-S1", requestKey: key });
       process.stdout.write(JSON.stringify(result));
     } catch (error) {
       process.stdout.write(JSON.stringify({ admitted: false, reason: error.code ?? error.message }));
@@ -199,7 +205,7 @@ test("two processes competing for the last reservation cannot both be admitted",
   // Whichever loses the race is refused by the ledger: either the aggregate ceiling
   // or the pending reservation the winner just wrote.
   assert.ok(
-    ["aggregate_ceiling", "ledger_pending_reservation"].includes(
+    ["run_request_cap", "ledger_pending_reservation"].includes(
       [first, second].find((result) => result.admitted === false).reason,
     ),
     JSON.stringify({ first, second }),

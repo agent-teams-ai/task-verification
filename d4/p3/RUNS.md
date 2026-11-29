@@ -1,4 +1,11 @@
-# Offline qualification runs
+# Runs
+
+`runs/qualification/` holds the offline qualification against the scripted upstream;
+`runs/live-v6/` holds the executed live batch (see
+`docs/experiments/d4-p3-live-comparison.md`). No provider was contacted for the offline
+receipts and no credential was used there.
+
+## Offline qualification runs
 
 Produced by `node d4/p3/launcher.mjs --runs R-S1,O-S1 --ocr-bin <built ocr> --out <dir>`
 against the scripted upstream. No provider was contacted and no credential was used.

@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {
+      "path": "**",
+      "rule": "Owner task (verbatim):\nOur users stay blocked after their quota window passes. Please roll the window over so they can keep working, and don't break closed accounts. Usage must not be forgotten when the service restarts. A sweep counter would be nice. Keep sweeps cheap.\n\nAccepted base contracts that must keep holding:\n  [R2] base revision refused a closed plan in internal/admission/handler.go before charging quota\n\nReview this change against the task and contracts above, in the repository's normal review format.",
+      "merge_system_rule": true
+    }
+  ]
+}

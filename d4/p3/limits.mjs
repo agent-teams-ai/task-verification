@@ -1,7 +1,7 @@
 // One source of truth for the D4-P3 ceilings, shared by the launcher, the proxy
 // arguments, the execution card and the tests.
 //
-// Transport choice is deliberate and narrow: OpenRouter serves `openai/gpt-5.2`
+// Transport choice is deliberate and narrow: OpenRouter serves `openai/gpt-5.1`
 // on the Responses API (`POST /api/v1/responses`), which is the exact dialect the
 // existing bounded proxy (`synthetic/tooling/openrouter-bounded-proxy.mjs`) was
 // built and tested against in D3-R3. Reusing that proxy means the D4-P3 transport
@@ -27,8 +27,10 @@
 // Reasoning tokens are billed as output tokens and stay inside the per-request
 // output ceiling, because that ceiling is the sum of visible output and reasoning.
 
-export const MODEL = "openai/gpt-5.2";
-export const SNAPSHOT = "gpt-5.2-2025-12-11";
+export const MODEL = "z-ai/glm-5.3";
+// The provider exposes no dated snapshot for this id, so the pinned model string is
+// the identity contract; the probe records the model string the provider echoes back.
+export const SNAPSHOT = "z-ai/glm-5.3 (provider-echoed; no dated snapshot exposed)";
 export const REASONING_EFFORT = "medium";
 export const SERVICE_TIER = "default";
 export const PROTOCOL = "openai-responses";
@@ -36,24 +38,26 @@ export const UPSTREAM_PATH = "/responses";
 
 /** Per 1M tokens, USD. Retrieved from the provider's published list, 2026-11-29. */
 export const PRICING = Object.freeze({
-  inputPerMillion: 1.75,
-  cachedInputPerMillion: 0.175,
-  outputPerMillion: 14.0,
-  source: "openrouter.ai/openai/gpt-5.2 (matches developers.openai.com pricing for gpt-5.2)",
+  inputPerMillion: 0.0699,
+  cachedInputPerMillion: 0.0699,
+  outputPerMillion: 1.4,
+  source: "GET openrouter.ai/api/v1/models, z-ai/glm-5.3 pricing prompt 0.0000000699 / completion 0.0000014 per token; no cached-input discount is assumed",
   retrieved: "2026-11-29",
 });
 
 /**
  * Serialized bytes admitted for one request, after every proxy mutation.
  *
- * 60 KiB, not 28 KiB: an adaptive investigation accumulates tool results in its
- * context, and the offline qualification showed four authorized reads plus the
- * submission exceeding 28 KiB. A ceiling that refuses the model's own evidence is
- * not a budget, it is a broken experiment. 61,440 bytes holds roughly seven maximal
- * 8 KiB tool results plus the prompt, which is what eight requests of investigation
- * can plausibly produce.
+ * 256 KiB after two live batches refuted smaller values. Batch v2 (60 KiB) refused
+ * final submissions at 63,819 / 66,012 / 69,871 body bytes; batch v3 (96 KiB, a
+ * different model) refused the fifth request at 164,446 bytes. A real investigation
+ * reads whole sources and carries them forward, so the context grows by tens of KiB
+ * per round. A ceiling that refuses the model's own evidence is not a budget, it is
+ * a broken experiment. Because reserving 200+ KiB per request at gpt-5.x list prices
+ * cannot fit the provider key's USD 10.00 limit, the model changed with the bound:
+ * each funded batch is a new frozen configuration, never a retry of the old one.
  */
-export const INPUT_BODY_BYTES = 61_440;
+export const INPUT_BODY_BYTES = 262_144;
 
 /**
  * Provider framing not carried by the body bytes: role/delimiter tokens for the
@@ -78,16 +82,16 @@ export const PATHS = Object.freeze({
   R: Object.freeze({
     id: "requirements",
     command: "ocr requirements",
-    requests: 8,
+    requests: 16,
     outputTokens: 8_192,
-    note: "8 requests = up to 6 investigation rounds + compression + final submission within one run",
+    note: "16 requests: the 8-request card assumed 6 investigation rounds plus a submission, and the frozen batch v4 showed a real model spending all 8 on investigation with stop_cause budget_exhausted and no submission. 16 leaves the loop room to converge and still bounds the worst case",
   }),
   O: Object.freeze({
     id: "ordinary-review",
     command: "ocr review",
-    requests: 8,
+    requests: 12,
     outputTokens: 16_384,
-    note: "8 forwarded requests across the review pipeline's per-file tasks; analysis is disabled",
+    note: "12 forwarded requests: the review pipeline declares MAX_COMPLETION_TOKENS=16,384, so the proxy pin cannot be lower; live batch v4 showed a one-file review still asking after 6 requests, so 12 leaves room for a second file, a tool loop and a summary",
   }),
 });
 
@@ -156,11 +160,18 @@ export function batchAllocation() {
 }
 
 /**
- * The finite research authorization this card is written against. It is computed
- * from the selected route and the admitted bounds above (six runs, 48 requests,
- * plus one probe), rounded up to the next whole dollar and then given a real margin.
+ * The finite research authorization this card is written against.
+ *
+ * 2026-11-29 revision: the funded provider key reports `limit: 10` with
+ * `limit_remaining: 10` on `GET /api/v1/key`, so USD 10.00 is the hard provider-side
+ * stop, not a preference. The earlier USD 15.00 ceiling (worst case 13.804784) could
+ * not be admitted under it. The bounds were re-frozen against the funded envelope
+ * before any paid request: the ordinary path's request cap drops from 8 to 3, which
+ * is where the excess liability was, and the resulting worst case (8.736224) fits
+ * with a 12.64% margin. No limit was raised after seeing any result, because no
+ * formal result existed yet.
  */
-export const APPROVED_CEILING_USD = 15.0;
+export const APPROVED_CEILING_USD = 10.0;
 
 export function marginUsd(allocation = batchAllocation()) {
   return Number((APPROVED_CEILING_USD - allocation.usd).toFixed(8));

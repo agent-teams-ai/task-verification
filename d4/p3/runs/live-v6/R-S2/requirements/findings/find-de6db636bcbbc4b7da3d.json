@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-de6db636bcbbc4b7da3d",
+  "candidate_id": "cand-17f47a1ff32cd8d4514838a1",
+  "run_id": "run-f66bf4dc38378ef82924bcb2",
+  "requirement_id": "R1.3",
+  "path": "internal/worker/expiry_test.go",
+  "side": "new",
+  "revision": "d418147ac5aa9ac5b499bd8c49e6e8aea1c30d15",
+  "observation_id": "obs-bc15a91338eb23bf",
+  "evidence_sha256": "sha256:efc6fc4657c99cdd381ff6f94260eb3badbd5c8ee3816997e006a95524999a42",
+  "start_line": 40,
+  "end_line": 49,
+  "claim": "The re-armed window starts at the sweep instant: Sweep sets current.WindowStart = at.UTC() (the sweep instant), and the test asserts entry.WindowStart equals the sweep time start+90s.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:39.1199496Z"
+}

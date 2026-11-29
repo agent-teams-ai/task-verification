@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-d9d678ed4a8619857782",
+  "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+  "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+  "requirement_id": "R1.1",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "revision": "9fa302bfe2282e18eb753e192d61f439b000f129",
+  "observation_id": "obs-6cd1997404e14df8",
+  "evidence_sha256": "sha256:c41acb6d84ffe37b810112db4a3227fe318dc470716c336fe603de8f2da34369",
+  "start_line": 58,
+  "end_line": 68,
+  "claim": "Satisfaction: main() runs an initial sweep (sweeper.Sweep(clk.Now()) at lines 59-63, aborting startup on error) and starts the background sweeper goroutine (line 66) before net.Listen (line 68) and before the HTTP server serves, so expired windows are re-armed before the service serves requests after a restart.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:01:56.0455414Z"
+}

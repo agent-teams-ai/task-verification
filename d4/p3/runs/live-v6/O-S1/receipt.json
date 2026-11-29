@@ -1,0 +1,72 @@
+{
+  "schema": "d4-p3.run-receipt/v1",
+  "run": "O-S1",
+  "path": "O",
+  "candidate": "S1",
+  "candidate_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+  "candidate_head": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "model": "z-ai/glm-5.3",
+  "reasoning_effort": "medium",
+  "mode": "live",
+  "dispatch": {
+    "kind": "provider",
+    "host": "openrouter.ai",
+    "loopback": false,
+    "upstream": "https://openrouter.ai/api/v1",
+    "fake_upstream_used": false
+  },
+  "credential": {
+    "in_proxy": true,
+    "source": "env:OPENROUTER_API_KEY",
+    "in_native_child": false
+  },
+  "context": {
+    "owner_text_chars": 247,
+    "requirements": 9,
+    "authorized_sources": 13,
+    "changed_paths": 1,
+    "binary": "D:/Project/_d4p1/ocr-p3.exe"
+  },
+  "proxies": {
+    "requests_admitted": 12,
+    "refusals": [
+      "request_cap",
+      "request_cap",
+      "request_cap",
+      "request_cap",
+      "request_cap",
+      "request_cap"
+    ],
+    "halted": null
+  },
+  "charged": {
+    "input_tokens": 86172,
+    "output_tokens": 1690,
+    "usd": 0.00838942
+  },
+  "envelope": {
+    "requests": 12,
+    "input_token_ceiling": 262720,
+    "output_token_ceiling": 16384,
+    "reserved_usd": 0.49562076,
+    "per_request_max_usd": 0.04130173
+  },
+  "native": {
+    "exit_code": 0,
+    "signal": null,
+    "elapsed_ms": 35380,
+    "command": "D:/Project/_d4p1/ocr-p3.exe review --from edca0d56d5364d91ba77e51f8976408ce472f1b0 --to 805d737a37466d57adad66eab83f03fe595b8e60 --rule D:\\Project\\_d4p1\\p3-live\\v6\\O-S1\\review-rules.json --format json --output D:\\Project\\_d4p1\\p3-live\\v6\\O-S1\\review.json --timeout 10 --concurrency 1",
+    "requirements_status": null,
+    "requirements_stop_cause": null,
+    "requirements_requests": null,
+    "requirements_max_requests": null
+  },
+  "status": "complete",
+  "partial": false,
+  "receipt_paths": {
+    "proxy_ledger": "D:\\Project\\_d4p1\\p3-live\\v6\\O-S1\\proxy-ledger.jsonl",
+    "upstream_receipts": "D:\\Project\\_d4p1\\p3-live\\v6\\O-S1\\upstream-receipts.jsonl",
+    "run_log": "D:\\Project\\_d4p1\\p3-live\\v6\\O-S1\\run.log"
+  },
+  "settled": true
+}

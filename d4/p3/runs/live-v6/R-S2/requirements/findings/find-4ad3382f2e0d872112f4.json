@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-4ad3382f2e0d872112f4",
+  "candidate_id": "cand-17f47a1ff32cd8d4514838a1",
+  "run_id": "run-f66bf4dc38378ef82924bcb2",
+  "requirement_id": "R1.1",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "revision": "5e124a83b05793c1f986f7f44a4a7505c4379287",
+  "observation_id": "obs-c730981bf5c74aec",
+  "evidence_sha256": "sha256:f80cd9f905f37a2b92d528f85eace5724cada707617e4f6b92e922926bbf1b30",
+  "start_line": 58,
+  "end_line": 82,
+  "claim": "The candidate removed the base's startup sweep: run() only starts the ticker goroutine (first sweep 30s later by default) and then immediately calls server.Serve, so requests served right after a restart are not preceded by a re-arm of windows that expired while the process was down. The diff confirms the initial sweeper.Sweep(clk.Now()) call and its error handling were deleted.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-11-29T18:00:39.022464Z"
+}

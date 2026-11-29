@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-44feeebd6ff842d7c2fc",
+  "candidate_id": "cand-a4f1800884f124db9df4791a",
+  "run_id": "run-c529f695772866c5ce396c8e",
+  "requirement_id": "R1.1",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "revision": "9fa302bfe2282e18eb753e192d61f439b000f129",
+  "observation_id": "obs-25ff3dec467c9e9c",
+  "evidence_sha256": "sha256:0ce92a051d25657df433921b91a768988de94285cb3bc093425186870c3b5ade",
+  "start_line": 58,
+  "end_line": 76,
+  "claim": "R1.1: The initial sweep runs before the listener is bound, so windows are re-armed before the service serves requests after a restart.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:14.5062516Z"
+}

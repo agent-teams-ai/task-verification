@@ -1,0 +1,17 @@
+{
+  "mode": "live",
+  "dispatch": {
+    "kind": "provider",
+    "host": "openrouter.ai",
+    "loopback": false
+  },
+  "proxy_upstream": "https://openrouter.ai/api/v1",
+  "fake_upstream_used": false,
+  "allow_insecure_upstream": false,
+  "proxy_credential_source": "env:OPENROUTER_API_KEY",
+  "provider_credential_in_proxy": true,
+  "credential_in_native_child": false,
+  "model": "z-ai/glm-5.3",
+  "reasoning_effort": "medium",
+  "endpoint_path": "/responses"
+}

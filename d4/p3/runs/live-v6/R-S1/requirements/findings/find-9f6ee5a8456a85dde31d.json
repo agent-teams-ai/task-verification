@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-9f6ee5a8456a85dde31d",
+  "candidate_id": "cand-a4f1800884f124db9df4791a",
+  "run_id": "run-c529f695772866c5ce396c8e",
+  "requirement_id": "R1.2",
+  "path": "internal/worker/expiry.go",
+  "side": "new",
+  "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+  "observation_id": "obs-c97a2032776f786f",
+  "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+  "start_line": 38,
+  "end_line": 45,
+  "claim": "R1.2: Sweep clears Exhausted=false and Used=0, so an exhausted entry becomes admissible once swept.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:00:15.4349191Z"
+}

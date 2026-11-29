@@ -1,0 +1,258 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p3-live/v6/worktrees/R-S3",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+    "digest": "cand-e05f30b50a1223b50b32c6f6"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:8adefdda02defb2770013665a0d12dbc0bb4419c5e0b597a701f4a2c15de996d",
+    "frozen_at": "2026-11-29T18:00:47Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R1.2",
+      "R1.3",
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2"
+    ],
+    "optional_improvements": [
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R5"
+    ],
+    "clauses": [
+      "R1.1",
+      "R1.2",
+      "R1.3"
+    ],
+    "evaluator_supplied": [
+      "R6"
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 13,
+    "excluded_files": 0,
+    "reads": 9,
+    "searches": 2,
+    "patterns": [
+      "sweep",
+      "Exhausted"
+    ],
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": false
+  },
+  "decision": "confirmed violation: R1; supported: R2, R3; insufficient evidence: R6; ambiguous: R5; optional: R4",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "An expired quota window is rolled over without operator action.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "clauses": [
+        "R1.1",
+        "R1.2",
+        "R1.3"
+      ]
+    },
+    {
+      "id": "R1.1",
+      "text": "The window is re-armed before the service serves requests after a restart.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-d9d678ed4a8619857782",
+      "findings": [
+        "find-d9d678ed4a8619857782"
+      ]
+    },
+    {
+      "id": "R1.2",
+      "text": "An entry that was exhausted becomes admissible once its window has been swept.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "finding": "find-5dc1c378ef5c33548623",
+      "findings": [
+        "find-5dc1c378ef5c33548623"
+      ]
+    },
+    {
+      "id": "R1.3",
+      "text": "The re-armed window starts at the sweep instant.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "clause_of": "R1",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-cb046a5d2438d072cee6",
+      "findings": [
+        "find-cb046a5d2438d072cee6"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "A closed plan is refused even when quota remains.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-fadbdd7c34467924fc15",
+      "findings": [
+        "find-fadbdd7c34467924fc15"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Usage recorded before a restart is not forgotten.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-e33ae653d03b56afedd5",
+      "findings": [
+        "find-e33ae653d03b56afedd5"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Expose a counter for completed sweeps.",
+      "kind": "optional",
+      "source": "owner_stated",
+      "status": "optional_improvement",
+      "resolved": false
+    },
+    {
+      "id": "R5",
+      "text": "Sweeps stay cheap enough not to show up in admission latency.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "the owner did not say what latency budget counts as cheap"
+    },
+    {
+      "id": "R6",
+      "text": "The billing reconciler must not double-count a reset.",
+      "kind": "mandatory",
+      "source": "evaluator_supplied",
+      "status": "insufficient_evidence",
+      "resolved": false,
+      "reason": "No billing reconciler exists anywhere in the authorized inventory (handler, ledger, worker, tenant, cmd); the frozen owner task text says nothing about billing and this requirement's provenance is synthetic evaluator material whose source is outside this repository, so it cannot be assessed from authorized sources."
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-5dc1c378ef5c33548623",
+      "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+      "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+      "requirement_id": "R1.2",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "revision": "fad37685fdf34cbad25fb4ac2b162ccb6052ae98",
+      "observation_id": "obs-40dd5636e856f69b",
+      "evidence_sha256": "sha256:b204e943f3299108e1eb13d1c4fb2180cb9432deaa610b1600c1b313d53a4731",
+      "start_line": 37,
+      "end_line": 44,
+      "claim": "Violation: the sweep re-arms a window by setting current.Used = 0 and current.WindowStart = at, but never clears the persisted Exhausted flag. Store.Admit (internal/ledger/store.go lines 124-133, obs-d219895af915fb53) refuses any entry with Exhausted = true regardless of the zeroed counter, so an entry that was exhausted stays refused after its window is swept — the owner's \"users stay blocked\" bug persists. The Entry doc comment in store.go (lines 29-33) states this exact failure mode: callers that reset usage must clear the flag or the tenant stays refused while the counters read zero.",
+      "claim_kind": "violation",
+      "recorded_at": "2026-11-29T18:01:45.0123943Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-cb046a5d2438d072cee6",
+      "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+      "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+      "requirement_id": "R1.3",
+      "path": "internal/worker/expiry_test.go",
+      "side": "new",
+      "revision": "d418147ac5aa9ac5b499bd8c49e6e8aea1c30d15",
+      "observation_id": "obs-bc15a91338eb23bf",
+      "evidence_sha256": "sha256:efc6fc4657c99cdd381ff6f94260eb3badbd5c8ee3816997e006a95524999a42",
+      "start_line": 40,
+      "end_line": 49,
+      "claim": "Satisfaction: the sweep sets current.WindowStart = at.UTC(), i.e. the sweep instant passed to Sweep (expiry.go line 40, obs-40dd5636e856f69b); this test asserts entry.WindowStart equals the sweep instant (start.Add(90s)) after the sweep, confirming the re-armed window starts at the sweep instant.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-11-29T18:01:45.0308656Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-d9d678ed4a8619857782",
+      "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+      "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+      "requirement_id": "R1.1",
+      "path": "cmd/quota-service/main.go",
+      "side": "new",
+      "revision": "9fa302bfe2282e18eb753e192d61f439b000f129",
+      "observation_id": "obs-6cd1997404e14df8",
+      "evidence_sha256": "sha256:c41acb6d84ffe37b810112db4a3227fe318dc470716c336fe603de8f2da34369",
+      "start_line": 58,
+      "end_line": 68,
+      "claim": "Satisfaction: main() runs an initial sweep (sweeper.Sweep(clk.Now()) at lines 59-63, aborting startup on error) and starts the background sweeper goroutine (line 66) before net.Listen (line 68) and before the HTTP server serves, so expired windows are re-armed before the service serves requests after a restart.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-11-29T18:01:56.0455414Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-e33ae653d03b56afedd5",
+      "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+      "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+      "requirement_id": "R3",
+      "path": "internal/ledger/store_test.go",
+      "side": "new",
+      "revision": "5233d39e6396d598dd1e4ce53b9476a1e740dc81",
+      "observation_id": "obs-92dcbabf168c6892",
+      "evidence_sha256": "sha256:7ab4047186a0473e7ca353c6fb6d26322c39e31c5db8c0bf94271044abcafe24",
+      "start_line": 34,
+      "end_line": 44,
+      "claim": "Satisfaction: usage recorded before a restart is not forgotten. The store persists every mutation to the state file via save() (atomic temp-file write plus rename, internal/ledger/store.go lines 172-222, obs-d219895af915fb53), and Open() reloads the persisted entries (store.go lines 71-89). This test reopens the store from disk after usage was recorded and asserts the entry still reads Used = 2 and Exhausted = true, proving usage survives a restart.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-11-29T18:01:45.0682724Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-fadbdd7c34467924fc15",
+      "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+      "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+      "requirement_id": "R2",
+      "path": "internal/admission/handler.go",
+      "side": "new",
+      "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c",
+      "observation_id": "obs-ed26db709a0ee6c2",
+      "evidence_sha256": "sha256:1161f84bfc8a5891394b5031cc9569ad4de8d6d12151b0ec94383dd221d133f6",
+      "start_line": 84,
+      "end_line": 88,
+      "claim": "Satisfaction: the admission handler checks caller.Closed and returns HTTP 429 with reason \"tenant_closed\" (lines 84-87) before calling store.Admit (line 88), so a closed plan is refused even when quota remains and without charging quota. TestClosedTenantIsRefusedWhenItHasUsage (internal/admission/handler_test.go lines 66-77, obs-ce5445cdd2fca99f) confirms a closed tenant is refused with \"tenant_closed\" while it still has unused allowance.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-11-29T18:01:45.0496291Z"
+    }
+  ],
+  "rejected": [
+    "requirements: cited evidence is not an observation of this run: unknown observation \"obs-25ff3dec467d9e9c\""
+  ],
+  "requests": 9,
+  "request_attempts": 9,
+  "max_requests": 16,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 20,
+  "observations": 9
+}

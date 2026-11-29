@@ -1,0 +1,8 @@
+{
+  "OCR_LLM_URL": "http://127.0.0.1:65253/responses",
+  "OCR_LLM_MODEL": "z-ai/glm-5.3",
+  "OCR_LLM_PROTOCOL": "openai-responses",
+  "mode": "live",
+  "provider_credential_present": false,
+  "provider_credential_in_proxy": true
+}

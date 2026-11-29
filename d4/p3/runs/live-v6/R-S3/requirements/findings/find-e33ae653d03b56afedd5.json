@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-e33ae653d03b56afedd5",
+  "candidate_id": "cand-e05f30b50a1223b50b32c6f6",
+  "run_id": "run-0d011c1cc0bb26cfcb7f69bc",
+  "requirement_id": "R3",
+  "path": "internal/ledger/store_test.go",
+  "side": "new",
+  "revision": "5233d39e6396d598dd1e4ce53b9476a1e740dc81",
+  "observation_id": "obs-92dcbabf168c6892",
+  "evidence_sha256": "sha256:7ab4047186a0473e7ca353c6fb6d26322c39e31c5db8c0bf94271044abcafe24",
+  "start_line": 34,
+  "end_line": 44,
+  "claim": "Satisfaction: usage recorded before a restart is not forgotten. The store persists every mutation to the state file via save() (atomic temp-file write plus rename, internal/ledger/store.go lines 172-222, obs-d219895af915fb53), and Open() reloads the persisted entries (store.go lines 71-89). This test reopens the store from disk after usage was recorded and asserts the entry still reads Used = 2 and Exhausted = true, proving usage survives a restart.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-11-29T18:01:45.0682724Z"
+}

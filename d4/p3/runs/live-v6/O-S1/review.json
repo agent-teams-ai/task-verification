@@ -1,0 +1,185 @@
+{
+  "status": "complete",
+  "llm": {
+    "model": "z-ai/glm-5.3"
+  },
+  "message": "Review complete: 1 finding(s) across 1 selected item(s).",
+  "summary": {
+    "files_reviewed": 1,
+    "comments": 1,
+    "total_tokens": 87862,
+    "input_tokens": 86172,
+    "output_tokens": 1690,
+    "cache_read_tokens": 61632,
+    "elapsed": "35s"
+  },
+  "tool_calls": {
+    "total": 13,
+    "by_tool": {
+      "code_comment": 1,
+      "code_search": 5,
+      "file_find": 1,
+      "file_read": 6
+    },
+    "failure": 1,
+    "failure_by_tool": {
+      "file_read": 1
+    },
+    "failure_details": [
+      {
+        "tool_call_number": 11,
+        "tool_name": "file_read",
+        "file_path": "internal/worker/expiry.go",
+        "arguments": "{\"file_path\": \"internal/ledger/ledger.go\"}",
+        "error": "file \"internal/ledger/ledger.go\" not found: git show 805d737a37466d57adad66eab83f03fe595b8e60:internal/ledger/ledger.go: exit status 128: fatal: path 'internal/ledger/ledger.go' does not exist in '805d737a37466d57adad66eab83f03fe595b8e60'\n"
+      }
+    ]
+  },
+  "comments": [
+    {
+      "path": "internal/worker/expiry.go",
+      "content": "TOCTOU between the `Entries()` snapshot and this `Update`: a concurrent `Store.Admit` (which does not check `WindowEnd`) can grant a unit in the already-expired window after the snapshot but before the sweep's mutation runs, and that granted unit is then wiped by `Used = 0` — the tenant effectively gets one free unit beyond the limit in a single window. The overgrant is at most one unit per entry per sweep, so this is low severity, but if it matters the rollover could be done inside `Update`'s lock by checking `current.WindowEnd()` again before resetting.",
+      "suggestion_code": "if err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {\n\t\t\tif at.Before(current.WindowEnd()) {\n\t\t\t\treturn // another path already re-armed or admitted into this window\n\t\t\t}\n\t\t\tcurrent.Used = 0\n\t\t\tcurrent.Exhausted = false\n\t\t\tcurrent.WindowStart = at.UTC()\n\t\t}); err != nil {",
+      "existing_code": "tenantID, resource := entry.TenantID, entry.Resource\n\t\tif err := s.ledger.Update(tenantID, resource, func(current *ledger.Entry) {\n\t\t\tcurrent.Used = 0\n\t\t\tcurrent.Exhausted = false\n\t\t\tcurrent.WindowStart = at.UTC()\n\t\t}); err != nil {",
+      "start_line": 37,
+      "end_line": 42,
+      "category": "bug",
+      "severity": "low"
+    }
+  ],
+  "groups": [
+    {
+      "label": "internal/worker/expiry.go",
+      "files": [
+        "internal/worker/expiry.go"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "file": "internal/worker/expiry.go",
+      "message": "round 2: LLM completion error: POST \"http://127.0.0.1:65351/responses\": 429 Too Many Requests {\"message\":\"request_cap\",\"type\":\"proxy_budget\",\"code\":\"request_cap\"}",
+      "type": "review_round_failed"
+    }
+  ],
+  "session_id": "ec225125-ebf7-40ff-aa98-81960e0cbd41",
+  "manifest": {
+    "schema_version": "ocr.run-manifest/v1",
+    "run_id": "ec225125-ebf7-40ff-aa98-81960e0cbd41",
+    "operation": "review",
+    "terminal_state": "complete",
+    "repository": {},
+    "input": {
+      "mode": "range",
+      "requested_from": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "requested_head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "resolved_base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "resolved_head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "exact_range": "edca0d56d5364d91ba77e51f8976408ce472f1b0..805d737a37466d57adad66eab83f03fe595b8e60",
+      "source_artifact_sha256": "3b5d34abcf7201ed4bc2c3194807fb9bf13b3ea601c3d8ffbbb24c2f6fc0f189"
+    },
+    "execution": {
+      "ocr_version": "dev",
+      "model": "z-ai/glm-5.3",
+      "configured_concurrency": 1,
+      "max_tool_request_times": 100,
+      "rule_config_sha256": "b7ef1ee66ba1310c5c5d1451d87480716670950f852952cbb886fda27ba1a7b3",
+      "runtime_config_sha256": "75346bfed4cfce934d0a01cd988863460f06a86520c941c023f84689439cfda0"
+    },
+    "coverage": {
+      "selected": [
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "c07d5cc199d653061de1d4dd443f9fa900d72126e7c92c8031884b5c2178fe4c"
+        }
+      ],
+      "completed": [
+        {
+          "item_id": "a7cdaa161266e9e802247096d138cdbd608f0fefb124cee15c0a6b37306570a7",
+          "path": "internal/worker/expiry.go",
+          "fingerprint": "c07d5cc199d653061de1d4dd443f9fa900d72126e7c92c8031884b5c2178fe4c"
+        }
+      ],
+      "reused": [],
+      "failed": [],
+      "waived": [],
+      "excluded": []
+    },
+    "elapsed_ms": 34868
+  },
+  "retry_report": {
+    "schema_version": "ocr.llm-retry-report/v1",
+    "total_requests": 13,
+    "retried_requests": 1,
+    "total_retries": 5,
+    "recovered_requests": 0,
+    "failed_requests": 1,
+    "cancelled_requests": 0,
+    "requests": [
+      {
+        "logical_request_id": "dc8045c8f8016f9d3856ab5c401456e8577e19324ca1a2b41061ddc4174d8223",
+        "provider": "",
+        "model": "z-ai/glm-5.3",
+        "file_path": "internal/worker/expiry.go",
+        "task_type": "main_task",
+        "request_no": 12,
+        "outcome": "failed",
+        "attempts": [
+          {
+            "attempt": 1,
+            "outcome": "error",
+            "error_class": "rate_limited",
+            "failure_phase": "http",
+            "status_code": 429
+          },
+          {
+            "attempt": 2,
+            "outcome": "error",
+            "error_class": "rate_limited",
+            "failure_phase": "http",
+            "status_code": 429,
+            "observed_backoff_ms": 492,
+            "duration_to_headers_ms": 1
+          },
+          {
+            "attempt": 3,
+            "outcome": "error",
+            "error_class": "rate_limited",
+            "failure_phase": "http",
+            "status_code": 429,
+            "observed_backoff_ms": 816,
+            "duration_to_headers_ms": 1
+          },
+          {
+            "attempt": 4,
+            "outcome": "error",
+            "error_class": "rate_limited",
+            "failure_phase": "http",
+            "status_code": 429,
+            "observed_backoff_ms": 1548,
+            "duration_to_headers_ms": 1
+          },
+          {
+            "attempt": 5,
+            "outcome": "error",
+            "error_class": "rate_limited",
+            "failure_phase": "http",
+            "status_code": 429,
+            "observed_backoff_ms": 3446,
+            "duration_to_headers_ms": 1
+          },
+          {
+            "attempt": 6,
+            "outcome": "error",
+            "error_class": "rate_limited",
+            "failure_phase": "http",
+            "status_code": 429,
+            "observed_backoff_ms": 6552,
+            "duration_to_headers_ms": 1
+          }
+        ]
+      }
+    ]
+  }
+}
