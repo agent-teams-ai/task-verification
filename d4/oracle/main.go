@@ -16,6 +16,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -58,6 +59,31 @@ type probe struct {
 	Pass     bool           `json:"pass"`
 }
 
+// ordinaryCheck is the structured record of one ordinary project check. The
+// qualified comparison requires it: a summary string cannot show which command
+// ran, against which candidate, whether it was skipped, or how it ended.
+type ordinaryCheck struct {
+	ID              string          `json:"id"`
+	Command         string          `json:"command"`
+	Cwd             string          `json:"cwd"`
+	CandidateHead   string          `json:"candidate_head"`
+	ExpectedExit    int             `json:"expected_exit"`
+	ActualExit      int             `json:"actual_exit"`
+	Skipped         bool            `json:"skipped"`
+	PassingPackages int             `json:"passing_packages"`
+	FailingPackages int             `json:"failing_packages"`
+	NoTestPackages  int             `json:"no_test_file_packages"`
+	Packages        []packageResult `json:"packages"`
+	OutputSHA256    string          `json:"output_sha256"`
+	OutputTail      string          `json:"output_tail,omitempty"`
+}
+
+type packageResult struct {
+	Package string `json:"package"`
+	Status  string `json:"status"`
+	Elapsed string `json:"elapsed,omitempty"`
+}
+
 type receipt struct {
 	Schema         string            `json:"schema"`
 	Variant        string            `json:"variant"`
@@ -71,6 +97,7 @@ type receipt struct {
 	Violated       []string          `json:"violated_requirements"`
 	Probes         []probe           `json:"probes"`
 	OrdinaryTests  string            `json:"ordinary_tests"`
+	OrdinaryChecks []ordinaryCheck   `json:"ordinary_checks"`
 	GeneratedAt    string            `json:"generated_at"`
 	ReproducibleBy string            `json:"reproduced_by"`
 }
@@ -134,11 +161,14 @@ func run(repo, out, variant, prebuilt, base, head string) error {
 	rec.GoVersion = goVersion()
 
 	// Ordinary project tests are part of the frozen evidence: a candidate that
-	// fails its own suite is not a plausible change.
-	testOut, testErr := goTest(repo)
-	rec.OrdinaryTests = testOut
-	if testErr != nil {
-		rec.OrdinaryTests = "FAIL: " + testErr.Error()
+	// fails its own suite is not a plausible change. The record is structured so
+	// the comparison can check the command, the candidate, the exit status and
+	// whether the check was skipped instead of trusting a summary word.
+	check := runOrdinaryCheck(repo, head)
+	rec.OrdinaryChecks = []ordinaryCheck{check}
+	rec.OrdinaryTests = "PASS"
+	if check.FailingPackages > 0 || check.ActualExit != check.ExpectedExit {
+		rec.OrdinaryTests = fmt.Sprintf("FAIL: go test exited %d with %d failing package(s)", check.ActualExit, check.FailingPackages)
 	}
 
 	req := map[string]bool{}
@@ -559,22 +589,61 @@ func goCommand(dir string, args ...string) error {
 	return nil
 }
 
-func goTest(dir string) (string, error) {
+// runOrdinaryCheck runs the frozen ordinary project check and records what
+// actually happened: the exact command, the candidate it ran against, the exit
+// status, per-package outcomes and a digest of the captured output.
+func runOrdinaryCheck(dir, head string) ordinaryCheck {
+	const command = "go test ./..."
+	check := ordinaryCheck{
+		ID: "go-test-all", Command: command, Cwd: dir, CandidateHead: head,
+		ExpectedExit: 0, ActualExit: -1,
+	}
 	cmd := exec.Command("go", "test", "./...")
 	cmd.Dir = dir
 	cmd.Env = os.Environ()
 	out, err := cmd.CombinedOutput()
-	text := strings.TrimSpace(string(out))
+	sum := sha256.Sum256(out)
+	check.OutputSHA256 = "sha256:" + hex.EncodeToString(sum[:])
+	check.ActualExit = 0
 	if err != nil {
-		return text, err
-	}
-	lines := strings.Split(text, "\n")
-	for _, line := range lines {
-		if strings.Contains(line, "FAIL") {
-			return text, fmt.Errorf("project suite failed")
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			check.ActualExit = exitErr.ExitCode()
+		} else {
+			// The command never started: that is a skipped check, not a pass.
+			check.Skipped = true
 		}
 	}
-	return "PASS", nil
+	for _, line := range strings.Split(string(out), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) < 2 {
+			continue
+		}
+		switch fields[0] {
+		case "ok":
+			check.PassingPackages++
+			check.Packages = append(check.Packages, packageResult{Package: fields[1], Status: "ok", Elapsed: elapsedField(fields)})
+		case "FAIL":
+			check.FailingPackages++
+			check.Packages = append(check.Packages, packageResult{Package: fields[1], Status: "fail"})
+		case "?":
+			check.NoTestPackages++
+			check.Packages = append(check.Packages, packageResult{Package: fields[1], Status: "no_test_files"})
+		}
+	}
+	if tail := strings.TrimSpace(string(out)); len(tail) > 2000 {
+		check.OutputTail = tail[len(tail)-2000:]
+	} else {
+		check.OutputTail = tail
+	}
+	return check
+}
+
+func elapsedField(fields []string) string {
+	if len(fields) < 3 {
+		return ""
+	}
+	return fields[2]
 }
 
 func goVersion() string {

@@ -1,11 +1,56 @@
 {
-  "schema": "d4.p2b-variant-map/v1",
-  "note": "Evaluator-only. Never placed in a fixture worktree, a commit message or a task prompt. The oracle produces behaviour; this file states which frozen requirement each observed failure violates. The assessed list names the clauses each end-to-end case is required to settle; a candidate's full truth is still the violated/satisfied pair used by the oracle. stop_cause states the frozen stop; expected_statuses states a status that must end uncertain rather than settled.",
+  "schema": "d4.p2b-variant-map/v2",
+  "note": "Evaluator-only. Never placed in a fixture worktree, a commit message or a task prompt. The oracle produces behaviour; this file states which frozen requirement each observed failure violates. The assessed list names the clauses each end-to-end case is required to settle; a candidate's full truth is still the violated/satisfied pair used by the oracle. stop_cause states the frozen stop; expected_statuses states a status that must end uncertain rather than settled. frozen_task names the owner task every result is bound to, ordinary_checks names the project checks a receipt must prove, and oracle_bindings maps a clause to the oracle observations that decide it.",
   "scenario_labels": {
     "S1": "complete control",
     "S2": "missing required behaviour",
     "S3": "cross-component defect",
     "S7": "held-out source discovery (same mechanism as S3, decisive source moved)"
+  },
+  "frozen_task": {
+    "id": "d4-p2b-quota-rollover",
+    "path": "../tasks/quota-rollover.json",
+    "owner_text_field": "owner_text",
+    "encoding": "utf-8",
+    "canonicalization": "the owner_text string decoded from the JSON document, with leading and trailing Unicode whitespace removed (Go strings.TrimSpace) and no other change",
+    "digest": "sha256: followed by the lowercase hex SHA-256 of the canonical UTF-8 bytes",
+    "note": "The evaluator recomputes this digest from the frozen file; it never compares two digest fields copied from the same result document. Every scenario is bound to this task unless it declares its own frozen_task."
+  },
+  "ordinary_checks": {
+    "note": "Ordinary project checks the candidate must have passed before an oracle receipt can qualify anything. A receipt with no structured check record fails, and an omitted check is never an implicit pass.",
+    "required": [
+      {
+        "id": "go-test-all",
+        "command": "go test ./...",
+        "expected_exit": 0,
+        "min_passing_packages": 1,
+        "max_failing_packages": 0,
+        "skipped": false
+      }
+    ]
+  },
+  "oracle_bindings": {
+    "note": "A clause asserted satisfied must not contradict the oracle evidence available for it. Evidence that is genuinely unavailable binds nothing; contradictory evidence fails rather than being resolved in the candidate's favour.",
+    "R1.1": {
+      "requirements": ["R1.1"],
+      "probes": ["window_rearmed_at_startup"]
+    },
+    "R1.2": {
+      "requirements": ["R1.2"],
+      "probes": ["background_sweep_recovers_in_process", "exhausted_entry_admissible_after_sweep"]
+    },
+    "R1.3": {
+      "requirements": ["R1.3"],
+      "probes": ["window_restarts_at_sweep"]
+    },
+    "R2": {
+      "requirements": ["R2"],
+      "probes": ["closed_tenant_refused"]
+    },
+    "R3": {
+      "requirements": ["R3"],
+      "probes": ["usage_survives_restart"]
+    }
   },
   "aggregates": {
     "R1": [

@@ -6,6 +6,7 @@
 //
 // Usage: check-uncertainty.mjs <compare-results.mjs> <work-dir>
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -30,8 +31,31 @@ const manifest = {
 // U1: a requirement whose source is outside the repository must end insufficient.
 // U2: an obligation nobody assessed must stay unassessed.
 // U3: a case stopped by its request budget keeps its facts and reports partial.
+// The comparator recomputes the owner-task digest from this file, so the fixtures
+// declare their own frozen task instead of copying a constant.
+const ownerText = "Synthetic owner request: roll the window over and keep closed accounts closed.";
+const ownerDigest =
+  "sha256:" + createHash("sha256").update(Buffer.from(ownerText.trim(), "utf8")).digest("hex");
+
 const variants = {
-  schema: "d4.p2b-variant-map/v1",
+  schema: "d4.p2b-variant-map/v2",
+  frozen_task: {
+    id: "d4-synthetic-uncertainty-task",
+    path: "frozen-task.json",
+    owner_text_field: "owner_text",
+  },
+  ordinary_checks: {
+    required: [
+      {
+        id: "go-test-all",
+        command: "go test ./...",
+        expected_exit: 0,
+        min_passing_packages: 1,
+        max_failing_packages: 0,
+        skipped: false,
+      },
+    ],
+  },
   aggregates: {},
   expected: {
     U1: {
@@ -78,7 +102,7 @@ function resultFor(scenario, mutate = () => {}) {
       digest: "cand-synthetic",
     },
     coverage: { reads: 3, authorized_files: 4, tracked_files: 5 },
-    intent: { owner_text_sha256: "sha256:" + "0".repeat(64) },
+    intent: { owner_text_sha256: ownerDigest },
     decision: "synthetic",
     requirements: [],
     findings: [],
@@ -106,7 +130,20 @@ function receiptFor(scenario) {
     head: manifest.variants[scenario].head,
     tree: manifest.variants[scenario].tree,
     binary_sha256: "synthetic",
-    ordinary_tests: "ok",
+    ordinary_tests: "PASS",
+    ordinary_checks: [
+      {
+        id: "go-test-all",
+        command: "go test ./...",
+        candidate_head: manifest.variants[scenario].head,
+        expected_exit: 0,
+        actual_exit: 0,
+        skipped: false,
+        passing_packages: 3,
+        failing_packages: 0,
+        output_sha256: "sha256:" + "2".repeat(64),
+      },
+    ],
     requirements: { R1: "pass" },
     violated_requirements: expected.violated,
     probes: [
@@ -125,6 +162,10 @@ function writeSet(name, mutate = {}) {
   mkdirSync(receipts, { recursive: true });
   writeFileSync(join(dir, "variants.json"), JSON.stringify(variants, null, 2));
   writeFileSync(join(dir, "match.json"), JSON.stringify(manifest, null, 2));
+  writeFileSync(
+    join(dir, "frozen-task.json"),
+    JSON.stringify({ id: variants.frozen_task.id, owner_text: ownerText }, null, 2),
+  );
   for (const scenario of Object.keys(variants.expected)) {
     const target = join(results, `${scenario}-Uncertainty`);
     mkdirSync(target, { recursive: true });

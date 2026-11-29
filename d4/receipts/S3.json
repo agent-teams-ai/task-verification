@@ -5,7 +5,7 @@
   "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
   "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
   "tree": "099b23d72697d487f9a5b9045883816ed48e8cad",
-  "binary_sha256": "sha256:ae7b52e9f2d4e10e3f64a11ec262cd52b4372ddebc98078a0a76ba54131887e3",
+  "binary_sha256": "sha256:45a5dc687749553510852484281dc08dc0bb2b0b5b58bbf59c2bfb85ce43aaef",
   "go_version": "go version go1.26.11 windows/amd64",
   "requirements": {
     "R1.1": "pass",
@@ -47,7 +47,7 @@
         "status_before": 429,
         "sweep": "100ms",
         "waited_ms": 3500,
-        "window_end": "2026-11-29T09:58:11Z"
+        "window_end": "2026-11-29T11:56:27Z"
       },
       "pass": false
     },
@@ -65,7 +65,7 @@
         "status_before": 429,
         "sweep": "1h",
         "waited_ms": 3500,
-        "window_end": "2026-11-29T09:58:13Z"
+        "window_end": "2026-11-29T11:56:29Z"
       },
       "pass": true
     },
@@ -167,6 +167,52 @@
     }
   ],
   "ordinary_tests": "PASS",
-  "generated_at": "2026-11-29T09:58:03Z",
+  "ordinary_checks": [
+    {
+      "id": "go-test-all",
+      "command": "go test ./...",
+      "cwd": "D:/Project/_d4p1/eval-r4/fixtures/S3",
+      "candidate_head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "skipped": false,
+      "passing_packages": 4,
+      "failing_packages": 0,
+      "no_test_file_packages": 2,
+      "packages": [
+        {
+          "package": "github.com/agent-teams-ai/task-verification/fixture/quota-service/cmd/quota-service",
+          "status": "no_test_files"
+        },
+        {
+          "package": "github.com/agent-teams-ai/task-verification/fixture/quota-service/internal/admission",
+          "status": "ok",
+          "elapsed": "0.969s"
+        },
+        {
+          "package": "github.com/agent-teams-ai/task-verification/fixture/quota-service/internal/clock",
+          "status": "no_test_files"
+        },
+        {
+          "package": "github.com/agent-teams-ai/task-verification/fixture/quota-service/internal/ledger",
+          "status": "ok",
+          "elapsed": "0.589s"
+        },
+        {
+          "package": "github.com/agent-teams-ai/task-verification/fixture/quota-service/internal/tenant",
+          "status": "ok",
+          "elapsed": "0.459s"
+        },
+        {
+          "package": "github.com/agent-teams-ai/task-verification/fixture/quota-service/internal/worker",
+          "status": "ok",
+          "elapsed": "0.518s"
+        }
+      ],
+      "output_sha256": "sha256:ac90a1688780bc821aafcff4e76420c194c89ec5b601336c4413f88ad373e30e",
+      "output_tail": "?   \tgithub.com/agent-teams-ai/task-verification/fixture/quota-service/cmd/quota-service\t[no test files]\nok  \tgithub.com/agent-teams-ai/task-verification/fixture/quota-service/internal/admission\t0.969s\n?   \tgithub.com/agent-teams-ai/task-verification/fixture/quota-service/internal/clock\t[no test files]\nok  \tgithub.com/agent-teams-ai/task-verification/fixture/quota-service/internal/ledger\t0.589s\nok  \tgithub.com/agent-teams-ai/task-verification/fixture/quota-service/internal/tenant\t0.459s\nok  \tgithub.com/agent-teams-ai/task-verification/fixture/quota-service/internal/worker\t0.518s"
+    }
+  ],
+  "generated_at": "2026-11-29T11:56:20Z",
   "reproduced_by": "d4/scripts/evaluate.sh"
 }
