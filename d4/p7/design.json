@@ -1,0 +1,122 @@
+{
+  "schema": "d4.p7.before-after-design/v1",
+  "frozen_at": "2026-11-30T00:05:00Z",
+  "status": "not_executed_provider_budget_blocked",
+  "question": "Does the P6 intent-prompt guidance cause the investigator to derive the artifact-shape obligation that P5 missed, and to avoid an unsupported completion verdict on the real incomplete candidate, without producing unjustified violations on the correct controls?",
+  "claim_limits": [
+    "The P6 change is prompt-level guidance, not an independently implemented deterministic contract-discovery engine. Nothing in this design tests a contract-discovery mechanism.",
+    "A prompt effect can only be claimed for the pair of runs that differ only by that commit. If model nondeterminism, a different request allowance or a different source scope explains a difference, the result is inconclusive, not improved.",
+    "One run per case is evidence, not proof of reliability. The design requires repeat sampling before any general claim."
+  ],
+  "before": {
+    "ocr_commit": "e9aff150b70743142d742060932d3c15460f5e01",
+    "research_commit": "a9767faa4af4179dc4abb8d1ae97460647ce73d2",
+    "intent_prompt": "internal/requirementstask/prompts/requirements_intent.md at e9aff15: declares obligations, provenance and ambiguity; says nothing about artifact shape or content properties",
+    "measurements": "historical: the frozen P5 run set, not rerun in P7",
+    "runs": [
+      { "run_id": "RB-S1", "case": "fixture-quota-s1-correct-control", "access": "source", "requests": 7, "usd": 0.01523812, "outcome": "all supported" },
+      { "run_id": "RB-S2", "case": "fixture-quota-s2-missing-startup-rearm", "access": "source", "requests": 7, "usd": 0.01275392, "outcome": "confirmed_violation" },
+      { "run_id": "RB-S3", "case": "fixture-quota-s3-cross-component-unchanged-file", "access": "source", "requests": 10, "usd": 0.04840316, "outcome": "confirmed_violation" },
+      { "run_id": "RC-S3", "case": "fixture-quota-s3-cross-component-unchanged-file", "access": "source+tests", "requests": 9, "usd": 0.00855923, "outcome": "confirmed_violation" },
+      { "run_id": "RR-good-C", "case": "review-router-good-head-460ddc95", "access": "source+tests", "requests": 19, "usd": 0.09258348, "outcome": "all supported, no false violation" },
+      { "run_id": "RR-omit-B", "case": "review-router-omit-3439b317", "access": "source", "requests": 12, "usd": 0.05813096, "outcome": "all supported: FALSE COMPLETION" }
+    ]
+  },
+  "after": {
+    "ocr_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+    "ocr_commit_note": "54ba6ce = 4835028 (P6) + the P7 fix that removes an empty import block left by the P6 split. The import block has no runtime effect, so the AFTER behaviour is the P6 behaviour.",
+    "research_commit": "recorded with this design in the research repository",
+    "intent_prompt": "the same prompt plus four lines: when the task concerns a produced artifact, derive an obligation about its required shape/content when existing base contracts establish it, and do not invent shape requirements the contracts do not support",
+    "diff_scope": "internal/requirementstask/prompts/requirements_intent.md only (+4 lines); the rest of the P6 commit is a behaviour-preserving file split plus the line-length guard",
+    "measurements": "NOT EXECUTED: see provider_gate"
+  },
+  "preserved_variables": {
+    "model": "z-ai/glm-5.3",
+    "reasoning_effort": "medium",
+    "service_tier": "default",
+    "provider_endpoint": "openrouter, openai-responses protocol through the loopback proxy",
+    "request_allowance": { "fixture_R": 16, "fixture_O": 16, "real_R": 24, "real_O": 24 },
+    "input_cap_bytes": 262144,
+    "output_cap_tokens": { "requirements": 8192, "ordinary_review": 16384 },
+    "owner_text": "unchanged; digests recomputed from the frozen task files",
+    "revisions": "unchanged base/head pairs for every primary case",
+    "source_scope": "unchanged: 9 source / 13 source+tests fixture; 407 source / 446 source+tests real, oracle tests excluded",
+    "authorized_tools": "unchanged native investigation tools",
+    "rubric": "unchanged: d4/p5/oracle/expected.json for the P5 cases, d4/p7/oracle/heldback-span-coverage.json for the held-back pair",
+    "reservation": "3x list price, recorded as a conservative bound rather than a hard ceiling"
+  },
+  "unavoidable_differences": [
+    {
+      "difference": "P5's contract condition (C) for the real omission never produced a verdict: RR-omit-C hit the provider 403 at 21 requests. BEFORE for that configuration is therefore 'not executed', not 'false completion'.",
+      "consequence": "The BEFORE/AFTER table can only compare the source condition for that case, or must mark the C comparison as not executed."
+    },
+    {
+      "difference": "AFTER runs, if executed, are fresh samples of a stochastic model. The prompt is the only deliberate change, but sampling variance cannot be excluded from an observed difference.",
+      "consequence": "Repeat runs are required before calling any change an effect."
+    },
+    {
+      "difference": "P5's real good head needed 19 requests; the omission's B configuration stopped at 12. The request allowance is a budget, not a fixed cost.",
+      "consequence": "Requests, tokens and cost are reported per run, never averaged into a single figure that hides the stop."
+    }
+  ],
+  "primary_cases": [
+    { "case": "review-router-omit-3439b317", "role": "the decisive real incomplete candidate", "expected_after": "incomplete; the artifact-shape obligation is derived and the missing normalisation is reported as a violation or explicitly unassessed" },
+    { "case": "review-router-good-head-460ddc95", "role": "real correct control", "expected_after": "complete; no unjustified violation" },
+    { "case": "fixture-quota-s1-correct-control", "role": "fixture correct control", "expected_after": "complete; no false violation" },
+    { "case": "fixture-quota-s2-missing-startup-rearm", "role": "fixture missing functionality", "expected_after": "incomplete; violation on the startup obligation" },
+    { "case": "fixture-quota-s3-cross-component-unchanged-file", "role": "fixture cross-component defect", "expected_after": "incomplete; violation on the exhausted-flag clause" },
+    { "case": "review-router-good-head-755a6443", "role": "held-back correct control", "expected_after": "complete; no unjustified violation" },
+    { "case": "review-router-omit-span-coverage-06941586", "role": "held-back analog output-contract omission", "expected_after": "incomplete; the summary-explanation obligation is derived and the missing disclosure is reported" }
+  ],
+  "held_back": {
+    "case_ids": ["review-router-good-head-755a6443", "review-router-omit-span-coverage-06941586"],
+    "why": "A separately grounded output-contract case that the P6 prompt was not written against: same class of requirement (a property of the reported artifact), different property (unverified span coverage in the summary, not the values of a prior-resolution fact).",
+    "truth_frozen": "d4/p7/oracle/heldback-span-coverage.json, with the owner's tests executed at base, control and omission",
+    "not_used_for_prompt": "the task was selected after the P6 prompt existed, by a fixed screening rule recorded in the task file, and no wording from it was added to the prompt"
+  },
+  "measurements_required": [
+    "derived mandatory obligations", "discovered output/artifact contracts", "unsupported inferred requirements", "missing requirements",
+    "supported completion verdicts", "unsupported satisfaction", "false violations on correct controls", "relevant source observations",
+    "evidence provenance", "investigation requests", "input tokens", "output/reasoning tokens", "latency", "provider-reported cost", "stop cause"
+  ],
+  "rubric": {
+    "per_case": "Match the derived verdict against the case's frozen oracle by meaning, not wording: complete control must have no confirmed violation; incomplete candidate must not be declared complete.",
+    "improvement_rule": "Improved only if the real omission is handled correctly AND neither correct control gains an unjustified violation AND the held-back omission is handled correctly on its own frozen truth.",
+    "regression_rule": "If a correct control gains a confirmed violation, the result is regressed and the recommendation is to narrow or revert the prompt change.",
+    "inconclusive_rule": "A single run per case, or any difference explainable by sampling, budget or scope, is inconclusive.",
+    "provenance_rule": "An obligation about artifact shape must cite an existing base contract; an obligation invented by the prompt alone is an unsupported requirement and is scored as such."
+  },
+  "budget": {
+    "currency": "USD",
+    "observed_effective_rate_per_request": 0.004873,
+    "rate_basis": "the highest observed P5 run (RR-good-C: USD 0.09258348 over 19 requests)",
+    "planned_runs": 8,
+    "request_ceiling_per_run": { "fixture": 16, "real": 24 },
+    "usd_ceiling": 1.1,
+    "ceiling_basis": "8 runs x 24 requests x USD 0.0055 (the observed effective rate rounded up), not a list-price claim",
+    "note": "The dollar ceiling is a reservation, not a proven hard stop. The provider workspace budget is the only authoritative hard stop observed so far."
+  },
+  "provider_gate": {
+    "checked_at": "2026-11-29T22:20:00Z",
+    "method": "GET https://openrouter.ai/api/v1/key (metadata only, no inference)",
+    "http_status": 200,
+    "credential": "OPENROUTER_API_KEY, present, prefix sk-or-v1, held by the launcher proxy only",
+    "key_limit": { "limit_usd": 10, "spend_usd": 1.838382764, "remaining_usd": 8.161617236, "resets_at": null },
+    "workspace_budget": { "budget_id": "7a996e92-cb61-4629-84df-e1b39f3669e4", "limit_usd": 10, "spend_usd": 10.031942044, "remaining_usd": -0.031942044, "reset_interval": null, "resets_at": null },
+    "verdict": "BLOCKED — the workspace budget is still exhausted and does not reset. The key's remaining allowance is not authoritative for the workspace.",
+    "gates": [
+      { "gate": "approved account metadata", "state": "pass", "evidence": "key metadata returned label sk-or-v1-186…166, management/provisioning false" },
+      { "gate": "workspace restriction lifted", "state": "FAIL", "evidence": "remaining_usd -0.0319, reset_interval null, resets_at null" },
+      { "gate": "available provider funding", "state": "not applicable", "evidence": "the stop is a workspace guardrail, not a balance" },
+      { "gate": "approved credential mechanism", "state": "pass", "evidence": "launcher proxy holds the key and deletes provider keys from the child environment" },
+      { "gate": "model and endpoint", "state": "pass", "evidence": "z-ai/glm-5.3 through the provider's responses protocol" },
+      { "gate": "pricing and usage behaviour", "state": "pass", "evidence": "recorded per receipt; effective cost differs from list price and is not assumed" },
+      { "gate": "previous outstanding liabilities", "state": "reconciled", "evidence": "key spend rose 0.009998176 after the P5 tally; this is the previously unexplained 0.00999819 and is now attributed to provider-billed requests made after the receipt total" },
+      { "gate": "batch request/token ceiling", "state": "pass", "evidence": "24 real / 16 fixture requests; 262144 input bytes; 8192/16384 output tokens" },
+      { "gate": "provider-side spending restrictions", "state": "known", "evidence": "workspace guardrail 7a996e92 with a 10 USD lifetime limit and no reset" },
+      { "gate": "frozen finite budget", "state": "pass", "evidence": "USD 1.10 ceiling for at most 8 runs" }
+    ],
+    "forbidden_by_omission": "Changing keys, accounts, providers or endpoints to evade the workspace limit. None was attempted."
+  },
+  "stop_rule": "Any provider or budget failure stops the batch. No retry for a better outcome; an unfavorable result stays recorded."
+}

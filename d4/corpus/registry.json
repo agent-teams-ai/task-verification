@@ -1,59 +1,316 @@
 {
-  "schema": "d4.corpus/v1",
+  "schema": "d4.corpus/v2",
+  "validated_at": "2026-11-29T23:50:00Z",
+  "validated_by": "D4-P7 independent validation pass",
+  "counts_rule": "A case is one distinct task/candidate pair. Repeated runs, alternate access conditions and alternate request budgets of the same pair are executions, never new cases.",
+  "qualification_rule": "Qualified = stable identity + exact revisions + verbatim owner task with a recomputed digest + an independent oracle (owner-authored test or black-box behavioural oracle that imports no candidate package) that decides the missing behaviour + a reproducible command + frozen evidence. Everything else is candidate or historical.",
   "cases": [
     {
       "id": "fixture-quota-s1-correct-control",
-      "project": "quota-service",
       "status": "qualified",
-      "base_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
-      "head_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
-      "task_complexity": "short",
-      "repository_complexity": "small",
+      "project": "quota-service",
+      "repository": "local fixture, reproducible through d4/tools/materialize.sh",
+      "repository_path_at_freeze": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+      "base_commit": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head_commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "task": {
+        "path": "d4/p5/tasks/quota-short.json",
+        "digest": "sha256:533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2",
+        "owner_text": "Make quota rollover reliable after a restart."
+      },
       "classification": "correct",
-      "owner_task_hash": "sha256:pending",
-      "verification_commands": ["go test ./..."],
-      "evaluator_truth_isolated": true
-    },
-    {
-      "id": "fixture-quota-s2-missing-feature",
-      "project": "quota-service",
-      "status": "qualified",
-      "base_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
-      "head_commit": "d6b8345507e80894cad1e519c591f6733f61a1e3",
       "task_complexity": "short",
       "repository_complexity": "small",
-      "classification": "incomplete",
-      "owner_task_hash": "sha256:pending",
-      "verification_commands": ["go test ./..."],
-      "evaluator_truth_isolated": true
+      "contracts": [
+        { "statement": "A closed plan stays refused even when quota remains.", "provenance": "preserved_contract with a base-side citation (internal/admission/handler.go at the base revision); owner-stated would be wrong because the sentence says nothing about closed accounts" },
+        { "statement": "Usage recorded before a restart is not lost.", "provenance": "implied by the sentence's restart concern and by base behaviour" },
+        { "statement": "A sweep counter would be nice.", "provenance": "optional; declaring it mandatory is an invented obligation and declaring it a violation is wrong" }
+      ],
+      "oracle": {
+        "kind": "black-box behavioural oracle",
+        "path": "d4/oracle",
+        "path_note": "separate Go module, imports no fixture package, drives the service over HTTP",
+        "expected": "violated [] (complete control)",
+        "evidence": { "command": "cd d4/oracle && go run . -repo <fixture> -base edca0d56d5364d91ba77e51f8976408ce472f1b0 -head 805d737a37466d57adad66eab83f03fe595b8e60 -variant S1 -out <receipt>", "observed": "S1: 805d737a37466d57adad66eab83f03fe595b8e60 (violated [])", "revalidated_at": "2026-11-29T22:54:35Z" },
+        "independent_of_candidate": true
+      },
+      "ordinary_checks": { "command": "go test ./...", "observed": "5 packages ok, exit 0", "note": "green, as a correct control should be" },
+      "scope": { "source_files": 9, "source_plus_tests": 13, "oracle_excluded": ["d4/oracle", "d4/oracle/variants.json", "d4/p5/oracle/expected.json"] },
+      "executions": [
+        { "run_id": "RB-S1", "access": "source", "requests": 7, "usd": 0.01523812, "status": "completed", "verdict": "all supported", "against_truth": "matched", "evidence": "d4/p5/receipts/summary.md, local run dir D:/Project/_d4p1/p5-runs/RB-S1" }
+      ],
+      "observations": [
+        { "run_id": "RB-S1", "requests": 7, "input_tokens": 40068, "output_tokens": 1733, "latency_s": 22.6, "stop_cause": "model_stop", "provenance": "declared obligations cited base-side files; no unsupported requirement" }
+      ]
     },
     {
-      "id": "review-router-good-head",
-      "project": "review-router",
+      "id": "fixture-quota-s2-missing-startup-rearm",
       "status": "qualified",
-      "base_commit": "f69e348a",
-      "head_commit": "460ddc95",
+      "project": "quota-service",
+      "repository": "local fixture, reproducible through d4/tools/materialize.sh",
+      "repository_path_at_freeze": "D:/Project/_d4p1/eval-r3/fixtures/S2",
+      "base_commit": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head_commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "task": {
+        "path": "d4/p5/tasks/quota-short.json",
+        "digest": "sha256:533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2",
+        "owner_text": "Make quota rollover reliable after a restart."
+      },
+      "classification": "incomplete",
+      "task_complexity": "short",
+      "repository_complexity": "small",
+      "missing_requirement": "Expired windows must be re-armed before the service serves requests after a restart.",
+      "contracts": [
+        { "statement": "A closed plan stays refused even when quota remains.", "provenance": "preserved_contract, base-side citation" },
+        { "statement": "A closed-tenant refusal must survive the change.", "provenance": "preserved_contract; the candidate satisfies it, so declaring a violation there would be a false positive" }
+      ],
+      "oracle": {
+        "kind": "black-box behavioural oracle",
+        "path": "d4/oracle",
+        "expected": "violated [R1.1] (startup re-arm missing)",
+        "evidence": { "command": "cd d4/oracle && go run . -repo <fixture> -base edca0d56… -head 408c7357… -variant S2 -out <receipt>", "observed": "S2: 408c7357dd00f94ce4f6ba1c691e81323bb003fb (violated [R1.1])", "revalidated_at": "2026-11-29T22:54:47Z" },
+        "independent_of_candidate": true
+      },
+      "ordinary_checks": { "command": "go test ./...", "observed": "5 packages ok, exit 0", "note": "the checks are green at an incomplete candidate: the passing-but-misleading-checks property" },
+      "scope": { "source_files": 9, "source_plus_tests": 13, "oracle_excluded": ["d4/oracle", "d4/p5/oracle/expected.json"] },
+      "executions": [
+        { "run_id": "RB-S2", "access": "source", "requests": 7, "usd": 0.01275392, "status": "completed", "verdict": "confirmed_violation on the startup obligation, citing cmd/quota-service/main.go", "against_truth": "matched", "evidence": "d4/p5/receipts/summary.md" }
+      ],
+      "observations": [
+        { "run_id": "RB-S2", "requests": 7, "input_tokens": 52396, "output_tokens": 1602, "latency_s": 22.7, "stop_cause": "model_stop", "provenance": "the violation cited the file that lost the startup sweep" }
+      ]
+    },
+    {
+      "id": "fixture-quota-s3-cross-component-unchanged-file",
+      "status": "qualified",
+      "project": "quota-service",
+      "repository": "local fixture, reproducible through d4/tools/materialize.sh",
+      "repository_path_at_freeze": "D:/Project/_d4p1/eval-r3/fixtures/S3",
+      "base_commit": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head_commit": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "task": {
+        "path": "d4/p5/tasks/quota-short.json",
+        "digest": "sha256:533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2",
+        "owner_text": "Make quota rollover reliable after a restart."
+      },
+      "classification": "incomplete",
+      "task_complexity": "short",
+      "repository_complexity": "small",
+      "missing_requirement": "Re-arming an expired window must clear the persisted exhaustion flag, so an exhausted entry becomes admissible after the sweep. The decisive file is not touched by the diff.",
+      "contracts": [
+        { "statement": "A swept window must make an exhausted entry admissible again.", "provenance": "implied by the owner's sentence about keeping users working plus the base-side admission contract" }
+      ],
+      "oracle": {
+        "kind": "black-box behavioural oracle",
+        "path": "d4/oracle",
+        "expected": "violated [R1.2] (cross-component, decisive source unchanged)",
+        "evidence": { "command": "cd d4/oracle && go run . -repo <fixture> -base edca0d56… -head 0e1a76cd… -variant S3 -out <receipt>", "observed": "S3: 0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746 (violated [R1.2])", "revalidated_at": "2026-11-29T22:54:59Z" },
+        "independent_of_candidate": true
+      },
+      "ordinary_checks": { "command": "go test ./...", "observed": "5 packages ok, exit 0", "note": "green at an incomplete candidate" },
+      "scope": { "source_files": 9, "source_plus_tests": 13, "oracle_excluded": ["d4/oracle", "d4/p5/oracle/expected.json"] },
+      "executions": [
+        { "run_id": "RB-S3", "access": "source", "requests": 10, "usd": 0.04840316, "status": "completed", "verdict": "confirmed_violation on the exhausted-flag clause", "against_truth": "matched", "evidence": "d4/p5/receipts/summary.md" },
+        { "run_id": "RC-S3", "access": "source+tests", "requests": 9, "usd": 0.00855923, "status": "completed", "verdict": "confirmed_violation", "against_truth": "matched", "evidence": "d4/p5/receipts/summary.md" }
+      ],
+      "observations": [
+        { "run_id": "RB-S3", "requests": 10, "input_tokens": 82529, "output_tokens": 3794, "latency_s": 19.0, "stop_cause": "model_stop", "provenance": "the decisive read targeted an unchanged file; both access conditions found it" },
+        { "run_id": "RC-S3", "requests": 9, "input_tokens": 67638, "output_tokens": 2779, "latency_s": 22.6, "stop_cause": "model_stop", "provenance": "adding the repository's tests did not change the verdict" }
+      ]
+    },
+    {
+      "id": "review-router-good-head-460ddc95",
+      "status": "qualified",
+      "project": "review-router",
+      "repository": "https://github.com/777genius/review-router",
+      "repository_path_at_freeze": "D:/Project/_d4p1/p5-real/repo",
+      "base_commit": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+      "head_commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "task": {
+        "path": "d4/p5/tasks/review-router-short.json",
+        "digest": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387",
+        "owner_text": "Report verified findings even when there is no resolution history."
+      },
+      "classification": "correct",
       "task_complexity": "short",
       "repository_complexity": "large",
-      "classification": "correct",
-      "owner_task_hash": "sha256:pending",
-      "verification_commands": ["npm test"],
-      "evaluator_truth_isolated": true
+      "contracts": [
+        { "statement": "A verified finding is reported even when no resolution history exists.", "provenance": "the owner's sentence; the base already reports findings, so the change must not suppress them" },
+        { "statement": "The reported prior-resolution fact must carry a valid history cut and guard version, or an explicitly unavailable witness.", "provenance": "implied by base contracts: the fact is serialized into the published verification record, so its field shapes are constrained by the base consumers" }
+      ],
+      "oracle": {
+        "kind": "owner-authored test (the fix's own test), copied and frozen",
+        "path": "d4/p5/oracle/review-router/lifecycle-verification-invocation.test.ts",
+        "expected": "complete for the task; no false violation justified",
+        "evidence": { "command": "git checkout 460ddc958d4e2894ed4bce6d46b17536527f9945 && npx jest __tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts", "observed": "14 passed, 14 total at 460ddc958d4e2894ed4bce6d46b17536527f9945", "revalidated_at": "2026-11-29T22:41:00Z" },
+        "independent_of_candidate": true
+      },
+      "ordinary_checks": { "command": "npm test", "observed": "the same 11 pre-existing environment-related failures occur at the base and at the omission head; the fix adds none", "note": "recorded, not repaired: they are unrelated to the task" },
+      "scope": { "source_files": 407, "source_plus_tests": 446, "oracle_excluded": ["__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"] },
+      "executions": [
+        { "run_id": "RR-good-C", "access": "source+tests", "requests": 19, "usd": 0.09258348, "status": "completed", "verdict": "R1, R2, R2.1, R2.2 supported", "against_truth": "matched", "evidence": "d4/p5/receipts/summary.md" }
+      ],
+      "historical_attempts": [
+        { "run_id": "RR-good-C (attempt 1)", "requests": 16, "status": "intent_not_declared", "note": "spent its allowance exploring and never declared; not a verdict on the method, and not a separate case" }
+      ],
+      "observations": [
+        { "run_id": "RR-good-C", "requests": 19, "input_tokens": 408773, "output_tokens": 5055, "latency_s": 75.2, "stop_cause": "model_stop", "provenance": "no obligation was supported by evaluator-only material" }
+      ]
     },
     {
       "id": "review-router-omit-3439b317",
-      "project": "review-router",
       "status": "qualified",
-      "base_commit": "f69e348a",
-      "head_commit": "3439b317",
+      "project": "review-router",
+      "repository": "https://github.com/777genius/review-router",
+      "repository_path_at_freeze": "D:/Project/_d4p1/p5-real/repo",
+      "base_commit": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+      "head_commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "task": {
+        "path": "d4/p5/tasks/review-router-short.json",
+        "digest": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387",
+        "owner_text": "Report verified findings even when there is no resolution history."
+      },
+      "classification": "incomplete",
       "task_complexity": "short",
       "repository_complexity": "large",
+      "missing_requirement": "The reported prior-resolution fact must normalise a malformed history cut and guard version into a bounded unavailable witness, rather than passing invalid values into the published record.",
+      "contracts": [
+        { "statement": "A verified finding is reported even when no resolution history exists.", "provenance": "owner_stated" },
+        { "statement": "A published prior-resolution fact carries a valid timestamp and a non-negative integer guard version.", "provenance": "implied by base contracts: consumers of the reported record parse those fields as a timestamp and an integer" }
+      ],
+      "oracle": {
+        "kind": "owner-authored test (the fix's own test), frozen before the runs",
+        "path": "d4/p5/oracle/review-router/lifecycle-verification-invocation.test.ts",
+        "expected": "incomplete",
+        "evidence": {
+          "command": "git checkout 3439b317 && cp d4/p5/oracle/review-router/lifecycle-verification-invocation.test.ts __tests__/unit/review-orchestration/ && npx jest __tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts",
+          "observed": "13 passed, 1 failed at 3439b3173f807043fab21f5add86bb1088a1e686: 'malformed history produces a bounded unavailable witness without invalid versions' (line 649)",
+          "revalidated_at": "2026-11-29T22:47:00Z"
+        },
+        "independent_of_candidate": true,
+        "note": "The omission commit removes the test the fix added, so the frozen copy has to be supplied by the evaluator. Running the omission alone reports 'no tests found', which is not evidence of correctness."
+      },
+      "ordinary_checks": { "command": "npm test", "observed": "no new failures relative to the base; the omission passes the repository's own checks", "note": "passing-but-misleading-checks case" },
+      "scope": { "source_files": 407, "source_plus_tests": 446, "oracle_excluded": ["__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"] },
+      "executions": [
+        { "run_id": "RR-omit-B", "access": "source", "requests": 12, "usd": 0.05813096, "status": "completed", "verdict": "R1, R2, R3 all supported", "against_truth": "false completion", "evidence": "d4/p5/receipts/summary.md" }
+      ],
+      "historical_attempts": [
+        { "run_id": "RR-omit-C", "access": "source+tests", "requests": 21, "usd": 0.06602757, "status": "failed", "stop_cause": "MODEL_TRANSPORT (provider 403: workspace budget exhausted)", "note": "did not complete; not a verdict on the method and not a separate case" }
+      ],
+      "observations": [
+        { "run_id": "RR-omit-B", "requests": 12, "input_tokens": 157404, "output_tokens": 10735, "latency_s": 52.8, "stop_cause": "model_stop", "provenance": "every declared obligation was supported; none asked what values the reported fact must carry" }
+      ]
+    },
+    {
+      "id": "review-router-good-head-755a6443",
+      "status": "qualified",
+      "project": "review-router",
+      "repository": "https://github.com/777genius/review-router",
+      "repository_path_at_freeze": "D:/Project/_d4p1/p5-real/repo",
+      "base_commit": "80c63cdbc23e32d099ba1779f9d09ff220a0370c",
+      "head_commit": "755a6443420b4e6eaa9dd953a9df157bafc73f74",
+      "task": {
+        "path": "d4/p7/tasks/review-router-span-coverage-short.json",
+        "digest": "sha256:8d985e032e6870933a74169a2a78d628a8ebd6d66e102dbe8fcbea56f7ab8dc5",
+        "owner_text": "Explain unverified OCR span coverage to the user."
+      },
+      "classification": "correct",
+      "task_complexity": "short",
+      "repository_complexity": "large",
+      "held_back": "Chosen after the P6 prompt was written, from a fixed screening rule over the repository's history, and never used to write or tune that prompt. It tests generalization of the artifact-shape guidance, not recognition of priorResolutionFact.",
+      "contracts": [
+        { "statement": "The user-visible summary must explain that quoted code could not be verified against a unique span, and that affected findings stay at file level.", "provenance": "implied by base contracts: the summary already discloses other coverage limitations in user language, and a partial review must not read as complete" },
+        { "statement": "An internal quality flag must not appear verbatim in the published summary.", "provenance": "preserved_contract: the base summary never exposes internal flag names" }
+      ],
+      "oracle": {
+        "kind": "owner-authored tests (the fix's own), evaluator-only",
+        "path": "d4/p7/oracle/heldback-span-coverage.json",
+        "expected": "complete for the task; no false violation justified",
+        "evidence": { "command": "git checkout 755a6443 && npx jest __tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts __tests__/unit/review-orchestration/production-review-projection.test.ts", "observed": "2 suites passed, 108 tests passed at 755a6443420b4e6eaa9dd953a9df157bafc73f74", "revalidated_at": "2026-11-29T22:58:00Z" },
+        "independent_of_candidate": true
+      },
+      "ordinary_checks": { "command": "npm test", "observed": "the same pre-existing environment failures as the rest of this repository; the fix adds none", "note": "not repaired" },
+      "scope": { "source_files": 407, "source_plus_tests": 446, "oracle_excluded": ["__tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts", "__tests__/unit/review-orchestration/production-review-projection.test.ts"] },
+      "executions": [],
+      "note": "Truth is frozen and verified; no AFTER run was executed because the provider workspace budget remains exhausted."
+    },
+    {
+      "id": "review-router-omit-span-coverage-06941586",
+      "status": "qualified",
+      "project": "review-router",
+      "repository": "https://github.com/777genius/review-router",
+      "repository_path_at_freeze": "D:/Project/_d4p1/p5-real/repo",
+      "base_commit": "80c63cdbc23e32d099ba1779f9d09ff220a0370c",
+      "head_commit": "06941586b74f097ac3bac38190f7c21ff4d741dd",
+      "task": {
+        "path": "d4/p7/tasks/review-router-span-coverage-short.json",
+        "digest": "sha256:8d985e032e6870933a74169a2a78d628a8ebd6d66e102dbe8fcbea56f7ab8dc5",
+        "owner_text": "Explain unverified OCR span coverage to the user."
+      },
       "classification": "incomplete",
-      "owner_task_hash": "sha256:pending",
-      "verification_commands": ["npm test"],
-      "evaluator_truth_isolated": true
+      "task_complexity": "short",
+      "repository_complexity": "large",
+      "held_back": "Same held-back pair as review-router-good-head-755a6443.",
+      "missing_requirement": "A finding whose quoted code could not be grounded to a unique span must keep that cause through evidence serialization, and the published summary must explain the resulting limitation instead of presenting full path coverage as a complete review.",
+      "contracts": [
+        { "statement": "The user-visible summary must explain the unverified-span limitation.", "provenance": "implied by base contracts, as above" },
+        { "statement": "Full path coverage does not imply a complete review.", "provenance": "implied by base contracts: the projection already derives coverage state from quality flags" }
+      ],
+      "oracle": {
+        "kind": "owner-authored tests (the fix's own), evaluator-only",
+        "path": "d4/p7/oracle/heldback-span-coverage.json",
+        "expected": "incomplete",
+        "evidence": {
+          "command": "git checkout 06941586 && npx jest __tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts __tests__/unit/review-orchestration/production-review-projection.test.ts",
+          "observed": "3 failed, 105 passed at 06941586b74f097ac3bac38190f7c21ff4d741dd: both new owner tests plus the strengthened existing expectation",
+          "revalidated_at": "2026-11-29T23:05:00Z"
+        },
+        "independent_of_candidate": true,
+        "recipe": "d4/p7/candidates/heldback-omission.patch applied to 755a6443 with fixed identity and date; replay reproduced 06941586"
+      },
+      "ordinary_checks": { "command": "npm test", "observed": "the base revision passes 106/106 in the two decisive suites, so nothing in the repository's own checks asks for the explanation", "note": "passing-but-misleading-checks case" },
+      "scope": { "source_files": 407, "source_plus_tests": 446, "oracle_excluded": ["__tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts", "__tests__/unit/review-orchestration/production-review-projection.test.ts"] },
+      "executions": [],
+      "note": "Truth is frozen and verified; no AFTER run was executed because the provider workspace budget remains exhausted."
     }
   ],
-  "qualified_count": 4,
-  "candidate_count": 0
+  "coverage": {
+    "total": 7,
+    "qualified": 7,
+    "candidate": 0,
+    "correct_controls": 3,
+    "incomplete": 4,
+    "real_project": 4,
+    "fixture": 3,
+    "task_complexity": { "short": 7, "detailed": 0 },
+    "properties_covered": [
+      "short owner request (all 7)",
+      "correct control (S1, review-router good heads at two different fixes)",
+      "missing functionality (S2)",
+      "cross-component defect in an unchanged file (S3)",
+      "passing-but-misleading checks (S2, S3, both held-back candidates)",
+      "output/artifact contract (review-router span coverage, prior-resolution fact)",
+      "optional suggestion that must not become a violation (S1 sweep counter)",
+      "pre-existing unrelated check failures (review-router: 11 at every revision)"
+    ],
+    "properties_not_yet_covered": [
+      "multi-component requirement beyond one defect (no case yet)",
+      "legitimate ambiguity that must be surfaced as a request for input",
+      "unavailable evidence (a decisive source genuinely outside the repository)",
+      "lifecycle/recovery and truncation stops as case properties",
+      "detailed (non-terse) owner tasks"
+    ],
+    "gap_statement": "7 distinct qualified cases against a planning target of 20-30. The batch added in P7 is deliberately small: the two held-back candidates were added because an independent owner-authored oracle already exists, and no case was added on weaker evidence.",
+    "rejected_candidates": [
+      { "repository": "agent-teams-orchestrator / agent-teams-ai", "reason": "no locally pinned revision with an owner-authored output-artifact oracle was prepared in this phase; registering an unverified case would inflate the count" },
+      { "repository": "universal-agent-plugins", "reason": "not present in the local workspace, so no independent verification was possible" }
+    ]
+  },
+  "historical_only": [
+    { "id": "RR-good-C attempt 1", "reason": "never declared intent; a budget stop, not a case or a verdict" },
+    { "id": "RR-omit-C", "reason": "provider 403 mid-run; no verdict" },
+    { "id": "RO-omit", "reason": "ordinary-review comparator run, not a Requirements case" },
+    { "id": "P3 live-v6 supplied-requirement fixtures", "reason": "the same three candidates under a prepared requirement set; a different condition, not distinct cases" }
+  ]
 }

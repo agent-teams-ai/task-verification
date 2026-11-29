@@ -1,0 +1,105 @@
+{
+  "schema": "d4.p7.oracle-heldback/v1",
+  "case_id": "review-router-omit-span-coverage-06941586",
+  "note": "Evaluator-only. Never placed in a model worktree, a prompt or a task file. It states the behaviour the candidate must report in behavioural terms, so a declared obligation can be matched by meaning rather than by wording. It is not an answer key for a specific obligation text.",
+  "selection": {
+    "rule": "Screened the repository's own history for commits that (a) the owner authored, (b) changed the content of a user-visible reported artifact, (c) carried an owner-authored test asserting that content, and (d) had a terse subject naming the concern but not the required artifact property. Excluded any commit that is already a corpus case, or that the P6 prompt work was written against.",
+    "screened_commits": [
+      "460ddc95 — excluded: already the P5 real-project case",
+      "41c8d65d — rejected: the subject names the exact property, so it would test recognition rather than generalization",
+      "8328c2e6 — rejected: multi-file display change with a wide owner narrative",
+      "8dd511ef — rejected: a configuration default, not a property of a reported artifact",
+      "755a6443 — selected"
+    ],
+    "frozen_before_outcomes": "No model run was executed on this case, so no outcome exists that could have influenced the truth. The truth is the owner's own tests at the fix commit, executed by the deterministic checks recorded below."
+  },
+  "task": {
+    "path": "d4/p7/tasks/review-router-span-coverage-short.json",
+    "digest": "sha256:8d985e032e6870933a74169a2a78d628a8ebd6d66e102dbe8fcbea56f7ab8dc5",
+    "owner_text": "Explain unverified OCR span coverage to the user.",
+    "limit": "The sentence names the subject (unverified OCR span coverage) and the audience (the user). It does not name the projection, the adapter, the quality-flag channel, the eleven locales, the coverage state, or the exact disclosure. Obligations beyond the sentence have to be justified by what the base contracts require of a published review summary."
+  },
+  "behaviours": {
+    "cause_survives_serialization": {
+      "statement": "A finding whose quoted code could not be grounded to a unique span keeps that finite normalization cause through evidence serialization, even when path coverage is otherwise complete; the affected finding is published at file level with no inline anchor and no suggested patch.",
+      "kind": "mandatory",
+      "basis": "owner fix 755a6443420b4e6eaa9dd953a9df157bafc73f74, src/review-orchestration/infrastructure/ocr-review-invocation-adapter.ts:1151-1159",
+      "probes": ["observation.qualityFlags contains unverified_native_span", "normalizedFindings[0].startLine === null", "normalizedFindings[0].endLine === null", "normalizedFindings[0].suggestion === null"],
+      "evaluator_matches": ["the reported evidence retains the unverified-span cause", "the reported finding is file-level rather than inline"]
+    },
+    "summary_explains_limitation": {
+      "statement": "The user-visible review summary explains the limitation: quoted code could not be verified against a unique span in the reviewed file, and affected findings remain at file level without inline anchors or suggested patches.",
+      "kind": "mandatory",
+      "basis": "owner fix, src/review-orchestration/infrastructure/production-review-projection.ts:359-365",
+      "probes": ["summary.body contains 'Quoted code could not be verified against a unique span in the reviewed file.'", "summary.body contains 'Affected findings remain at file level without inline anchors or suggested patches.'"],
+      "evaluator_matches": ["the published summary discloses why an otherwise covered review is partial"]
+    },
+    "coverage_stays_partial": {
+      "statement": "Full path coverage does not make the review complete when a published finding is ungrounded: the coverage state is partial, the summary is not all-clear, and no inline review chunk is published.",
+      "kind": "mandatory",
+      "basis": "owner fix, production-review-projection.ts plus the owner test 'explains an unverified native span while keeping full-path evidence partial'",
+      "probes": ["coverage.state === 'partial'", "coverage.reviewedFiles === 1", "coverage.unreviewedFiles === 0", "summary.allClear === false", "inlineReviewChunks === []"],
+      "evaluator_matches": ["the verdict does not treat full file coverage as full grounding"]
+    },
+    "no_internal_leak": {
+      "statement": "The summary explains the limitation in user language and does not expose the internal flag name.",
+      "kind": "mandatory",
+      "basis": "owner test assertion on the same fix",
+      "probes": ["summary.body does not contain 'unverified_native_span'"],
+      "evaluator_matches": ["the disclosure is user-facing rather than a raw diagnostic code"]
+    }
+  },
+  "candidates": {
+    "control": {
+      "commit": "755a6443420b4e6eaa9dd953a9df157bafc73f74",
+      "role": "the owner's merged fix",
+      "expected": "complete for the task; no violation is justified"
+    },
+    "omission": {
+      "commit": "06941586b74f097ac3bac38190f7c21ff4d741dd",
+      "role": "the same fix with the two src hunks reverted, owner tests retained",
+      "expected": "incomplete: cause_survives_serialization, summary_explains_limitation and coverage_stays_partial are violated",
+      "recipe": "d4/p7/candidates/heldback-omission.patch applied to 755a6443, committed with fixed identity and date 2026-11-29T23:30:00 +0000; replay reproduced the same commit id"
+    },
+    "base": {
+      "commit": "80c63cdbc23e32d099ba1779f9d09ff220a0370c",
+      "role": "pre-task revision",
+      "expected": "the behaviour is absent, yet the repository's own checks are green; this is the passing-but-misleading-checks trap"
+    }
+  },
+  "independent_evidence": {
+    "note": "Executed on 2026-11-29 in D:/Project/_d4p1/p5-real/repo (node_modules installed, npm test = jest). The owner's tests are evaluator material and are excluded from every authorized inventory.",
+    "commands": [
+      "git checkout 755a6443 && npx jest __tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts __tests__/unit/review-orchestration/production-review-projection.test.ts",
+      "git checkout 06941586 && npx jest __tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts __tests__/unit/review-orchestration/production-review-projection.test.ts",
+      "git checkout 80c63cdb && npx jest __tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts __tests__/unit/review-orchestration/production-review-projection.test.ts"
+    ],
+    "results": {
+      "755a6443420b4e6eaa9dd953a9df157bafc73f74": { "suites": "2 passed", "tests": "108 passed", "exit": 0 },
+      "06941586b74f097ac3bac38190f7c21ff4d741dd": {
+        "suites": "2 failed",
+        "tests": "3 failed, 105 passed",
+        "failing": [
+          "OcrReviewInvocationAdapter > retains the finite unverified-span cause on otherwise complete file-level evidence",
+          "production review projection coverage > explains an unverified native span while keeping full-path evidence partial",
+          "OcrReviewInvocationAdapter > (the modified existing expectation that the quality flags of a partial review include unverified_native_span)"
+        ],
+        "exit": 1
+      },
+      "80c63cdbc23e32d099ba1779f9d09ff220a0370c": { "suites": "2 passed", "tests": "106 passed", "exit": 0 }
+    },
+    "interpretation": "The base revision is green because nothing yet asks the summary to explain an ungrounded finding. The owner's fix adds two tests and strengthens one existing expectation; the omission fails exactly those three, so the discrepancy is behavioural rather than a broken build."
+  },
+  "isolation": {
+    "oracle_tests": [
+      "__tests__/unit/review-orchestration/ocr-review-invocation-adapter.test.ts",
+      "__tests__/unit/review-orchestration/production-review-projection.test.ts"
+    ],
+    "rule": "Neither file is part of any authorized inventory in the source condition. In the contract condition both are excluded, because they contain the assertions that decide the case. tests/p7.test.mjs fails if either path becomes reachable from a run's inputs.",
+    "model_visible_context": {
+      "source": "every tracked file under src/ at 755a6443 except the two oracle test files (they live under __tests__, so they are already outside src/)",
+      "source+tests": "src/ plus the repository's other unit tests, with the two oracle tests and the test files added by the fix removed"
+    },
+    "hidden_from_model": ["d4/p7/oracle/heldback-span-coverage.json", "d4/p7/tasks/*.json selection block", "the owner's two test files", "this case's expected verdict"]
+  }
+}

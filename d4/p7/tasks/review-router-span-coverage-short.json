@@ -1,0 +1,7 @@
+{
+  "id": "d4-p7-review-router-span-coverage-short",
+  "frozen_at": "2026-11-29T23:20:00Z",
+  "owner_text": "Explain unverified OCR span coverage to the user.",
+  "candidate_repository": "review-router",
+  "note": "The owner's words only: one sentence, no requirement list, no acceptance checklist, no pointer to the layer, file or field that carries the explanation. The base revision and its own tests are part of the model-visible context in the contract condition; the test the fix added is evaluator material and is never authorized. The screening record lives with the evaluator, in d4/p7/oracle/heldback-span-coverage.json, so this file cannot hint at the answer."
+}

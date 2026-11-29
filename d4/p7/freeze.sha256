@@ -1,0 +1,7 @@
+35cb3abb6602c0be518eff5bbd3058fac058c20fc682bf7852c7a6c256cac6a0 *d4/corpus/registry.json
+2410ecee8d2bfc67fca7e4a9c81d9a0362886679f38ae8c9efba9a7cb0f21639 *d4/corpus/validate.mjs
+99f80633302b4a6bc2e607af5d4e0d881b3a8a68b7210855170fe5c9650a89e3 *d4/p7/candidates/heldback-omission.patch
+079c7b53ceaee0a5d5f56fd51c25ff6addee5e1b5a3cff7803297b6e2394a563 *d4/p7/design.json
+70f56e19a59d2b9b3a5021bb4eb637339c2dfb1d67d99e4f6c3186a5699a7155 *d4/p7/oracle/heldback-span-coverage.json
+8d985e032e6870933a74169a2a78d628a8ebd6d66e102dbe8fcbea56f7ab8dc5 *d4/p7/tasks/review-router-span-coverage-short.json
+03797e2504692d7b48a3d73736d4b6483d50c269c71c129d6607a2cec9346a0b *d4/p7/tests/p7.test.mjs
