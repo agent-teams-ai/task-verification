@@ -91,6 +91,12 @@ Oracle rows (from the frozen P2b receipts, consulted only after the outputs were
 Ordinary OCR silence was not treated as proof of completion, and the Requirements schema
 was not required of it.
 
+One further live observation belongs here: R-S3's raw result contains a `rejected` entry —
+`cited evidence is not an observation of this run: unknown observation "obs-25ff3dec467d9e9c"`.
+The evidence-binding guard refused a claim that pointed at evidence the run had not
+observed, and the model then resubmitted with in-run evidence. That guard was exercised
+for the first time by real inference here, not only by fixtures.
+
 ## 4. What this does and does not establish
 
 Establishes:
@@ -142,6 +148,13 @@ d4/p3/runs/live-v6/
   O-S{1,2,3}/{receipt.json,dispatch.json,proxy-ledger.jsonl,run.log,command.txt,
              environment.json,review-rules.json,review.json}
 ```
+
+The ordered tool-call sequence is **not** in this record. The native result format keeps
+counts (`tool_calls` 15/18/20, `observations` 3, reads 4/6/9, searches 2) plus, per
+finding, the observing `observation_id`, path, side, revision and line range — which is
+what binds a claim to evidence, but not a replayable call log. Reading the exact order
+would need a proxy request-body capture, which was deliberately not enabled for live
+traffic. This is a limitation of the evidence, not a claim about behaviour.
 
 `dispatch.json` records `mode: live`, `dispatch.kind: provider`,
 `fake_upstream_used: false`, `provider_credential_in_proxy: true` and
