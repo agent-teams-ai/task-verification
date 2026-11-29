@@ -215,6 +215,7 @@ evidence, not reliability; this phase has neither.
 | `gofmt -l` | clean (the P6 violation is fixed in `54ba6ce`) |
 | Requirements + CLI tests | pass (`internal/requirementstask` 59.1 s, `cmd/opencodereview` 135.5 s) |
 | Race (cgo, MinGW gcc) | pass (57.8 s / 121.6 s) |
+| Ordinary OCR packages | `internal/reviewtask`, `internal/llmloop` and `internal/behaviortask` pass. `internal/tool` **fails on this host**: `managed_context_test.go:32` writes a path containing a literal newline (`line\nbreak`), which Windows rejects. **Pre-existing and unrelated** — the identical failure occurs at the untouched P5 baseline `e9aff15`; not caused by P6/P7 and not repaired, because the test exercises a POSIX-only filename. |
 | Corpus validation | pass (7 qualified, 0 candidate) |
 | P7 design tests | 9/9 pass |
 | Secret scan | no provider key, token or credential in any changed file; the registry and design quote only public metadata |
