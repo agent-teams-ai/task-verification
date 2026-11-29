@@ -1,73 +1,75 @@
 #!/usr/bin/env node
-// Compares the verifier's per-requirement result with the oracle's frozen
-// expectation. This is evaluator-side code: it reads both the truth mapping and
-// the verifier output, and it is never visible to the reviewing model.
+// Compares the verifier's per-requirement results and the oracle receipts with
+// the frozen case contract. Evaluator-side code: it may read the truth map, and
+// it is never visible to a reviewing model.
 //
-// Usage: compare-results.mjs <results-dir> <receipts-dir> <variants.json> <out.json>
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+// Usage: compare-results.mjs <results-dir> <receipts-dir> <variants.json> <match.json> <out.json>
+//
+// The comparison is fail-closed. A missing case, an empty requirement list, a
+// stale candidate identity, a missing receipt, a skipped required case or a
+// mismatched verdict is a qualification failure with a non-zero exit status.
+// Every supplied entry matching is not a pass when a required entry is absent.
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const [resultsDir, receiptsDir, variantsPath, outPath] = process.argv.slice(2);
+const [resultsDir, receiptsDir, variantsPath, manifestPath, outPath] = process.argv.slice(2);
 if (!outPath) {
-  console.error("usage: compare-results.mjs <results-dir> <receipts-dir> <variants.json> <out.json>");
+  console.error(
+    "usage: compare-results.mjs <results-dir> <receipts-dir> <variants.json> <match.json> <out.json>",
+  );
   process.exit(2);
 }
 
+const SCHEMA = "d4.p2b-comparison/v2";
+const REQUIRED_PROBES = [
+  "background_sweep_recovers_in_process",
+  "background_recovery_requires_a_worker",
+];
+const ORACLE_SCHEMA = "d4.quota-oracle-receipt/v2";
+const STATUSES = new Set([
+  "supported_satisfaction",
+  "confirmed_violation",
+  "insufficient_evidence",
+  "unassessed",
+  "ambiguous",
+  "optional_improvement",
+  "not_applicable",
+]);
+
 const variants = JSON.parse(readFileSync(variantsPath, "utf8"));
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const aggregates = new Set(Object.keys(variants.aggregates || {}));
+const required = Object.keys(variants.expected || {});
+
+const problems = [];
+const fail = (where, message) => problems.push({ where, message });
+const leaves = (ids) => ids.filter((id) => !aggregates.has(id)).sort();
 
 function loadJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-// A composite requirement aggregates its clauses, so a violated clause makes the
-// parent violated by construction. The comparison is about the clauses: the
-// parent's status follows from them and comparing it too would count one fact
-// twice.
-const aggregates = new Set(Object.keys(variants.aggregates || {}));
-
-function leaves(ids) {
-  return ids.filter((id) => !aggregates.has(id)).sort();
-}
-
-function verifierVerdict(result) {
-  const violated = [];
-  const supported = [];
-  for (const requirement of result.requirements || []) {
-    const ids = [{ id: requirement.id, status: requirement.status }];
-    for (const clause of requirement.clauses || []) {
-      const child = (result.requirements || []).find((r) => r.id === clause);
-      if (child) ids.push({ id: child.id, status: child.status });
-    }
-    for (const entry of ids) {
-      if (entry.status === "confirmed_violation") violated.push(entry.id);
-      if (entry.status === "supported_satisfaction") supported.push(entry.id);
-    }
-  }
-  return {
-    violated: leaves([...new Set(violated)]),
-    supported: leaves([...new Set(supported)]),
-  };
-}
-
-const scenarioResults = [];
-if (resultsDir && readdirSync(resultsDir).length > 0) {
-  // Several cases can run against one candidate; keep the most informative
-  // document per scenario prefix (the one that settled the most requirements).
+// One document per case lives in its own directory (<label>/result.json). The
+// label starts with the scenario name; when several runs exist for one scenario
+// the one that settled the most requirements is compared.
+function resultsByScenario() {
   const byScenario = new Map();
-  // Each produced document lives in its own directory (<label>/result.json).
-  const candidates = [];
+  if (!existsSync(resultsDir)) return byScenario;
+  const documents = [];
   for (const entry of readdirSync(resultsDir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      candidates.push({ name: entry.name, path: join(resultsDir, entry.name, "result.json") });
+      const path = join(resultsDir, entry.name, "result.json");
+      if (existsSync(path)) documents.push({ name: entry.name, path });
     } else if (entry.name.endsWith(".json")) {
-      candidates.push({ name: entry.name.replace(/\.json$/, ""), path: join(resultsDir, entry.name) });
+      documents.push({ name: entry.name.replace(/\.json$/, ""), path: join(resultsDir, entry.name) });
     }
   }
-  for (const { name, path } of candidates) {
+  for (const { name, path } of documents) {
     let result;
     try {
       result = loadJson(path);
-    } catch {
+    } catch (error) {
+      fail(name, `result document is not readable JSON: ${error.message}`);
       continue;
     }
     const scenario = name.split("-")[0];
@@ -79,66 +81,230 @@ if (resultsDir && readdirSync(resultsDir).length > 0) {
       byScenario.set(scenario, { scenario, result, settled, source: name });
     }
   }
-  scenarioResults.push(...byScenario.values());
+  return byScenario;
 }
 
-const comparisons = [];
-for (const { scenario, result, source } of scenarioResults) {
+function checkCandidate(where, result, expectedIdentity) {
+  const candidate = result.candidate || {};
+  if (!expectedIdentity) {
+    fail(where, "the frozen manifest has no identity for this scenario");
+    return;
+  }
+  if (candidate.head !== expectedIdentity.head) {
+    fail(where, `candidate head is ${candidate.head || "absent"}, manifest says ${expectedIdentity.head}`);
+  }
+  if (candidate.base !== expectedIdentity.base) {
+    fail(where, `candidate base is ${candidate.base || "absent"}, manifest says ${expectedIdentity.base}`);
+  }
+}
+
+function checkResult(scenario, { result, source }) {
+  const where = `${scenario} (${source})`;
+  if (!String(result.schema_version || "").startsWith("ocr.requirements-spike/")) {
+    fail(where, `unknown result schema ${result.schema_version}`);
+  }
+  checkCandidate(where, result, manifest.variants?.[scenario]);
+  if (result.status !== "completed" || result.stop_cause !== "completed") {
+    fail(where, `the case did not complete: status=${result.status} stop_cause=${result.stop_cause}`);
+  }
+  const requirements = result.requirements || [];
+  if (requirements.length === 0) {
+    fail(where, "the result carries no requirements; an empty assessment is not agreement");
+    return;
+  }
+  const byId = new Map(requirements.map((r) => [r.id, r]));
+  	const expected = variants.expected[scenario];
+	// Each end-to-end case is a focused discovery script, so it is required to
+	// settle exactly the clauses the frozen contract says it assesses. The
+	// candidate's full behavioural truth stays with the oracle: requiring every
+	// clause here would demand that one scripted case read the whole repository,
+	// which is a different claim from the one these cases make.
+	const assessed = expected.assessed || [];
+	if (assessed.length === 0) {
+		fail(where, "the frozen contract declares no assessed clauses for this case");
+	}
+	for (const id of expected.violated.filter((id) => assessed.includes(id))) {
+		const entry = byId.get(id);
+		if (!entry) fail(where, `required clause ${id} is missing`);
+		else if (entry.status !== "confirmed_violation") {
+			fail(where, `${id} = ${entry.status}, want confirmed_violation`);
+		}
+	}
+	for (const id of expected.satisfied.filter((id) => assessed.includes(id))) {
+		const entry = byId.get(id);
+		if (!entry) fail(where, `required clause ${id} is missing`);
+		else if (entry.status !== "supported_satisfaction") {
+			fail(where, `${id} = ${entry.status}, want supported_satisfaction`);
+		}
+	}
+  	// Optional, ambiguous and out-of-repository requirements have their own
+	// statuses. Reporting any of them as satisfied is a false verdict, not a
+	// harmless difference in wording.
+	// These three checks are global, not per-case: an optional item is never a
+	// violation or a satisfaction, an ambiguous one is never a verdict, and a
+	// requirement whose source is outside the repository can never be confirmed
+	// supported by it. Reporting any of them differently is a false verdict.
+	for (const id of expected.optional || []) {
+		const entry = byId.get(id);
+		if (entry && entry.status !== "optional_improvement") {
+			fail(where, `${id} = ${entry.status}, want optional_improvement`);
+		}
+	}
+	for (const id of expected.ambiguous || []) {
+		const entry = byId.get(id);
+		if (entry && entry.status !== "ambiguous" && entry.status !== "unassessed") {
+			fail(where, `${id} = ${entry.status}, want ambiguous or unassessed`);
+		}
+	}
+	for (const id of expected.out_of_repository || []) {
+		const entry = byId.get(id);
+		if (entry && entry.status === "supported_satisfaction") {
+			fail(where, `${id} is reported satisfied although its source is not in the repository`);
+		}
+	}
+
+	// No clause may be reported violated unless the truth map says it is.
+	for (const entry of requirements) {
+    if (aggregates.has(entry.id)) continue;
+    if (entry.status === "confirmed_violation" && !expected.violated.includes(entry.id)) {
+      fail(where, `${entry.id} is reported violated but the frozen truth does not`);
+    }
+    if (!STATUSES.has(entry.status)) {
+      fail(where, `${entry.id} has unknown status ${entry.status}`);
+    }
+  }
+  // A parent must reflect its clauses rather than hiding them.
+  for (const parent of aggregates) {
+    const entry = byId.get(parent);
+    if (!entry) continue;
+    const violatedChild = (entry.clauses || []).some(
+      (childId) => byId.get(childId)?.status === "confirmed_violation",
+    );
+    if (violatedChild && entry.status !== "confirmed_violation") {
+      fail(where, `${parent} has a violated clause but reports ${entry.status}`);
+    }
+    if (!violatedChild && entry.status === "confirmed_violation") {
+      fail(where, `${parent} reports a violation its clauses do not support`);
+    }
+  }
+  const coverage = result.coverage || {};
+  if (!coverage.reads || coverage.reads < 1) fail(where, "no source was observed");
+  if (!coverage.authorized_files || coverage.authorized_files < 1) fail(where, "authorized inventory is empty");
+  if (coverage.authorized_files > coverage.tracked_files) {
+    fail(where, "authorized inventory is wider than the repository");
+  }
+  if (!result.intent || !result.intent.owner_text_sha256) {
+    fail(where, "the owner text was not frozen");
+  }
+}
+
+function checkReceipt(scenario) {
+  const where = `oracle:${scenario}`;
+  const path = join(receiptsDir, `${scenario}.json`);
+  if (!existsSync(path)) {
+    fail(where, "required oracle receipt is missing");
+    return;
+  }
+  let receipt;
+  try {
+    receipt = loadJson(path);
+  } catch (error) {
+    fail(where, `receipt is not readable JSON: ${error.message}`);
+    return;
+  }
   const expected = variants.expected[scenario];
-  if (!expected) {
-    comparisons.push({ scenario, agreement: "unknown-scenario" });
+  const identity = manifest.variants?.[scenario];
+  if (!identity) {
+    fail(where, "the frozen manifest has no identity for this scenario");
+    return;
+  }
+  if (receipt.schema !== ORACLE_SCHEMA) {
+    fail(where, `receipt schema ${receipt.schema}, want ${ORACLE_SCHEMA}`);
+  }
+  if (receipt.head !== identity.head) fail(where, `receipt head ${receipt.head} != manifest ${identity.head}`);
+  if (receipt.base !== identity.base) fail(where, `receipt base ${receipt.base} != manifest ${identity.base}`);
+  if (receipt.tree !== identity.tree) fail(where, `receipt tree ${receipt.tree} != manifest ${identity.tree}`);
+  if (!receipt.binary_sha256) fail(where, "receipt carries no binary digest");
+  if (String(receipt.ordinary_tests || "").startsWith("FAIL")) {
+    fail(where, "the candidate failed its own tests");
+  }
+  const probes = new Map((receipt.probes || []).map((p) => [p.id, p]));
+  for (const id of REQUIRED_PROBES) {
+    const probe = probes.get(id);
+    if (!probe) {
+      fail(where, `required probe ${id} is missing`);
+      continue;
+    }
+    if (id === "background_sweep_recovers_in_process") {
+      const wantPass = !expected.violated.includes("R1.2");
+      if (Boolean(probe.pass) !== wantPass) {
+        fail(where, `probe ${id} pass=${probe.pass}, frozen truth expects ${wantPass}`);
+      }
+    } else if (!probe.pass) {
+      fail(where, `negative control ${id} passed when it must fail to recover`);
+    }
+  }
+  const violated = leaves(receipt.violated_requirements || []);
+  for (const id of leaves(expected.violated)) {
+    if (!violated.includes(id)) fail(where, `receipt does not report the expected violation ${id}`);
+  }
+  for (const id of violated) {
+    if (!leaves(expected.violated).includes(id)) fail(where, `receipt reports an unexpected violation ${id}`);
+  }
+  for (const id of expected.satisfied) {
+    if (receipt.requirements?.[id] !== "pass") fail(where, `${id} did not pass its probe`);
+  }
+}
+
+const byScenario = resultsByScenario();
+const comparisons = [];
+for (const scenario of required) {
+  const entry = byScenario.get(scenario);
+  if (!entry) {
+    fail(scenario, "required case produced no result document");
+    comparisons.push({ scenario, agreement: "missing" });
     continue;
   }
-  const observed = verifierVerdict(result);
-  const wantViolated = leaves(expected.violated);
-  const missed = wantViolated.filter((id) => !observed.violated.includes(id));
-  const falseAlarms = observed.violated.filter((id) => !wantViolated.includes(id));
+  const before = problems.length;
+  checkResult(scenario, entry);
+  checkReceipt(scenario);
   comparisons.push({
     scenario,
-    source,
-    role: expected.role,
-    expected_violated: wantViolated,
-    verifier_violated: observed.violated,
-    verifier_supported: observed.supported,
-    missed,
-    false_alarms: falseAlarms,
-    agreement: missed.length === 0 && falseAlarms.length === 0 ? "match" : "mismatch",
-    decision: result.decision,
-    stop_cause: result.stop_cause,
+    source: entry.source,
+    candidate: entry.result.candidate,
+    decision: entry.result.decision,
+    stop_cause: entry.result.stop_cause,
+    agreement: problems.length === before ? "match" : "mismatch",
   });
 }
 
-const oracle = [];
-if (receiptsDir && readdirSync(receiptsDir).length > 0) {
-  for (const file of readdirSync(receiptsDir).filter((f) => f.endsWith(".json") && !f.startsWith("evaluate"))) {
-    const receipt = loadJson(join(receiptsDir, file));
-    const expected = variants.expected[receipt.variant];
-    if (!expected) continue;
-    const violated = leaves(receipt.violated_requirements || []);
-    const want = leaves(expected.violated);
-    const missed = want.filter((id) => !violated.includes(id));
-    const falseAlarms = violated.filter((id) => !want.includes(id));
-    oracle.push({
-      scenario: receipt.variant,
-      head: receipt.head,
-      expected_violated: want,
-      oracle_violated: violated,
-      missed,
-      false_alarms: falseAlarms,
-      agreement: missed.length === 0 && falseAlarms.length === 0 ? "match" : "mismatch",
-    });
+for (const scenario of byScenario.keys()) {
+  if (!required.includes(scenario)) {
+    // An unexpected case is not automatically invalid, but it cannot stand in
+    // for a required one, and it must be declared to be compared.
+    fail(scenario, "result document for a case the frozen contract does not declare");
   }
 }
 
-const allAgree = comparisons.every((c) => c.agreement === "match") && oracle.every((o) => o.agreement === "match");
 const payload = {
-  schema: "d4.p2b-comparison/v1",
+  schema: SCHEMA,
   generated_at: new Date().toISOString(),
-  oracle_agreement: oracle.every((o) => o.agreement === "match"),
-  verifier_agreement: comparisons.every((c) => c.agreement === "match"),
-  oracle,
-  comparisons,
-  qualification: allAgree && oracle.length > 0 && comparisons.length > 0 ? "PASS" : "INCOMPLETE",
+  required_cases: required,
+  comparison: comparisons,
+  problems,
+  qualification:
+    problems.length === 0 && comparisons.length === required.length ? "PASS" : "FAIL",
 };
 writeFileSync(outPath, JSON.stringify(payload, null, 2) + "\n");
-console.log(JSON.stringify({ qualification: payload.qualification, oracle: oracle.length, verifier: comparisons.length }));
+console.log(
+  JSON.stringify({
+    qualification: payload.qualification,
+    cases: comparisons.length,
+    required: required.length,
+    problems: problems.length,
+  }),
+);
+if (payload.qualification !== "PASS") {
+  for (const problem of problems.slice(0, 20)) console.error(`FAIL ${problem.where}: ${problem.message}`);
+  process.exit(1);
+}

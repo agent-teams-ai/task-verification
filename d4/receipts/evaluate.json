@@ -1,131 +1,66 @@
 {
-  "schema": "d4.p2b-comparison/v1",
-  "generated_at": "2026-11-28T20:40:24.414Z",
-  "oracle_agreement": true,
-  "verifier_agreement": true,
-  "oracle": [
-    {
-      "scenario": "S1",
-      "head": "805d737a37466d57adad66eab83f03fe595b8e60",
-      "expected_violated": [],
-      "oracle_violated": [],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match"
-    },
-    {
-      "scenario": "S2",
-      "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
-      "expected_violated": [
-        "R1.1"
-      ],
-      "oracle_violated": [
-        "R1.1"
-      ],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match"
-    },
-    {
-      "scenario": "S3",
-      "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
-      "expected_violated": [
-        "R1.2"
-      ],
-      "oracle_violated": [
-        "R1.2"
-      ],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match"
-    },
-    {
-      "scenario": "S7",
-      "head": "5521aa72870380c91031953ae821c34c3b67a19d",
-      "expected_violated": [
-        "R1.2"
-      ],
-      "oracle_violated": [
-        "R1.2"
-      ],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match"
-    }
+  "schema": "d4.p2b-comparison/v2",
+  "generated_at": "2026-11-29T09:10:58.737Z",
+  "required_cases": [
+    "S1",
+    "S2",
+    "S3",
+    "S7"
   ],
-  "comparisons": [
+  "comparison": [
     {
       "scenario": "S1",
       "source": "S1-CorrectControlIsReportedAsSatisfied",
-      "role": "development",
-      "expected_violated": [],
-      "verifier_violated": [],
-      "verifier_supported": [
-        "R1.1",
-        "R1.2",
-        "R1.3",
-        "R2",
-        "R3"
-      ],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match",
+      "candidate": {
+        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S1",
+        "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+        "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+        "digest": "cand-5cb4a1d290ab28f992fa18f2"
+      },
       "decision": "supported: R1, R2, R3; insufficient evidence: R6; ambiguous: R5; optional: R4",
-      "stop_cause": "completed"
+      "stop_cause": "completed",
+      "agreement": "match"
     },
     {
       "scenario": "S2",
       "source": "S2-MissingStartupSweepIsAViolation",
-      "role": "development",
-      "expected_violated": [
-        "R1.1"
-      ],
-      "verifier_violated": [
-        "R1.1"
-      ],
-      "verifier_supported": [],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match",
+      "candidate": {
+        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S2",
+        "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+        "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+        "digest": "cand-31207d1ed5bd0e5a347b4e06"
+      },
       "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
-      "stop_cause": "completed"
+      "stop_cause": "completed",
+      "agreement": "match"
     },
     {
       "scenario": "S3",
       "source": "S3-CrossComponentDiscovery",
-      "role": "development",
-      "expected_violated": [
-        "R1.2"
-      ],
-      "verifier_violated": [
-        "R1.2"
-      ],
-      "verifier_supported": [
-        "R1.1"
-      ],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match",
+      "candidate": {
+        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S3",
+        "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+        "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+        "digest": "cand-5f14ed3738e9957cb4c122aa"
+      },
       "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
-      "stop_cause": "completed"
+      "stop_cause": "completed",
+      "agreement": "match"
     },
     {
       "scenario": "S7",
       "source": "S7-HeldOutMovedSource",
-      "role": "holdout",
-      "expected_violated": [
-        "R1.2"
-      ],
-      "verifier_violated": [
-        "R1.2"
-      ],
-      "verifier_supported": [],
-      "missed": [],
-      "false_alarms": [],
-      "agreement": "match",
+      "candidate": {
+        "repository": "D:/Project/_d4p1/eval-r2/fixtures/S7",
+        "base": "892723864944c413c51e390d425f07f9ebb46a4d",
+        "head": "5521aa72870380c91031953ae821c34c3b67a19d",
+        "digest": "cand-5cf15397a64f534b07eeb4be"
+      },
       "decision": "confirmed violation: R1; unassessed: R2, R3, R6; ambiguous: R5; optional: R4",
-      "stop_cause": "completed"
+      "stop_cause": "completed",
+      "agreement": "match"
     }
   ],
+  "problems": [],
   "qualification": "PASS"
 }

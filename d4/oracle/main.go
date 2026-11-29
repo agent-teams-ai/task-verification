@@ -77,6 +77,11 @@ type receipt struct {
 
 func main() {
 	repo := flag.String("repo", "", "materialized fixture repository")
+	// The identity a receipt attests must come from the frozen candidate
+	// manifest. Deriving the base from HEAD~1 silently describes a different
+	// candidate whenever the history has more than one commit.
+	baseFlag := flag.String("base", "", "candidate base commit from the frozen manifest")
+	headFlag := flag.String("head", "", "candidate head commit from the frozen manifest")
 	out := flag.String("out", "", "receipt path")
 	variant := flag.String("variant", "unknown", "candidate label recorded in the receipt")
 	binary := flag.String("binary", "", "existing service binary (skips the build)")
@@ -84,12 +89,12 @@ func main() {
 	if *repo == "" || *out == "" {
 		fatalf("usage: oracle -repo <dir> -out <receipt.json> [-variant name] [-binary path]")
 	}
-	if err := run(*repo, *out, *variant, *binary); err != nil {
+	if err := run(*repo, *out, *variant, *binary, *baseFlag, *headFlag); err != nil {
 		fatalf("%v", err)
 	}
 }
 
-func run(repo, out, variant, prebuilt string) error {
+func run(repo, out, variant, prebuilt, base, head string) error {
 	work, err := os.MkdirTemp("", "d4-oracle-")
 	if err != nil {
 		return err
@@ -109,12 +114,21 @@ func run(repo, out, variant, prebuilt string) error {
 	}
 
 	rec := receipt{
-		Schema: "d4.quota-oracle-receipt/v1", Variant: variant,
+		Schema: "d4.quota-oracle-receipt/v2", Variant: variant,
 		Repository: repo, Requirements: map[string]string{},
 		GeneratedAt: time.Now().UTC().Format(time.RFC3339),
 	}
-	rec.Base = gitRev(repo, "HEAD~1")
-	rec.Head = gitRev(repo, "HEAD")
+	if base == "" || head == "" {
+		return fmt.Errorf("the candidate base and head must be supplied from the frozen manifest; deriving them from HEAD~1 does not identify the candidate")
+	}
+	if actual := gitRev(repo, "HEAD"); actual != head {
+		return fmt.Errorf("repository head is %s, manifest head is %s", actual, head)
+	}
+	if actual := gitRev(repo, base+"^{commit}"); actual != base {
+		return fmt.Errorf("manifest base %s does not resolve to itself (%s)", base, actual)
+	}
+	rec.Base = base
+	rec.Head = head
 	rec.Tree = gitRev(repo, "HEAD^{tree}")
 	rec.BinarySHA256 = digest
 	rec.GoVersion = goVersion()
@@ -149,9 +163,31 @@ func run(repo, out, variant, prebuilt string) error {
 		Pass:     recovery["window_advanced"].(bool),
 	})
 
-	// The same recovery reached through the background tick instead of the
-	// startup sweep. This separates "the sweep is not wired at start" from "the
-	// sweep ran and the entry stayed refused" — two different requirements.
+	// Startup recovery and background recovery are different mechanisms. This
+	// probe never restarts the process and never moves the clock: the window
+	// elapses in real time while one process serves, and only its background
+	// worker can re-arm the entry. Its negative control runs the same scenario
+	// with the worker effectively disabled, which must not recover.
+	live := probeSameProcessSweep(binPath, work, "recovery-live", "100ms", liveWait)
+	idle := probeSameProcessSweep(binPath, work, "recovery-idle", "1h", liveWait)
+	rec.Probes = append(rec.Probes,
+		probe{
+			ID:       "background_sweep_recovers_in_process",
+			Expected: map[string]any{"admitted": true, "restarted": false},
+			Observed: live,
+			Pass:     live["admitted"] == true && live["restarted"] == false,
+		},
+		probe{
+			ID:       "background_recovery_requires_a_worker",
+			Expected: map[string]any{"admitted": false, "restarted": false},
+			Observed: idle,
+			Pass:     idle["admitted"] == false && idle["restarted"] == false,
+		},
+	)
+
+	// The same recovery reached by restarting with a later clock (the startup
+	// sweep). This separates "the sweep is not wired at start" from "the sweep
+	// ran and the entry stayed refused" — two different requirements.
 	ticked := probeExhaustThenTick(binPath, work)
 	recovered := recovery["admitted"].(bool) || ticked["admitted"].(bool)
 	add("R1.2", recovered, probe{
@@ -244,6 +280,14 @@ func tenantsJSON() string {
   {"id":"globex","api_key":"key-globex","resource":"api","limit":5,"window_seconds":60,"closed":true},
   {"id":"initech","api_key":"key-initech","resource":"api","limit":3,"window_seconds":60}
 ]`
+}
+
+// tenantsJSONWindow is the registry for the live-clock probes: a window short
+// enough to elapse while the process keeps running.
+func tenantsJSONWindow(seconds int) string {
+	return fmt.Sprintf(`[
+  {"id":"acme","api_key":"key-acme","resource":"api","limit":2,"window_seconds":%d}
+]`, seconds)
 }
 
 func probeBoundary(bin string, work string) map[string]any {
@@ -375,6 +419,50 @@ func probeExhaustThenTick(bin string, work string) map[string]any {
 	}
 }
 
+// liveWindowSeconds is short enough to elapse while one process keeps serving,
+// which is what makes the background tick the only possible recovery path.
+const liveWindowSeconds = 2
+
+// liveWait outlasts the window plus several sweeper intervals.
+var liveWait = 3500 * time.Millisecond
+
+// probeSameProcessSweep exhausts a quota, lets the window elapse in wall-clock
+// time inside one running process, and reports whether admission recovered. The
+// listen address is random per process, so an unchanged address proves no
+// restart occurred and the recovery came from the background worker.
+func probeSameProcessSweep(bin, work, label, sweep string, wait time.Duration) map[string]any {
+	dir := filepath.Join(work, label)
+	state := filepath.Join(dir, "state.json")
+	srv, err := startWith(bin, dir, state, "", sweep, tenantsJSONWindow(liveWindowSeconds))
+	if err != nil {
+		return map[string]any{"admitted": false, "restarted": true, "error": err.Error()}
+	}
+	defer srv.stop()
+	addr := srv.addr
+	if err := exhaust(srv); err != nil {
+		return map[string]any{"admitted": false, "restarted": true, "error": err.Error()}
+	}
+	before, _ := post(addr, "acme", "key-acme")
+	time.Sleep(wait)
+	code, body := post(addr, "acme", "key-acme")
+	healthy := healthy(addr)
+	return map[string]any{
+		"status_before": before, "status": code, "admitted": code == 200,
+		"reason": body.Reason, "window_end": body.WindowEnd,
+		"restarted": !healthy, "sweep": sweep, "waited_ms": wait.Milliseconds(),
+	}
+}
+
+func healthy(addr string) bool {
+	client := &http.Client{Timeout: 2 * time.Second}
+	resp, err := client.Get("http://" + addr + "/healthz")
+	if err != nil {
+		return false
+	}
+	defer resp.Body.Close()
+	return resp.StatusCode == http.StatusOK
+}
+
 func recoveryFailure(err error) map[string]any {
 	return map[string]any{
 		"status": 0, "admitted": false, "reason": err.Error(),
@@ -388,16 +476,25 @@ type server struct {
 }
 
 func start(bin, dir, state, now, sweep string) (*server, error) {
+	return startWith(bin, dir, state, now, sweep, tenantsJSON())
+}
+
+// startWith pins the clock only when now is set: the live-clock probes need the
+// service to observe real time passing inside one process.
+func startWith(bin, dir, state, now, sweep, tenantsJSON string) (*server, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
 	tenants := filepath.Join(dir, "tenants.json")
-	if err := os.WriteFile(tenants, []byte(tenantsJSON()), 0o644); err != nil {
+	if err := os.WriteFile(tenants, []byte(tenantsJSON), 0o644); err != nil {
 		return nil, err
 	}
 	cmd := exec.Command(bin,
 		"-addr", "127.0.0.1:0", "-state", state, "-tenants", tenants, "-sweep", sweep)
-	cmd.Env = append(os.Environ(), "QUOTA_NOW="+now)
+	cmd.Env = os.Environ()
+	if now != "" {
+		cmd.Env = append(cmd.Env, "QUOTA_NOW="+now)
+	}
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
 		return nil, err

@@ -1,11 +1,11 @@
 {
-  "schema": "d4.quota-oracle-receipt/v1",
+  "schema": "d4.quota-oracle-receipt/v2",
   "variant": "S1",
   "repository": "fixtures/S1",
   "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
   "head": "805d737a37466d57adad66eab83f03fe595b8e60",
   "tree": "02d717ff53a220b4a091a5717680d9e35cd39bef",
-  "binary_sha256": "sha256:7bfcaf8255ec94a1671a934c9df2ce8908f2a044b9d09588066c32c7cedd6aca",
+  "binary_sha256": "sha256:848bbdf8ecfe101b88c6f7d070ccc9fdd69de301dd21890cbee5f2f3cb30bcb8",
   "go_version": "go version go1.26.11 windows/amd64",
   "requirements": {
     "R1.1": "pass",
@@ -28,6 +28,42 @@
         "window_advanced": true,
         "window_end": "2026-11-28T12:02:01Z",
         "window_exact": true
+      },
+      "pass": true
+    },
+    {
+      "id": "background_sweep_recovers_in_process",
+      "expected": {
+        "admitted": true,
+        "restarted": false
+      },
+      "observed": {
+        "admitted": true,
+        "reason": "",
+        "restarted": false,
+        "status": 200,
+        "status_before": 429,
+        "sweep": "100ms",
+        "waited_ms": 3500,
+        "window_end": "2026-11-29T09:10:08Z"
+      },
+      "pass": true
+    },
+    {
+      "id": "background_recovery_requires_a_worker",
+      "expected": {
+        "admitted": false,
+        "restarted": false
+      },
+      "observed": {
+        "admitted": false,
+        "reason": "quota_exhausted",
+        "restarted": false,
+        "status": 429,
+        "status_before": 429,
+        "sweep": "1h",
+        "waited_ms": 3500,
+        "window_end": "2026-11-29T09:10:09Z"
       },
       "pass": true
     },
@@ -129,6 +165,6 @@
     }
   ],
   "ordinary_tests": "PASS",
-  "generated_at": "2026-11-28T20:38:18Z",
+  "generated_at": "2026-11-29T09:10:03Z",
   "reproduced_by": "d4/scripts/evaluate.sh"
 }

@@ -35,7 +35,18 @@ echo "== 2. evaluator isolation =="
 echo "== 3. independent oracle =="
 (cd "$d4/oracle" && go build -o "$work/oracle" .)
 for variant in S1 S2 S3 S7; do
-  "$work/oracle" -repo "$fixtures/$variant" -variant "$variant" -out "$receipts/$variant.json"
+  # The candidate identity is read from the frozen manifest. HEAD~1 is not the
+  # base of a multi-commit candidate, and a receipt that describes the wrong
+  # base cannot qualify anything.
+  ident="$(node -e '
+    const r = require(process.argv[1]);
+    const v = r.variants[process.argv[2]];
+    if (!v) { console.error("unknown variant " + process.argv[2]); process.exit(2); }
+    console.log(v.base + " " + v.head);
+  ' "$d4/candidates/match.json" "$variant")"
+  base="${ident%% *}"
+  head="${ident##* }"
+  "$work/oracle" -repo "$fixtures/$variant" -variant "$variant" -base "$base" -head "$head" -out "$receipts/$variant.json"
   node -e '
     const fs = require("fs");
     const path = process.argv[1];
@@ -49,11 +60,20 @@ echo "== 4. OCR end-to-end over the same candidates =="
 (
   cd "$ocr"
   REQUIREMENTS_FIXTURE_ROOT="$fixtures" \
+  REQUIREMENTS_FIXTURE_MANIFEST="$d4/candidates/match.json" \
   REQUIREMENTS_FIXTURE_TASK="$d4/tasks/quota-rollover.json" \
   REQUIREMENTS_E2E_OUT="$results" \
+  REQUIREMENTS_QUALIFICATION="1" \
   go test -count=1 -run 'TestP2B' ./internal/requirementstask/
 )
 
 echo "== 5. compare with the frozen truth =="
-node "$d4/scripts/compare-results.mjs" "$results" "$receipts" "$d4/oracle/variants.json" "$receipts/evaluate.json"
+node "$d4/scripts/compare-results.mjs" "$results" "$receipts" \
+  "$d4/oracle/variants.json" "$d4/candidates/match.json" "$receipts/evaluate.json"
+
+echo "== 6. the gate must fail closed =="
+node "$d4/scripts/check-fail-closed.mjs" \
+  "$d4/oracle/variants.json" "$d4/candidates/match.json" \
+  "$d4/scripts/compare-results.mjs" "$work/fail-closed"
+
 echo "done; receipts in $receipts"

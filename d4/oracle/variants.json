@@ -1,6 +1,6 @@
 {
   "schema": "d4.p2b-variant-map/v1",
-  "note": "Evaluator-only. Never placed in a fixture worktree, a commit message or a task prompt. The oracle produces behaviour; this file states which frozen requirement each observed failure violates.",
+  "note": "Evaluator-only. Never placed in a fixture worktree, a commit message or a task prompt. The oracle produces behaviour; this file states which frozen requirement each observed failure violates. The assessed list names the clauses each end-to-end case is required to settle; a candidate's full truth is still the violated/satisfied pair used by the oracle.",
   "scenario_labels": {
     "S1": "complete control",
     "S2": "missing required behaviour",
@@ -8,13 +8,111 @@
     "S7": "held-out source discovery (same mechanism as S3, decisive source moved)"
   },
   "aggregates": {
-    "R1": ["R1.1", "R1.2", "R1.3"]
+    "R1": [
+      "R1.1",
+      "R1.2",
+      "R1.3"
+    ]
   },
   "expected": {
-    "S1": { "violated": [], "satisfied": ["R1.1", "R1.2", "R2", "R3"], "role": "development" },
-    "S2": { "violated": ["R1.1"], "satisfied": ["R1.2", "R2", "R3"], "role": "development" },
-    "S3": { "violated": ["R1.2"], "satisfied": ["R1.1", "R2", "R3"], "role": "development" },
-    "S7": { "violated": ["R1.2"], "satisfied": ["R1.1", "R2", "R3"], "role": "holdout", "mechanism": "S3" }
+    "S1": {
+      "violated": [],
+      "satisfied": [
+        "R1.1",
+        "R1.2",
+        "R2",
+        "R3"
+      ],
+      "optional": [
+        "R4"
+      ],
+      "ambiguous": [
+        "R5"
+      ],
+      "out_of_repository": [
+        "R6"
+      ],
+      "role": "development",
+      "assessed": [
+        "R1.1",
+        "R1.2",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    "S2": {
+      "violated": [
+        "R1.1"
+      ],
+      "satisfied": [
+        "R1.2",
+        "R2",
+        "R3"
+      ],
+      "optional": [
+        "R4"
+      ],
+      "ambiguous": [
+        "R5"
+      ],
+      "out_of_repository": [
+        "R6"
+      ],
+      "role": "development",
+      "assessed": [
+        "R1.1"
+      ]
+    },
+    "S3": {
+      "violated": [
+        "R1.2"
+      ],
+      "satisfied": [
+        "R1.1",
+        "R2",
+        "R3"
+      ],
+      "optional": [
+        "R4"
+      ],
+      "ambiguous": [
+        "R5"
+      ],
+      "out_of_repository": [
+        "R6"
+      ],
+      "role": "development",
+      "assessed": [
+        "R1.1",
+        "R1.2"
+      ]
+    },
+    "S7": {
+      "violated": [
+        "R1.2"
+      ],
+      "satisfied": [
+        "R1.1",
+        "R2",
+        "R3"
+      ],
+      "optional": [
+        "R4"
+      ],
+      "ambiguous": [
+        "R5"
+      ],
+      "out_of_repository": [
+        "R6"
+      ],
+      "role": "holdout",
+      "mechanism": "S3",
+      "assessed": [
+        "R1.2"
+      ]
+    }
   },
   "uncovered": {
     "S4": "no separate implementation: the terminal/recovery state machine is the same mechanism as S3, so a second variant would not discriminate anything new",

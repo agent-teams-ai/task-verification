@@ -67,7 +67,8 @@
       "id": "R6",
       "text": "The billing reconciler must not double-count a reset.",
       "kind": "mandatory",
-      "source": "owner_stated"
+      "source": "evaluator_supplied",
+      "provenance": "synthetic evaluator material: the frozen owner text says nothing about billing; added to exercise a requirement whose source is outside the repository, and never presented as owner-stated"
     }
   ]
 }
