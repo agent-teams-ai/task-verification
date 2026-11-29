@@ -9,7 +9,7 @@ raw outputs were frozen and hashed.
 | | |
 | --- | --- |
 | OCR commit | `b7b11802c5b963d51bdd3b06306ac4979eadbf4d` (binary `open-code-review dev windows/amd64`) |
-| Research commit | `e2f6840` + the evidence commit carrying this report |
+| Research commit | `e2f6840` (launcher/live transport), `69a34ce` (this report and the frozen evidence), `fc1d38b` (evidence-limit corrections) |
 | Provider | OpenRouter, `POST /api/v1/responses` |
 | Model | `z-ai/glm-5.3`, reasoning effort `medium`, `service_tier=default` |
 | Frozen envelope | 262,144 B body + 576-token framing = 262,720 tokens per request; R 16 requests × 8,192 output; O 12 requests × 16,384 output; one probe |
@@ -96,6 +96,10 @@ One further live observation belongs here: R-S3's raw result contains a `rejecte
 The evidence-binding guard refused a claim that pointed at evidence the run had not
 observed, and the model then resubmitted with in-run evidence. That guard was exercised
 for the first time by real inference here, not only by fixtures.
+
+The cost difference stated above, and the `R1` parent/`R1.1` clause presentation, were audited
+later without touching these results: see [`d4-p4-reader-study.md`](d4-p4-reader-study.md) §5 and
+§6. The figures in this report are the ones this batch produced and are not restated there.
 
 ## 4. What this does and does not establish
 
