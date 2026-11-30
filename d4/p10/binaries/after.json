@@ -1,0 +1,47 @@
+{
+  "schema": "d4-p10.binary-attestation/v1",
+  "arm": "after",
+  "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+  "derived": null,
+  "build": {
+    "working_tree_head": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+    "working_tree_tree": "9e25774e3673e52d855c5236b0d11265da5a23ad",
+    "clean": true,
+    "go_version": "go version go1.27.4 windows/amd64",
+    "command": "go build -trimpath -buildvcs=true -o <bin> ./cmd/opencodereview",
+    "flags": [
+      "-trimpath",
+      "-buildvcs=true"
+    ],
+    "reproducibility": {
+      "builds": 2,
+      "identical": true,
+      "sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3"
+    },
+    "binary_sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3",
+    "version_stamp": "open-code-review dev windows/amd64"
+  },
+  "dependencies": {
+    "go.mod": "sha256:4ab1e470aa33e7131fe1ddb5bcacddc5d41843e12872acdcd3a1610d93377a41",
+    "go.sum": "sha256:1c1dc98ffeea9cfe3b1705369d794b7c396d295544ff7d07b62158b2af00e2cc"
+  },
+  "prompt": {
+    "path": "internal/requirementstask/prompts/requirements_intent.md",
+    "sha256": "sha256:ab6c14eba3a3c4401f8f0b59e68472c0b32e34cdd363166c9225a8dab377b3a1",
+    "bytes": 2295,
+    "p6_guidance_sentence_occurrences": 1
+  },
+  "qualification": {
+    "command": "go test ./internal/requirementstask/ -count=1",
+    "exit": 0,
+    "summary": "ok  \tgithub.com/alibaba/open-code-review/internal/requirementstask\t54.974s"
+  },
+  "builds": [
+    {
+      "path": "D:/Project/_d4p1/p10/bin/ocr-after.exe",
+      "sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3",
+      "reproducible": true
+    }
+  ],
+  "binary_sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3"
+}

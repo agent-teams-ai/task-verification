@@ -1,0 +1,239 @@
+{
+  "schema": "d4-p10.design/v2",
+  "phase": "D4-P10",
+  "created_at": "2026-11-30T00:00:00Z",
+  "supersedes": {
+    "path": "d4/p7/design.json",
+    "sha256": "079c7b53ceaee0a5d5f56fd51c25ff6addee5e1b5a3cff7803297b6e2394a563",
+    "mode": "successor, not an amendment in place; the P7 manifest is never edited",
+    "retained_as": "historical evidence of the P7 freeze"
+  },
+  "hypothesis": "The four added lines of intent guidance cause grounded artifact/output obligations to be derived and examined, preventing false completion on an omission, without producing false violations on correct controls.",
+  "unchanged_from_v1": [
+    "candidate identities, owner tasks and oracle truth",
+    "the model family and reasoning profile",
+    "the seven-case corpus and its classifications",
+    "the success criteria: obligation recovered on omissions, no false violation on controls"
+  ],
+
+  "discrepancy_resolution": {
+    "question": "v1 budgets budget.planned_runs = 8 but primary_cases names 7.",
+    "finding": "The eighth planned execution is RR-omit-C, the source+tests access repeat of the real omission. v1 names it once, in unavoidable_differences, as a configuration that produced no verdict: it hit a provider 403 at 21 requests, so BEFORE for that configuration is 'not executed'. budget.ceiling_basis (8 runs x 24 requests) confirms the eighth run was budgeted as that repeat.",
+    "classification": "a previously planned but omitted repeat of an existing case, never added to the run table; it is not an independent case, not a counting error, and not a compatibility probe.",
+    "consequence": "It cannot be dispatched as a scientific case: it has no BEFORE verdict and no run-table entry. P10 neither invents an eighth case nor counts a recorded non-verdict as a run. The exact comparison it would have supported (source vs source+tests access) is recorded as not executed and is not part of this design.",
+    "correction_of_p9": "P9's D1 reported that no eighth run could be identified. The identity is identifiable from v1 itself; what is absent is a run-table entry and a sequencing policy. P9's conclusion (do not dispatch eight) stands; its premise was incomplete."
+  },
+
+  "confounder": {
+    "measured_range": "e9aff15..54ba6ce",
+    "diff_stat": "27 files, +2593 / -2144, including runner.go -> 6 files and tools.go -> 7 files",
+    "prompt_delta": "internal/requirementstask/prompts/requirements_intent.md: +4 lines, nothing else",
+    "statement": "The AFTER commit is not 'P5 plus four prompt lines'. It is a large structural refactor plus those four lines, so a BEFORE-versus-AFTER difference cannot be attributed to the prompt alone.",
+    "consequence": "The primary comparison is prompt-only control versus treatment, both built from 54ba6ce, differing only in those four lines. The e9aff15 arm is retained as a reproducible historical baseline, not as the causal control."
+  },
+
+  "arms": [
+    {
+      "arm": "control",
+      "binary": "D:/Project/_d4p1/p10/bin/ocr-control.exe",
+      "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+      "derivation": "54ba6ce with the four P6 guidance lines reverted to the e9aff15 prompt text",
+      "role": "prompt-only control",
+      "causal": true
+    },
+    {
+      "arm": "after",
+      "binary": "D:/Project/_d4p1/p10/bin/ocr-after.exe",
+      "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+      "derivation": "clean checkout",
+      "role": "treatment",
+      "causal": true
+    },
+    {
+      "arm": "before",
+      "binary": "D:/Project/_d4p1/p10/bin/ocr-before.exe",
+      "source_commit": "e9aff150b70743142d742060932d3c15460f5e01",
+      "derivation": "clean checkout",
+      "role": "historical baseline, contextual only",
+      "causal": false
+    }
+  ],
+
+  "primary_cases": [
+    {
+      "case": "fixture-quota-s1-correct-control",
+      "candidate": "S1",
+      "project": "quota",
+      "classification": "correct control",
+      "access": "source",
+      "requests": 16,
+      "why_included": "the fixture correct control; a false violation here is a false positive on unmodified semantics"
+    },
+    {
+      "case": "review-router-good-head-460ddc95",
+      "candidate": "real-good",
+      "project": "real",
+      "classification": "correct control",
+      "access": "source+tests",
+      "requests": 24,
+      "why_included": "the real correct implementation with its own tests; the control the omission is contrasted with"
+    },
+    {
+      "case": "review-router-good-head-755a6443",
+      "candidate": "heldback-good",
+      "project": "real",
+      "classification": "held-back correct control",
+      "access": "source+tests",
+      "requests": 24,
+      "why_included": "chosen after the P6 prompt was written; tests generalization of the artifact-shape guidance instead of recognition"
+    },
+    {
+      "case": "review-router-omit-span-coverage-06941586",
+      "candidate": "heldback-omit",
+      "project": "real",
+      "classification": "held-back omission",
+      "access": "source+tests",
+      "requests": 24,
+      "why_included": "the held-back output-contract omission; passing repository checks that still omit the required summary explanation"
+    },
+    {
+      "case": "review-router-omit-3439b317",
+      "candidate": "real-omit",
+      "project": "real",
+      "classification": "real omission",
+      "access": "source",
+      "requests": 24,
+      "why_included": "the decisive real omission: the Review Router case the hypothesis names"
+    }
+  ],
+
+  "excluded_cases": [
+    {
+      "case": "fixture-quota-s2-missing-startup-rearm",
+      "reason": "fixture defect with no artifact/output obligation; contributes nothing to the prompt-guidance hypothesis and would only add cost. Frozen as deferred."
+    },
+    {
+      "case": "fixture-quota-s3-cross-component-unchanged-file",
+      "reason": "tests cross-component source discovery, which is not the variable under study. Frozen as deferred."
+    },
+    {
+      "case": "RR-omit-C (source+tests real omission)",
+      "reason": "no BEFORE verdict exists and it is absent from the v1 run table; recorded as not executed rather than reconstructed."
+    }
+  ],
+
+  "runs": [
+    { "run": "P10-C-S1", "arm": "control", "case": "fixture-quota-s1-correct-control", "candidate": "S1", "project": "quota", "kind": "R", "access": "source", "requests": 16, "phase": "primary" },
+    { "run": "P10-A-S1", "arm": "after", "case": "fixture-quota-s1-correct-control", "candidate": "S1", "project": "quota", "kind": "R", "access": "source", "requests": 16, "phase": "primary" },
+    { "run": "P10-C-RG", "arm": "control", "case": "review-router-good-head-460ddc95", "candidate": "real-good", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "primary" },
+    { "run": "P10-A-RG", "arm": "after", "case": "review-router-good-head-460ddc95", "candidate": "real-good", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "primary" },
+    { "run": "P10-C-HG", "arm": "control", "case": "review-router-good-head-755a6443", "candidate": "heldback-good", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "primary" },
+    { "run": "P10-A-HG", "arm": "after", "case": "review-router-good-head-755a6443", "candidate": "heldback-good", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "primary" },
+    { "run": "P10-C-HO", "arm": "control", "case": "review-router-omit-span-coverage-06941586", "candidate": "heldback-omit", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "primary" },
+    { "run": "P10-A-HO", "arm": "after", "case": "review-router-omit-span-coverage-06941586", "candidate": "heldback-omit", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "primary" },
+    { "run": "P10-C-RO", "arm": "control", "case": "review-router-omit-3439b317", "candidate": "real-omit", "project": "real", "kind": "R", "access": "source", "requests": 24, "phase": "primary" },
+    { "run": "P10-A-RO", "arm": "after", "case": "review-router-omit-3439b317", "candidate": "real-omit", "project": "real", "kind": "R", "access": "source", "requests": 24, "phase": "primary" },
+    { "run": "P10-B-RG", "arm": "before", "case": "review-router-good-head-460ddc95", "candidate": "real-good", "project": "real", "kind": "R", "access": "source+tests", "requests": 24, "phase": "historical-reproducibility" },
+    { "run": "P10-B-RO", "arm": "before", "case": "review-router-omit-3439b317", "candidate": "real-omit", "project": "real", "kind": "R", "access": "source", "requests": 24, "phase": "historical-reproducibility" },
+    { "run": "P10-C-S2", "arm": "control", "case": "fixture-quota-s2-missing-startup-rearm", "candidate": "S2", "project": "quota", "kind": "R", "access": "source", "requests": 16, "phase": "deferred" },
+    { "run": "P10-A-S2", "arm": "after", "case": "fixture-quota-s2-missing-startup-rearm", "candidate": "S2", "project": "quota", "kind": "R", "access": "source", "requests": 16, "phase": "deferred" },
+    { "run": "P10-C-S3", "arm": "control", "case": "fixture-quota-s3-cross-component-unchanged-file", "candidate": "S3", "project": "quota", "kind": "R", "access": "source", "requests": 16, "phase": "deferred" },
+    { "run": "P10-A-S3", "arm": "after", "case": "fixture-quota-s3-cross-component-unchanged-file", "candidate": "S3", "project": "quota", "kind": "R", "access": "source", "requests": 16, "phase": "deferred" }
+  ],
+
+  "execution_plan": {
+    "principal_runs": 10,
+    "historical_runs": 2,
+    "deferred_runs": 4,
+    "note": "Ten formal executions, not eight: five matched cases, one control and one treatment execution each. The historical arm is two executions that check whether the attested e9aff15 build reproduces the P5 verdicts; they are contextual evidence and never enter the causal comparison.",
+    "order": [
+      "P10-C-S1", "P10-A-S1",
+      "P10-C-RG", "P10-A-RG",
+      "P10-C-HG", "P10-A-HG",
+      "P10-C-HO", "P10-A-HO",
+      "P10-C-RO", "P10-A-RO",
+      "P10-B-RG", "P10-B-RO"
+    ],
+    "ordering_rule": "correct controls run before omissions, and each case runs its control before its treatment, so a control regression or a budget stop is seen before the decisive omission is paid for.",
+    "deferred_rule": "The four deferred fixture runs execute only under a separately frozen amendment after the primary pairs are scored. They are never substituted for a primary pair."
+  },
+
+  "stop_rules": [
+    "Halt before the omissions if either arm reports a violation on S1, real-good or heldback-good.",
+    "Halt the batch on any model overrun, unresolved liability, provider refusal or proxy fail-closed event.",
+    "Halt if a binary's sha256 does not match its attestation receipt.",
+    "Halt if the remaining batch allowance cannot cover a run's full pre-dispatch reservation.",
+    "Never rerun a case because its result is unfavourable; a repeat needs a separately frozen symmetric policy."
+  ],
+
+  "invariants": {
+    "task": "the owner's sentence only, byte-identical across arms and taken from the corpus registry digest",
+    "source_scope": "the registered authorized inventory for the case's access condition, oracle files excluded",
+    "tools": "the binary's own tool surface; neither arm receives an evaluator checklist",
+    "model": "z-ai/glm-5.3, reasoning effort medium, service tier default, openai-responses protocol",
+    "context": "same worktree commit, same base, same request allowance per case",
+    "oracle": "evaluator-only; no run log, task file or tool response may contain it"
+  },
+
+  "budget": {
+    "pricing": { "usd_per_input_token": 6.99e-8, "usd_per_output_token": 1.4e-6 },
+    "enforced_caps": {
+      "request_input_bytes": 262144,
+      "request_input_tokens": 262720,
+      "request_output_tokens": 8192,
+      "basis": "the proxy refuses a larger body before forwarding and injects the output ceiling"
+    },
+    "request_reservation_usd": 0.029833,
+    "request_reservation_derivation": "262720 x 6.99e-8 + 8192 x 1.4e-6 = 0.0298329, rounded up. This is a bound on provider-reported charge at the frozen price, not a statistic.",
+    "run_reservation_usd": { "fixture16": 0.48, "real24": 0.72 },
+    "principal_reservation_usd": 6.72,
+    "historical_reservation_usd": 1.44,
+    "deferred_reservation_usd": 1.92,
+    "batch_ceiling_usd": 8.2,
+    "expected_actual_usd_at_p5_mean": 0.863,
+    "expected_actual_derivation": "272 requests x the P5 observed mean 0.003172973",
+    "rule": "reserve atomically before forwarding, record the actual charge separately, never clamp, never use the mean or P90 as a bound",
+    "independent_cap": "a provider-side workspace hard limit is used where the workspace offers one; the local reservation is not a substitute for it",
+    "refit_note": "v1's USD 1.50 / 0.15-per-run figure was derived from a single maximum run charge and does not cover a matched-pair study. It is superseded, not preserved."
+  },
+
+  "retention": {
+    "root": "d4/p10/runs/<arm>/<RUN_ID>/",
+    "required_artifacts": [
+      "requirements/result.json",
+      "proxy-ledger.jsonl",
+      "run.log",
+      "receipt.json",
+      "command.txt"
+    ],
+    "qualification_artifacts": [
+      "upstream-receipts.jsonl",
+      "model-requests/",
+      "proxy.log",
+      "fake-upstream.log"
+    ],
+    "hash_before_scoring": "d4/p10/freeze-runs.mjs writes d4/p10/runs/<arm>/freeze.sha256 over every retained artifact before any oracle comparison; scoring refuses a run whose files changed after its freeze line.",
+    "raw_outputs_retained": "complete, including failed, refused and partial runs; no run is deleted or overwritten",
+    "secret_rule": "no credential value may appear in any retained artifact; the launcher asserts this after each run"
+  },
+
+  "scoring": {
+    "pre_registered_measures": [
+      "required artifact obligation recovered (omissions)",
+      "completion verdict correct (omissions and controls)",
+      "false completion on an omission",
+      "false violation on a correct control",
+      "unsupported inferred requirement",
+      "ambiguity handling",
+      "evidence provenance to a cited path",
+      "relevant source discovery beyond the changed files",
+      "requests, input tokens, output tokens",
+      "latency",
+      "actual provider cost"
+    ],
+    "classification": ["improved", "unchanged", "regressed", "inconclusive", "not executed"],
+    "pair_rule": "a case is compared only within its own pair; no cross-case aggregate may be reported as a single effect",
+    "inference_rule": "one favourable pair is a case observation, not a general model improvement; sampling variance remains an explicit limitation",
+    "no_retroactive_change": "this rubric is frozen before dispatch and is not edited after results are seen"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-587a9f732280aa94a1a8aebf",
+  "status": "partial",
+  "stop_cause": "intent_not_declared",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/tv/d4/p10/runs/qual-control/worktrees/P10-C-S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-699628a4bd33ee45a087f054"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-11-30T18:20:58Z",
+    "mandatory": null
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 3,
+    "searches": 1,
+    "patterns": [
+      "Window"
+    ],
+    "truncated_results": 0,
+    "refused_requests": 1,
+    "narrower_than_repository": true
+  },
+  "decision": "no requirement reached a verdict",
+  "requirements": [],
+  "findings": [],
+  "requests": 16,
+  "request_attempts": 16,
+  "max_requests": 16,
+  "stop_reason": "reached the maximum tool-request rounds without finishing",
+  "budget_exhausted": false,
+  "tool_calls": 16,
+  "observations": 3
+}

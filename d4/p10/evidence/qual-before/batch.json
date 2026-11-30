@@ -1,0 +1,14 @@
+{
+  "schema": "d4-p10.batch/v1",
+  "arm": "before",
+  "phase": "historical-reproducibility",
+  "qualification": true,
+  "ceiling_usd": 8.2,
+  "spent_usd": 0,
+  "results": [
+    {
+      "run": "P10-B-RO",
+      "status": "done"
+    }
+  ]
+}

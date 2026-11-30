@@ -1,0 +1,258 @@
+{
+  "schema": "d4-p10.qualification/v1",
+  "recorded_at_utc": "2026-11-30T18:26:53Z",
+  "reused_infrastructure": {
+    "proxy": {
+      "path": "synthetic/tooling/openrouter-bounded-proxy.mjs",
+      "sha256": "sha256:3bf129a8ade2eb08d21dd55216ee0ddfbee9b4c279c0be964759bfe7f9ab73c2"
+    },
+    "ledger": {
+      "path": "d4/p3/ledger.mjs",
+      "sha256": "sha256:8faa369a99c1a58bca1ebd08b231730c5a08dc4549d040a7505bace0ae137383"
+    },
+    "limits": {
+      "path": "d4/p3/limits.mjs",
+      "sha256": "sha256:9b9143c43afbb72f9f8c7c5f988d1125f53df07b350d8d011b1dc958997e7acb"
+    },
+    "fake_upstream": {
+      "path": "d4/p3/fake-upstream.mjs",
+      "sha256": "sha256:644839a494ee671622aaac68745753f745cdabf6d7bce0447d684341bf57b540"
+    },
+    "p10_launcher": {
+      "path": "d4/p10/launcher.mjs",
+      "sha256": "sha256:24d462d5cbf2d282d8427c105a25013457f9b6d263df104a351fc11437442561"
+    },
+    "note": "the proxy and ledger were reused unchanged; P9's claim that this wrapper was absent from the workspace was wrong, and P10 corrected it instead of rebuilding one"
+  },
+  "suites": [
+    {
+      "command": "node synthetic/tooling/proxy-selftest.mjs",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "observed": "statuses 200,200,200,429; accepted 3; refused-before-forward 1; output ceiling injected; credential absent from ledger; provider contacted: false (offline)"
+    },
+    {
+      "command": "node --test synthetic/tooling/proxy-audit.test.mjs",
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "observed": "input ceiling enforced on bytes; usage above the per-request ceiling halts the run; 65,536 bytes admitted and 65,537 refused"
+    },
+    {
+      "command": "node --test d4/p3/tests/{ledger,mode,proxy-restart}.test.mjs",
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "observed": "N admitted and N+1 refused before dispatch; a restart replays the ledger and cannot reset the allowance; an in-flight reservation survives a kill and halts the restarted stage; missing usage keeps the reservation; malformed JSON and oversized bodies refused before dispatch; corrupted ledger fails closed"
+    }
+  ],
+  "binaries_through_the_proxy": {
+    "control": {
+      "run": {
+        "run": "P10-C-S1",
+        "arm": "control",
+        "exit": 0,
+        "status": "partial",
+        "stop_cause": "intent_not_declared"
+      },
+      "ledger": {
+        "records": 32,
+        "reserved_before_forward": true,
+        "forwarded": 16,
+        "refused": 0,
+        "charged_input_tokens": 139520,
+        "input_enforcement": [
+          "bytes"
+        ],
+        "service_tier_injected": [
+          "default"
+        ],
+        "effort_injected": [
+          "medium"
+        ],
+        "output_ceiling_injected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "upstream_receipts": 16,
+      "no_bypass": true,
+      "binary": {
+        "path": "D:\\Project\\_d4p1\\p10\\bin\\ocr-control.exe",
+        "sha256": "sha256:1dfa44de6c747451b2740279ce21c5f00cdebc0281819eec59ae2fd4fdeea915",
+        "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941"
+      }
+    },
+    "after": {
+      "run": {
+        "run": "P10-A-S1",
+        "arm": "after",
+        "exit": 0,
+        "status": "partial",
+        "stop_cause": "intent_not_declared"
+      },
+      "ledger": {
+        "records": 32,
+        "reserved_before_forward": true,
+        "forwarded": 16,
+        "refused": 0,
+        "charged_input_tokens": 139520,
+        "input_enforcement": [
+          "bytes"
+        ],
+        "service_tier_injected": [
+          "default"
+        ],
+        "effort_injected": [
+          "medium"
+        ],
+        "output_ceiling_injected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "upstream_receipts": 16,
+      "no_bypass": true,
+      "binary": {
+        "path": "D:\\Project\\_d4p1\\p10\\bin\\ocr-after.exe",
+        "sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3",
+        "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941"
+      }
+    },
+    "before": {
+      "run": {
+        "run": "P10-B-RO",
+        "arm": "before",
+        "exit": 0,
+        "status": "partial",
+        "stop_cause": "intent_not_declared"
+      },
+      "ledger": {
+        "records": 48,
+        "reserved_before_forward": true,
+        "forwarded": 24,
+        "refused": 0,
+        "charged_input_tokens": 217344,
+        "input_enforcement": [
+          "bytes"
+        ],
+        "service_tier_injected": [
+          "default"
+        ],
+        "effort_injected": [
+          "medium"
+        ],
+        "output_ceiling_injected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "upstream_receipts": 24,
+      "no_bypass": true,
+      "binary": {
+        "path": "D:\\Project\\_d4p1\\p10\\bin\\ocr-before.exe",
+        "sha256": "sha256:4c7f1ea78472c1234162e0d92a6858ed1f2dd341cbe8b225eb4b0c2a1cc3862c",
+        "source_commit": "e9aff150b70743142d742060932d3c15460f5e01"
+      }
+    }
+  },
+  "review_entry_point": {
+    "entry_point": "review",
+    "exit": 0,
+    "elapsed_ms": 767,
+    "requests_forwarded": 1,
+    "requests_refused": 0,
+    "output_written": true,
+    "child_had_provider_credential": false,
+    "output": "D:/Project/_d4p1/tv/d4/p10/runs/qual-review/review.json"
+  },
+  "negative_controls": [
+    {
+      "check": "non-https upstream without --allow-insecure-upstream",
+      "observed": "proxy: upstream is not an https origin; refusing to start",
+      "refused": true
+    },
+    {
+      "check": "corrupt ledger with --ledger-replay",
+      "observed": "proxy starts with allowance 0 and refuses the next request (HTTP 402); nothing is forwarded",
+      "refused": true,
+      "note": "fail-closed in effect rather than at startup: a corrupt replay cannot restore an allowance, but the process does bind its port first"
+    },
+    {
+      "check": "live dispatch without --authorize-live",
+      "observed": "Error: live execution needs --live and --authorize-live (exit 1)",
+      "refused": true
+    },
+    {
+      "check": "dispatch with a binary that does not match its attestation receipt",
+      "observed": "Error: arm after: no built binary matches receipt sha256:358400b8… (exit 1)",
+      "refused": true
+    },
+    {
+      "check": "live dispatch without a provider credential",
+      "observed": "Error: live execution needs OPENROUTER_API_KEY in the launcher environment",
+      "refused": true
+    }
+  ],
+  "child_credential_scrub": {
+    "mechanism": "the launcher deletes OPENROUTER_API_KEY, OPENROUTER_BASE_URL, OPENAI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_KEY and OPENROUTER_API and sets only OCR_LLM_URL/OCR_LLM_TOKEN",
+    "asserted_after_every_run": true,
+    "sentinel": "the qualification sentinel appears in no run.log, proxy-ledger.jsonl, proxy.log or receipt.json"
+  },
+  "limitation": {
+    "statement": "these runs prove transport, admission, reservation and refusal behaviour. They are scripted fake responses and say nothing about model quality.",
+    "observed_stop": "all three qualification runs stop at intent_not_declared and consume their full request allowance, because the committed fake script predates the intent gate; the scripted turns are not a verdict and are never scored",
+    "consequence": "no semantic claim is made from Part C, and no scripted result enters the BEFORE/AFTER comparison"
+  }
+}

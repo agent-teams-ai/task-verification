@@ -1,0 +1,49 @@
+{
+  "schema": "d4-p10.attestation/v1",
+  "binaries": {
+    "before": {
+      "path": "D:/Project/_d4p1/p10/bin/ocr-before.exe",
+      "sha256": "sha256:4c7f1ea78472c1234162e0d92a6858ed1f2dd341cbe8b225eb4b0c2a1cc3862c",
+      "source_commit": "e9aff150b70743142d742060932d3c15460f5e01",
+      "derived_commit": null,
+      "prompt_sha256": "sha256:38f3f2fd2bce2ed1ac3fd91a277da003d8e35b15100463af24458dbf3d0a104b"
+    },
+    "after": {
+      "path": "D:/Project/_d4p1/p10/bin/ocr-after.exe",
+      "sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3",
+      "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+      "derived_commit": null,
+      "prompt_sha256": "sha256:ab6c14eba3a3c4401f8f0b59e68472c0b32e34cdd363166c9225a8dab377b3a1"
+    },
+    "control": {
+      "path": "D:/Project/_d4p1/p10/bin/ocr-control.exe",
+      "sha256": "sha256:1dfa44de6c747451b2740279ce21c5f00cdebc0281819eec59ae2fd4fdeea915",
+      "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+      "derived_commit": "6ec1d43657e4ae88bc2d0383da47890ade28191c",
+      "prompt_sha256": "sha256:38f3f2fd2bce2ed1ac3fd91a277da003d8e35b15100463af24458dbf3d0a104b"
+    }
+  },
+  "embedded_fingerprint": {
+    "before": {
+      "p6_guidance_sentence": 0,
+      "shared_control_string": 8
+    },
+    "after": {
+      "p6_guidance_sentence": 1,
+      "shared_control_string": 8
+    },
+    "control": {
+      "p6_guidance_sentence": 0,
+      "shared_control_string": 8
+    }
+  },
+  "checks": {
+    "before_differs_from_after_by_prompt_only": true,
+    "control_prompt_equals_before_prompt": true,
+    "control_runtime_equals_after_runtime": true,
+    "p6_sentence_absent_from_before": true,
+    "p6_sentence_absent_from_control": true,
+    "p6_sentence_present_in_after": true,
+    "shared_control_string_present_in_all_arms": true
+  }
+}

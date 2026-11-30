@@ -1,0 +1,41 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-5659ddb6453424583c5d3a15",
+  "status": "partial",
+  "stop_cause": "intent_not_declared",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/tv/d4/p10/runs/qual-before/worktrees/P10-B-RO",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-7b5d51431becdbeb95292f4f"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-11-30T18:21:07Z",
+    "mandatory": null
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 0,
+    "searches": 1,
+    "patterns": [
+      "Window"
+    ],
+    "truncated_results": 0,
+    "refused_requests": 5,
+    "narrower_than_repository": true
+  },
+  "decision": "no requirement reached a verdict",
+  "requirements": [],
+  "findings": [],
+  "requests": 24,
+  "request_attempts": 24,
+  "max_requests": 24,
+  "stop_reason": "reached the maximum tool-request rounds without finishing",
+  "budget_exhausted": false,
+  "tool_calls": 24,
+  "observations": 0
+}

@@ -15,3 +15,4 @@ dist/
 # Experiment branch: the synthetic fixture repositories are their own Git repositories.
 /synthetic/repo/
 /synthetic/next-family/repo/
+d4/p10/runs/

@@ -1,0 +1,46 @@
+{
+  "schema": "d4-p10.run-receipt/v1",
+  "design": {
+    "path": "d4/p10/design-v2.json",
+    "sha256": "sha256:894cc99f4f15df2d0d3cb88ef309592cfa3e03bd6d20ddabb87043b2b79a6020"
+  },
+  "qualification": true,
+  "run": "P10-A-S1",
+  "arm": "after",
+  "case": "fixture-quota-s1-correct-control",
+  "candidate": {
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "repo": "D:/Project/_d4p1/eval-r3/fixtures/S1"
+  },
+  "binary": {
+    "path": "D:\\Project\\_d4p1\\p10\\bin\\ocr-after.exe",
+    "sha256": "sha256:358400b895a56391ea2a80d2c9e1f6c5c47470b3ebdb9f82b0aff9ce474b26f3",
+    "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941"
+  },
+  "model": "z-ai/glm-5.3",
+  "task": {
+    "path": "d4/p5/tasks/quota-short.json",
+    "digest": "sha256:533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2"
+  },
+  "envelope": {
+    "requests": 16,
+    "request_input_bytes": 262144,
+    "request_output_tokens": 8192,
+    "reserved_usd": 0.48
+  },
+  "command": "D:\\Project\\_d4p1\\p10\\bin\\ocr-after.exe requirements --repo D:\\Project\\_d4p1\\tv\\d4\\p10\\runs\\qual-after\\worktrees\\P10-A-S1 --base edca0d56d5364d91ba77e51f8976408ce472f1b0 --head 805d737a37466d57adad66eab83f03fe595b8e60 --max-requests 16 --out D:\\Project\\_d4p1\\tv\\d4\\p10\\runs\\qual-after\\P10-A-S1\\requirements --live --llm-url http://127.0.0.1:59231/responses --llm-token p10-p10-a-s1-capability --model z-ai/glm-5.3 --llm-protocol openai-responses --max-completion-tokens 8192 --run-label P10-A-S1 --task-file D:\\Project\\_d4p1\\tv\\d4\\p5\\tasks\\quota-short.json --candidate README.md --candidate cmd/quota-service/main.go --candidate go.mod --candidate internal/admission/handler.go --candidate internal/clock/clock.go --candidate internal/ledger/store.go --candidate internal/tenant/tenant.go --candidate internal/worker/expiry.go --candidate tenants.json",
+  "exit": 0,
+  "elapsed_ms": 1364,
+  "requests_forwarded": 16,
+  "requests_refused": 0,
+  "charged": {
+    "usd": 0,
+    "unresolved_requests": 16,
+    "input_tokens": 139520,
+    "output_tokens": 2496
+  },
+  "artifacts": {
+    "requirements/result.json": "sha256:435cf1d4cf5afb021c9c0b0f8bf252c32c368ad865bf518969e03453dfb59a54"
+  }
+}

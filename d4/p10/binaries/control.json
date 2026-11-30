@@ -1,0 +1,53 @@
+{
+  "schema": "d4-p10.binary-attestation/v1",
+  "arm": "control",
+  "source_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+  "derived": {
+    "from_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+    "method": "the four P6 guidance lines reverted to the e9aff15 prompt text, committed locally and not pushed",
+    "derived_commit": "6ec1d43657e4ae88bc2d0383da47890ade28191c",
+    "patch": "d4\\p10\\control\\prompt-revert.patch",
+    "patch_sha256": "sha256:1c81f2e5cf9752a2ecd4f9b96a09be3c13c7f8d5ff8a976c76767b1a1d50dc95"
+  },
+  "build": {
+    "working_tree_head": "6ec1d43657e4ae88bc2d0383da47890ade28191c",
+    "working_tree_tree": "eb8d66867d432d56adf02816fe860787cf66918e",
+    "clean": true,
+    "go_version": "go version go1.27.4 windows/amd64",
+    "command": "go build -trimpath -buildvcs=true -o <bin> ./cmd/opencodereview",
+    "flags": [
+      "-trimpath",
+      "-buildvcs=true"
+    ],
+    "reproducibility": {
+      "builds": 2,
+      "identical": true,
+      "sha256": "sha256:1dfa44de6c747451b2740279ce21c5f00cdebc0281819eec59ae2fd4fdeea915"
+    },
+    "binary_sha256": "sha256:1dfa44de6c747451b2740279ce21c5f00cdebc0281819eec59ae2fd4fdeea915",
+    "version_stamp": "open-code-review dev windows/amd64"
+  },
+  "dependencies": {
+    "go.mod": "sha256:4ab1e470aa33e7131fe1ddb5bcacddc5d41843e12872acdcd3a1610d93377a41",
+    "go.sum": "sha256:1c1dc98ffeea9cfe3b1705369d794b7c396d295544ff7d07b62158b2af00e2cc"
+  },
+  "prompt": {
+    "path": "internal/requirementstask/prompts/requirements_intent.md",
+    "sha256": "sha256:38f3f2fd2bce2ed1ac3fd91a277da003d8e35b15100463af24458dbf3d0a104b",
+    "bytes": 1991,
+    "p6_guidance_sentence_occurrences": 0
+  },
+  "qualification": {
+    "command": "go test ./internal/requirementstask/ -count=1",
+    "exit": 0,
+    "summary": "ok  \tgithub.com/alibaba/open-code-review/internal/requirementstask\t48.936s"
+  },
+  "builds": [
+    {
+      "path": "D:/Project/_d4p1/p10/bin/ocr-control.exe",
+      "sha256": "sha256:1dfa44de6c747451b2740279ce21c5f00cdebc0281819eec59ae2fd4fdeea915",
+      "reproducible": true
+    }
+  ],
+  "binary_sha256": "sha256:1dfa44de6c747451b2740279ce21c5f00cdebc0281819eec59ae2fd4fdeea915"
+}
