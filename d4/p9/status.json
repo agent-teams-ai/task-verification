@@ -1,0 +1,152 @@
+{
+  "schema": "d4.p9.blocked-status/v1",
+  "recorded_at": "2026-11-30T18:10:00Z",
+  "status": "D4_P9_BLOCKED — APPROVED_CREDENTIAL_UNAVAILABLE",
+  "one_line": "The frozen eight-run comparison cannot be dispatched because no approved provider credential is reachable in this session; the provider workspace state is therefore unknown, not assumed, and nothing was charged.",
+  "verified_state": {
+    "ocr": {
+      "tip": "f504f018ab842dc919ae3091650d4a924dc6f84c",
+      "remote_tip": "f504f018ab842dc919ae3091650d4a924dc6f84c",
+      "worktree": "clean",
+      "ci": { "run_id": 46473171543, "workflow": "Managed OCR CI", "conclusion": "success" }
+    },
+    "research": {
+      "tip": "3dc271d4d85766c408cc41e7dbb7f7e34ea7d233",
+      "remote_tip": "3dc271d4d85766c408cc41e7dbb7f7e34ea7d233",
+      "worktree": "clean"
+    },
+    "ancestry": {
+      "before_to_after": "e9aff150b70743142d742060932d3c15460f5e01 is an ancestor of 54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+      "after_to_tip": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941 is an ancestor of f504f018ab842dc919ae3091650d4a924dc6f84c",
+      "rewritten": false
+    },
+    "pull_request": { "number": 15, "state": "OPEN", "isDraft": true, "mergeable": "MERGEABLE", "mergedAt": null, "head": "f504f01" },
+    "freeze": {
+      "d4/p7/freeze.sha256": "verified, 7/7 OK",
+      "d4/p8/freeze.sha256": "verified, 3/3 OK",
+      "d4/p7/design.json": "sha256 079c7b53ceaee0a5d5f56fd51c25ff6addee5e1b5a3cff7803297b6e2394a563"
+    }
+  },
+  "frozen_manifest_review": {
+    "path": "d4/p7/design.json",
+    "schema": "d4.p7.before-after-design/v1",
+    "verified": [
+      "BEFORE OCR e9aff150b70743142d742060932d3c15460f5e01; AFTER OCR 54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+      "model z-ai/glm-5.3, reasoning effort medium, service tier default, openai-responses protocol through the loopback proxy",
+      "request allowance 16 fixture / 24 real; input cap 262144 bytes; output caps 8192 requirements / 16384 ordinary review",
+      "owner text unchanged, digests recomputed by d4/corpus/validate.mjs",
+      "rubric unchanged: d4/p5/oracle/expected.json and d4/p7/oracle/heldback-span-coverage.json",
+      "oracle exclusions present in every registry case; held-back task file carries no requirement wording",
+      "budget reservation USD 1.10 for at most 8 runs; stop_rule present"
+    ],
+    "discrepancies": [
+      {
+        "id": "P9-D1",
+        "finding": "The design budgets 8 runs (`budget.planned_runs: 8`) but enumerates 7 primary cases (`primary_cases`, length 7). No eighth run is named, and the AFTER block has no run table at all.",
+        "why_it_blocks": "Dispatching 8 runs would require inventing which case runs twice. The brief forbids inventing or reordering experimental cases without a documented, pre-frozen sequencing policy.",
+        "status": "unresolved; must be frozen before dispatch"
+      },
+      {
+        "id": "P9-D2",
+        "finding": "No sequencing policy is recorded for the batch (order, abort-on-first-control-violation, or interleaving of cases).",
+        "why_it_blocks": "A stop condition that depends on an earlier case's outcome is unrecoverable if the order is decided during execution.",
+        "status": "unresolved; must be frozen before dispatch"
+      },
+      {
+        "id": "P9-D3",
+        "finding": "Raw-result retention is described in the P7 report and was practised in P5, but the design has no named retention field (path, freeze-before-scoring order, hash manifest).",
+        "why_it_blocks": "The brief requires hashes frozen before oracle scoring; that rule exists only in prose, not in the frozen manifest.",
+        "status": "unresolved; must be frozen before dispatch"
+      }
+    ],
+    "verdict": "Substantively complete for the scientific variable; operationally under-specified. Not dispatched. The frozen file was not modified."
+  },
+  "arm_safety_preflight": {
+    "method": "both historical revisions built from clean worktrees with the workspace toolchain; binaries fingerprinted; embedded prompt probed for the P6 sentence",
+    "arms": {
+      "before": {
+        "commit": "e9aff150b70743142d742060932d3c15460f5e01",
+        "rebuild": "clean worktree build, success",
+        "binary_sha256": "b9cdf796f8eac6b5c59d6ad4a92ca65d53f629fbe922d6bac7204f7a0f365bcf",
+        "build_stamp": "v0.0.0-20261129203850-e9aff150b707",
+        "p6_sentence_present": false
+      },
+      "after": {
+        "commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+        "rebuild": "clean worktree build, success",
+        "binary_sha256": "632f74dac27190755160fc9bdbb3e1af7fbe7ee4c2d13d21acbc9f9a5db997a2",
+        "build_stamp": "v0.0.0-20261129220434-54ba6ceccd2d",
+        "p6_sentence_present": true
+      }
+    },
+    "prompt_delta": "requirements_intent.md: exactly 4 added lines between the two commits; embedded (go:embed), so binary identity determines prompt identity",
+    "control_probe": "the string `preserved_contract` occurs 8 times in all three binaries, including the historical one, so the probe distinguishes the prompt rather than the program",
+    "historical_before_binary": {
+      "path": "D:/Project/_d4p1/ocr-p5.exe",
+      "sha256": "bb1e63146f3acc0bdd97ec1da819e211681b74fc95523ed4485938eccabfa0b5",
+      "provenance": "the binary the P5 runs actually executed (named in every receipt and command.txt)",
+      "build_stamp": "github.com/alibaba/open-code-review v0.0.0-20261129185129-5ca4fa044b44+dirty",
+      "what_the_stamp_says": "commit 5ca4fa044b44 with uncommitted changes",
+      "what_the_binary_contains": "declare_intent (6), intent_not_declared (1), revision_reason (3); derive.go does not exist at 5ca4fa0, so the content is the e9aff15 work built before that commit existed",
+      "story_consistent_with": "mtime 2026-11-29 21:38, the commit time of e9aff15 (21:38:50): the binary was built from the working tree that became e9aff15",
+      "byte_identity_to_a_clean_e9aff15_build": "not provable (hashes differ, and the stamp names a different commit)",
+      "verdict": "content attributable to e9aff15 by symbol evidence, not by hash"
+    },
+    "wrapper": {
+      "what_it_is": "an external loopback proxy the CLI is pointed at with --llm-url, which injects model/effort/tier and max output tokens, enforces per-request byte and token ceilings and a per-stage request/token allowance, and writes a reservation+usage ledger",
+      "observed_configuration": "proxy stage=RR-omit-B requests=24 tokens=6305280/196608 per-request=262144B/262720tok/8192tok input-enforcement=bytes allowance=0 model=z-ai/glm-5.3 tier=default effort=medium retries=none",
+      "present_in_workspace": false,
+      "consequence": "the P5 proxy program is not on disk, so a resume must re-qualify an equivalent wrapper and re-measure BEFORE through it rather than compare a new wrapper's AFTER against the old wrapper's BEFORE"
+    },
+    "verdict": "Both historical revisions build and are executable through one external wrapper without modifying their model-visible behaviour. No material safety defect makes either arm unsafe. The provenance defect corrected in P8 is metadata-only (d4/p8/provenance-audit.json), so no arm needs a safety patch and Option A stands: run the original design at its pinned revisions."
+  },
+  "provider_access": {
+    "approved_mechanism": "OPENROUTER_API_KEY injected into the launcher process environment; the child is scrubbed and the key never appears in a project file",
+    "credential_present": false,
+    "checked": ["OPENROUTER_API_KEY", "OPENROUTER_KEY", "OPENROUTER_API"],
+    "read_only_metadata_route_attempted": false,
+    "why_not": "there is no credential to authenticate with, and no public, credential-free route to workspace budget metadata",
+    "workspace_budget_state": "UNKNOWN — not re-read. The last authoritative reading (2026-11-29T22:20Z) was USD 10.031942044 of 10.00 with resets_at null, but no claim is made that it is still in that state.",
+    "inference_requests_sent": 0,
+    "charge_incurred": "none; USD 0.00",
+    "evasion_attempted": "none: no key, account, provider or endpoint was changed, added or rotated"
+  },
+  "budget": {
+    "basis": "118 forwarded requests across every P5 proxy ledger",
+    "observed": {
+      "total_usd": 0.374410819,
+      "mean_per_request_usd": 0.003172973,
+      "median_per_request_usd": 0.002699616,
+      "p90_per_request_usd": 0.00518944,
+      "max_single_request_usd": 0.036936942,
+      "max_run_total_usd": 0.09258348,
+      "max_input_tokens_per_request": 32210,
+      "max_output_tokens_per_request": 8192
+    },
+    "reservation": {
+      "planned_runs": 8,
+      "request_ceiling_per_run": { "fixture": 16, "real": 24 },
+      "usd_reservation": 1.5,
+      "derivation": "8 runs x the largest observed run total (0.09258348) x 2 headroom = 1.48133568, rounded up to 1.50",
+      "per_run_hard_stop_usd": 0.15,
+      "why_a_per_run_stop": "the worst-case bound if every request cost the observed maximum is 8 x 24 x 0.036936942 = 7.09 USD, so an average-based ceiling is not a ceiling. The wrapper's per-run reservation and stop are the enforceable control.",
+      "status": "planning reservation, not a billing guarantee; recheck current pricing and remaining workspace allowance immediately before dispatch"
+    },
+    "liabilities": {
+      "outstanding": "none known (no request was made in P8 or P9)",
+      "historical_unexplained": "the P5 USD 0.00999819 gap was attributed in P7 to provider-billed spend after the receipt tally; still not a single reconciled invoice line"
+    }
+  },
+  "resume_procedure": [
+    "1. Provide the credential through the approved mechanism only: OPENROUTER_API_KEY in the launcher's environment. Do not place it in a tracked file.",
+    "2. Read the gate metadata before anything else: GET /api/v1/key for key limits, plus the workspace budget record. Confirm the workspace restriction is lifted and record limit, spend, remaining and reset policy. The key's remaining balance is not authoritative.",
+    "3. Recheck current official pricing for z-ai/glm-5.3 and refit the reservation in this file against it. Dispatch only if a conservative per-request reservation and a per-run hard stop can both be justified.",
+    "4. Re-qualify the external wrapper: reproduce the observed configuration above, prove the per-request caps and the per-run stop with a fake upstream, and record the wrapper's own hash.",
+    "5. Freeze the three unresolved design gaps (P9-D1 eighth run identity, P9-D2 sequencing policy, P9-D3 raw-retention and hash-before-scoring rule) in a versioned amendment. Do not edit d4/p7/design.json.",
+    "6. Build both arms cleanly and record both binary hashes; probe each binary for the P6 sentence to prove prompt identity. Do not reuse ocr-p5.exe.",
+    "7. Re-measure BEFORE on the frozen inputs with the re-qualified wrapper before any AFTER run. The historical BEFORE numbers came from a dirty-tree build and are not hash-comparable.",
+    "8. Run the frozen batch in the frozen order, counting every inference attempt, retaining partial runs and provider errors, freezing raw outputs and hashes before scoring against the oracle.",
+    "9. Stop on any provider refusal, budget stop or unexplained charge, and record the actual amount rather than clamping to the reservation."
+  ],
+  "charges": "No paid request was made in this phase. No new charge, no reservation consumed, no liability created."
+}
