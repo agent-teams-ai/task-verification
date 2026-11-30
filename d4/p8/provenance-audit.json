@@ -81,7 +81,7 @@
       "legitimately deleted source: accepted at base, absent at head",
       "stored finding rebound to the other side: stale"
     ],
-    "regression_suite": "internal/requirementstask/provenance_identity_test.go (9 tests, 12 subtests)",
+    "regression_suite": "internal/requirementstask/provenance_identity_test.go (9 tests, 6 subtests)",
     "ci": { "run_id": 46473171543, "workflow": "Managed OCR CI", "conclusion": "success", "commit": "f504f018ab842dc919ae3091650d4a924dc6f84c" }
   },
   "historical_record": {

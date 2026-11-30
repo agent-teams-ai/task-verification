@@ -110,7 +110,7 @@ Commit [`f504f01`](https://github.com/agent-teams-ai/open-code-review/commit/f50
 | --- | --- |
 | `Observation.Commit` (new) | an observation names the pinned commit it was read from, and the observation id covers it |
 | `Finding.Commit` (new, `omitempty`) | a stored finding names its revision and its bytes separately |
-| `provenance_identity.go` (new, 154 lines) | the gate below, plus `ErrSourceUnavailable` / `ErrSourceMisattributed` |
+| `provenance_identity.go` (new, 135 lines) | the gate below, plus `ErrSourceUnavailable` / `ErrSourceMisattributed` |
 | `derive_provenance.go` | the citation is verified, then rendered as `base commit <c> at <path> lines a-b, blob <b>, observed as <obs>` |
 | `findings.go` | `Validate` and `CheckApplicable` reject an observation or finding bound to the wrong commit |
 | `git.go` | `gitObjectType` via `git cat-file -t` |
@@ -133,7 +133,7 @@ like an absent file:
 
 ### 3.1 Regressions (all passing)
 
-`internal/requirementstask/provenance_identity_test.go`, 9 tests / 12 subtests, against real Git
+`internal/requirementstask/provenance_identity_test.go`, 9 tests / 6 subtests, against real Git
 objects:
 
 correct base citation ✓ · correct head citation ✓ · blob supplied as the revision ✗ · candidate
@@ -217,7 +217,7 @@ remains open and is stated as a limitation, not met by re-running existing ones.
 | `go build ./...` | pass |
 | `go vet ./...` | pass |
 | `gofmt -s -l internal cmd` | clean |
-| 400-line owned Go files | max owned file 384 lines (`semantics.go`); new files 154 and 352 |
+| 400-line owned Go files | max owned file 384 lines (`semantics.go`); new files 135 and 351 |
 | Owned-file size guard (`TestOwnedGoFileSizeGuard*`) | 6/6 pass, including the current tree |
 | `internal/requirementstask` | pass (44.7 s) |
 | `internal/llmloop` | pass |
@@ -267,7 +267,7 @@ runs, USD 1.10 reservation, the same model, reasoning effort, allowances and rub
 ## 9. Files changed and upstream impact
 
 OCR (`f504f01`, `internal/requirementstask/` only, no shared package): 8 files modified
-(+76/−24), 2 files added (154 production lines, 352 test lines).
+(+76/−24), 2 files added (135 production lines, 351 test lines).
 
 Research: `d4/p8/provenance-audit.json`, `d4/p8/experiment-integrity.json`, `d4/p8/freeze.sha256`,
 this report, and the plan row/section.
