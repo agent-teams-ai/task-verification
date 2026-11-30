@@ -1,0 +1,91 @@
+{
+  "schema": "d4.p8.provenance-audit/v1",
+  "audited_at": "2026-11-30T17:40:00Z",
+  "defect": {
+    "id": "D4-P8-PROV-01",
+    "summary": "A preserved_contract citation described the content object it had read as the \"base revision\", so the recorded string named a blob where it claimed a revision and never named the commit that carried it.",
+    "rendered_before": "base revision <blob> at <path> lines <a>-<b>, observed as <obs>",
+    "what_the_field_is_supposed_to_be": "The pinned candidate commit for the citation's side: `Identity.Base` for side=old, `Identity.Head` for side=new, both pinned by ResolveIdentity through `git rev-parse <rev>^{commit}`.",
+    "what_was_recorded": "`Observation.Revision`, which is the object id of the path at that commit (`git rev-parse <commit>:<path>`), i.e. a blob.",
+    "schema_requirement_before": "None. `Requirement.Provenance` was free text with no object-type or revision identity; the only check compared a model-supplied `draft.Revision` to the stored string by equality.",
+    "could_a_sha_merely_exist": "Yes. No code path called `git cat-file -t`, so the difference between a commit, a tree and a blob was never tested. `Finding.Validate` compared `draft.Revision` to `observation.Revision`, which are both blobs, so a blob could satisfy a field a reader would take for a revision.",
+    "could_evidence_be_attributed_to_the_wrong_candidate": "Not at verdict level: every observation was written by the runtime against `e.identity.Base`/`Head`, and findings were rebound-checked against the candidate digest and the revision map. But nothing recorded which commit an observation came from, so a stored result could not demonstrate that its base-side evidence belonged to the pinned base. The provenance string is the only place a base commit could have appeared, and it did not.",
+    "could_a_blob_be_cited_with_the_wrong_source_identity": "Yes, silently. A citation carried path, blob and side, but no commit. Two commits that hold identical content at a path produce the same blob id, so the citation alone could not distinguish which revision was read."
+  },
+  "evidence": {
+    "method": "Every `preserved_contract` citation in the frozen P5 result documents was parsed and its 40-hex id was classified with `git cat-file -t` against the repositories that hold the objects.",
+    "runs_scanned": 11,
+    "citations_scanned": 9,
+    "object_kinds": { "blob": 9 },
+    "citations_naming_a_commit": 0,
+    "decisive_example": {
+      "run": "RR-omit-B",
+      "requirement": "R3",
+      "cited": "fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca",
+      "git_type": "blob",
+      "candidate_base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts"
+    },
+    "scope": "The defect is systematic, not a single bad citation: 9 of 9."
+  },
+  "impact": {
+    "verdict_level": "unaffected",
+    "why": [
+      "A requirement's status is derived from accepted findings, and a finding is bound to the candidate digest, the path, the side and the revision map by Validate and CheckApplicable. The provenance string is descriptive text written at declaration time and is never read back by any decision path.",
+      "RR-omit-B/R3 was decided from head-side findings (find-828ed8ab39cf77cfd101 and find-a3a9c3153b15b57de2fb, side=new), not from the base-side citation. The P5 misjudgement was the obligation set, which P7 classified as TASK_INTERPRETATION; that classification does not depend on this string."
+    ],
+    "metadata_level": "affected",
+    "what_was_affected": [
+      "A reader following the citation reaches a blob, not the revision, so the citation cannot be resolved to the candidate it claims to be evidence about.",
+      "The base commit was recoverable only from the result document's `candidate` block, never from the citation itself.",
+      "Any consumer that trusted the label \"base revision\" would attribute content to a revision on the strength of a content id.",
+      "An observation recorded no commit, so identical content at two commits was indistinguishable from the citation."
+    ],
+    "not_concluded": "No claim is made that any frozen P5 verdict would change. The frozen documents keep their citations verbatim."
+  },
+  "correction": {
+    "ocr_commit": "f504f018ab842dc919ae3091650d4a924dc6f84c",
+    "applies_to": "the copy of the implementation after the frozen AFTER revision; the measured comparison is untouched (see experiment-integrity.json)",
+    "changes": [
+      "Observation records the pinned commit beside the content object; the observation id covers both.",
+      "Finding records the commit beside the blob revision, so a stored record names its revision and its bytes separately.",
+      "A citation is verified against Git's objects before it is accepted (provenance_identity.go).",
+      "The rendered citation states the commit and labels the observed object as a blob."
+    ],
+    "gate": [
+      "the citation's side must resolve to the pinned commit for that side",
+      "that commit must be a commit object (`git cat-file -t`)",
+      "the path must resolve to the cited object at that commit",
+      "the cited object must be a blob",
+      "the observation id must still match its own identity payload"
+    ],
+    "error_split": {
+      "ErrSourceUnavailable": "the path has no source at the pinned revision (missing evidence)",
+      "ErrSourceMisattributed": "the citation, side, object or object type does not belong to the pinned candidate",
+      "execution_failure": "a Git read that failed is returned unclassified, so it is never reported as absent evidence"
+    },
+    "regressions": [
+      "correct base commit with matching source: accepted",
+      "correct head commit with matching source: accepted",
+      "valid Git blob id supplied as the revision: refused",
+      "candidate pinned to a blob id: refused as \"a blob, not a commit\"",
+      "candidate pinned to a tree id: refused as \"a tree, not a commit\"",
+      "valid but unrelated commit: refused",
+      "correct commit with another path's object: refused",
+      "prefix-related path (src/a.go vs src/a.go2): refused",
+      "wrong revision side: refused",
+      "pinned commit absent from the repository: refused as an execution failure",
+      "corrupt object: refused as unreadable",
+      "another run's observation: refused as not this run's evidence",
+      "quoted, spaced, single-quoted, double-spaced and non-ASCII paths: accepted exactly",
+      "legitimately deleted source: accepted at base, absent at head",
+      "stored finding rebound to the other side: stale"
+    ],
+    "regression_suite": "internal/requirementstask/provenance_identity_test.go (9 tests, 12 subtests)"
+  },
+  "historical_record": {
+    "frozen_p5_documents": "preserved verbatim; the bad citation is reported, not repaired",
+    "reason": "rewriting a measured result to match a later fix would destroy the attribution the comparison depends on",
+    "superseded_by": "this correction, published separately"
+  }
+}

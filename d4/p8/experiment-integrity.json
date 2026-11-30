@@ -1,0 +1,62 @@
+{
+  "schema": "d4.p8.experiment-integrity/v1",
+  "verified_at": "2026-11-30T17:40:00Z",
+  "path_chosen": "Option A — the original frozen BEFORE/AFTER revisions are maintained and the provenance correction is implemented separately",
+  "design": {
+    "path": "d4/p7/design.json",
+    "sha256": "079c7b53ceaee0a5d5f56fd51c25ff6addee5e1b5a3cff7803297b6e2394a563",
+    "matches_freeze_manifest": true,
+    "modified_by_p8": false
+  },
+  "before": {
+    "ocr_commit": "e9aff150b70743142d742060932d3c15460f5e01",
+    "research_commit": "a9767faa4af4179dc4abb8d1ae97460647ce73d2",
+    "is_ancestor_of_after": true,
+    "measurements": "the frozen P5 run set; unchanged and not rerun"
+  },
+  "after": {
+    "ocr_commit": "54ba6ceccd2d7ddb0068e27d9483dfddde3f8941",
+    "prompt_delta_from_before": "internal/requirementstask/prompts/requirements_intent.md, +4 lines, nothing else",
+    "prompt_file_identical_at_current_tip": true,
+    "measurements": "not executed"
+  },
+  "current_ocr_tip": {
+    "commit": "f504f018ab842dc919ae3091650d4a924dc6f84c",
+    "commits_after_the_measured_after": ["f504f018ab842dc919ae3091650d4a924dc6f84c"],
+    "part_of_the_measured_condition": false,
+    "why": "The P8 commit adds a provenance gate and the identity fields it needs. It changes no prompt text and no obligation-derivation logic, and it is not part of either frozen condition. Measured AFTER stays 54ba6ce; a future AFTER run is launched from the revision the design names, not from the branch tip."
+  },
+  "preserved": {
+    "owner_text": "unchanged; the held-back task file still carries the one sentence and no requirement list",
+    "task_digest_rule": "recomputed by d4/corpus/validate.mjs",
+    "model": "z-ai/glm-5.3, reasoning effort medium, service tier default",
+    "request_allowance": { "fixture": 16, "real": 24 },
+    "input_cap_bytes": 262144,
+    "output_cap_tokens": { "requirements": 8192, "ordinary_review": 16384 },
+    "revisions": "the same base/head pairs for every primary case",
+    "rubric": "d4/p5/oracle/expected.json and d4/p7/oracle/heldback-span-coverage.json, unchanged",
+    "budget": "USD 1.10 for at most 8 runs, unchanged"
+  },
+  "model_visible_input_check": {
+    "owner_task_file": "d4/p7/tasks/review-router-span-coverage-short.json contains the owner sentence, the candidate name and a note about what is *not* in the file; no requirement, layer, field or expected behaviour",
+    "oracle_exclusion": "the evaluator truth lives in d4/p7/oracle/ and the oracle tests are in the registry's oracle_excluded list for every case",
+    "historical_review_conclusions": "not part of any model-visible input; the P7 report and the oracle files are evaluator material",
+    "verdict": "no leak found"
+  },
+  "provider_gate": {
+    "reaudited_in_p8": false,
+    "reason": "No authorized read-only credential was present in this session: OPENROUTER_API_KEY is not in the environment (the P5/P7 launcher held it and scrubbed the child), and no account-status script exists in the workspace.",
+    "last_authoritative_reading": {
+      "at": "2026-11-29T22:20:00Z",
+      "method": "GET https://openrouter.ai/api/v1/key plus workspace budget metadata, no inference",
+      "workspace_limit_usd": 10,
+      "workspace_spend_usd": 10.031942044,
+      "workspace_remaining_usd": -0.031942044,
+      "reset_interval": null,
+      "resets_at": null
+    },
+    "treatment": "The restriction is treated as still active. No inference request was sent, no key, account, provider or endpoint was changed, and no paid batch was created.",
+    "consequence": "AFTER stays `not executed`; no model-quality improvement is claimed."
+  },
+  "stop_rule": "Any provider or budget failure stops the batch. No retry for a better outcome; an unfavourable result stays recorded."
+}
