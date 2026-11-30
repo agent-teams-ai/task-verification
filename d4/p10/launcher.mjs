@@ -43,6 +43,7 @@ const OUT_DIR = path.resolve(flag("out", path.join(HERE, "runs", ARM ?? "unset")
 const ONLY = flag("runs")?.split(",").map((v) => v.trim()).filter(Boolean) ?? null;
 const PHASE = flag("phase", "primary");
 const QUALIFICATION = has("qualification");
+const PREFLIGHT = has("preflight");
 const LIVE = has("live");
 const AUTHORIZE_LIVE = has("authorize-live");
 const CEILING_USD = Number(flag("ceiling-usd", String(design.budget.batch_ceiling_usd)));
@@ -132,6 +133,53 @@ function proxyEnv() {
   return env;
 }
 
+// One place builds the proxy command line, so --preflight reports exactly what a
+// dispatch would run and cannot drift from the code path that runs it.
+function proxyArgsFor({ entry, proxyLedger }) {
+  const proxyArgs = [
+    PROXY,
+    "--port", "0",
+    "--ledger-replay",
+    "--reserve-records",
+    "--inject-profile",
+    "--stage", entry.run,
+    "--ledger", proxyLedger,
+    "--max-requests", String(entry.requests),
+    "--max-input-tokens", String(entry.requests * design.budget.enforced_caps.request_input_tokens),
+    "--max-output-tokens", String(entry.requests * design.budget.enforced_caps.request_output_tokens),
+    "--request-input-tokens", String(design.budget.enforced_caps.request_input_tokens),
+    "--request-input-bytes", String(design.budget.enforced_caps.request_input_bytes),
+    "--request-output-tokens", String(design.budget.enforced_caps.request_output_tokens),
+    "--input-enforcement", "bytes",
+    "--model", p5.model.id,
+    "--service-tier", p5.model.serviceTier ?? "default",
+    "--effort", p5.model.reasoningEffort ?? "medium",
+    "--request-timeout-ms", "150000",
+  ];
+  let fakeSpec = null;
+  if (QUALIFICATION) {
+    const runDir = path.join(OUT_DIR, entry.run);
+    fs.mkdirSync(runDir, { recursive: true });
+    const scriptPath = path.join(runDir, "fake-script.json");
+    fs.writeFileSync(scriptPath, JSON.stringify(scriptFor(entry.kind), null, 2));
+    fakeSpec = {
+      args: [
+        "--port", "0",
+        "--scenario", "normal",
+        "--script", scriptPath,
+        "--receipts", path.join(runDir, "upstream-receipts.jsonl"),
+        "--capture", path.join(runDir, "model-requests"),
+        "--model", p5.model.id,
+      ],
+    };
+  } else {
+    // Live shape: the only upstream is the provider origin, and the insecure-upstream
+    // escape hatch is never added on this path.
+    proxyArgs.push("--upstream", (process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1").replace(/\/+$/, ""));
+  }
+  return { proxyArgs, fakeSpec };
+}
+
 function reservationFor(entry) {
   return entry.requests === 16 ? design.budget.run_reservation_usd.fixture16 : design.budget.run_reservation_usd.real24;
 }
@@ -188,51 +236,54 @@ async function execute(entry, binary) {
   const proxyLedger = path.join(runDir, "proxy-ledger.jsonl");
   const token = `p10-${entry.run.toLowerCase()}-capability`;
 
-  const proxyArgs = [
-    PROXY,
-    "--port", "0",
-    "--ledger-replay",
-    "--reserve-records",
-    "--inject-profile",
-    "--stage", entry.run,
-    "--ledger", proxyLedger,
-    "--max-requests", String(entry.requests),
-    "--max-input-tokens", String(entry.requests * design.budget.enforced_caps.request_input_tokens),
-    "--max-output-tokens", String(entry.requests * design.budget.enforced_caps.request_output_tokens),
-    "--request-input-tokens", String(design.budget.enforced_caps.request_input_tokens),
-    "--request-input-bytes", String(design.budget.enforced_caps.request_input_bytes),
-    "--request-output-tokens", String(design.budget.enforced_caps.request_output_tokens),
-    "--input-enforcement", "bytes",
-    "--model", p5.model.id,
-    "--service-tier", p5.model.serviceTier ?? "default",
-    "--effort", p5.model.reasoningEffort ?? "medium",
-    "--request-timeout-ms", "150000",
-  ];
-
-  let fake = null;
-  if (QUALIFICATION) {
-    const receipts = path.join(runDir, "upstream-receipts.jsonl");
-    const capture = path.join(runDir, "model-requests");
-    const scriptPath = path.join(runDir, "fake-script.json");
-    fs.writeFileSync(scriptPath, JSON.stringify(scriptFor(entry.kind), null, 2));
-    const fakeLog = path.join(runDir, "fake-upstream.log");
-    fake = run(process.execPath, [
-      FAKE_UPSTREAM,
-      "--port", "0",
-      "--scenario", "normal",
-      "--script", scriptPath,
-      "--receipts", receipts,
-      "--capture", capture,
-      "--model", p5.model.id,
-    ], { logPath: fakeLog, env: process.env });
-    const fakePort = await readPort(fakeLog);
-    if (fakePort === null) throw new Error(`${entry.run}: fake upstream did not bind`);
-    proxyArgs.push("--upstream", `http://127.0.0.1:${fakePort}`, "--allow-insecure-upstream");
-  } else {
-    proxyArgs.push("--upstream", (process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1").replace(/\/+$/, ""));
+  const { proxyArgs, fakeSpec } = proxyArgsFor({ entry, proxyLedger });
+  if (PREFLIGHT) {
+    // Prints the exact live dispatch shape without starting anything: the endpoint,
+    // the absence of a fake upstream, and the keys the child will and will not see.
+    const env = childEnv({ proxyUrl: "http://127.0.0.1:PORT", token });
+    const report = {
+      schema: "d4-p10.preflight/v1",
+      run: entry.run,
+      arm: ARM,
+      binary: { path: binary.path, sha256: binary.receipt.binary_sha256 },
+      mode: QUALIFICATION ? "qualification" : "live",
+      provider_upstream: proxyArgs[proxyArgs.indexOf("--upstream") + 1] ?? null,
+      allow_insecure_upstream: proxyArgs.includes("--allow-insecure-upstream"),
+      fake_upstream_configured: fakeSpec !== null,
+      proxy_command: [process.execPath, PROXY, ...proxyArgs].join(" "),
+      child_env: {
+        set: ["OCR_LLM_URL", "OCR_LLM_TOKEN", "OCR_LLM_MODEL", "OCR_LLM_PROTOCOL", "OCR_LLM_TIMEOUT", "HOME"],
+        removed: ["OPENROUTER_API_KEY", "OPENROUTER_BASE_URL", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_KEY", "OPENROUTER_API", "OCR_LLM_EXTRA_HEADERS"],
+        provider_credential_present: ["OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_KEY", "OPENROUTER_API"].some((k) => env[k] !== undefined),
+        llm_url: env.OCR_LLM_URL,
+      },
+      envelope: {
+        requests: entry.requests,
+        request_input_bytes: design.budget.enforced_caps.request_input_bytes,
+        request_output_tokens: design.budget.enforced_caps.request_output_tokens,
+        reserved_usd: reservationFor(entry),
+        ledger_replay: proxyArgs.includes("--ledger-replay"),
+        reserve_records: proxyArgs.includes("--reserve-records"),
+      },
+      task: { path: candidate.task ?? TASKS[entry.project], digest: sha256(taskPath) },
+      candidate: { base: candidate.base, head: candidate.head },
+      authorized_sources: candidate.authorized[entry.access].length,
+    };
+    log(JSON.stringify(report, null, 2));
+    return { run: entry.run, status: "preflight", report };
   }
 
-  const proxy = run(process.execPath, proxyArgs, { logPath: proxyLog, env: proxyEnv() });
+  const proxyArgsFinal = proxyArgs;
+  let fake = null;
+  if (fakeSpec !== null) {
+    const fakeLog = path.join(runDir, "fake-upstream.log");
+    fake = run(process.execPath, [FAKE_UPSTREAM, ...fakeSpec.args], { logPath: fakeLog, env: process.env });
+    const fakePort = await readPort(fakeLog);
+    if (fakePort === null) throw new Error(`${entry.run}: fake upstream did not bind`);
+    proxyArgsFinal.push("--upstream", `http://127.0.0.1:${fakePort}`, "--allow-insecure-upstream");
+  }
+
+  const proxy = run(process.execPath, proxyArgsFinal, { logPath: proxyLog, env: proxyEnv() });
   const port = await readPort(proxyLog);
   if (port === null) {
     proxy.kill("SIGTERM");
@@ -325,10 +376,11 @@ log(`arm ${ARM} binary ${path.relative(ROOT, binary.path)} ${binary.receipt.bina
 const selected = design.runs.filter((r) => r.arm === ARM && r.phase === PHASE)
   .filter((r) => (ONLY ? ONLY.includes(r.run) : true));
 
-if (!QUALIFICATION && (!LIVE || !AUTHORIZE_LIVE)) {
+// --preflight only reports the dispatch shape; it never starts a process or spends.
+if (!PREFLIGHT && !QUALIFICATION && (!LIVE || !AUTHORIZE_LIVE)) {
   throw new Error("live execution needs --live and --authorize-live; qualification runs need --qualification");
 }
-if (!QUALIFICATION && !process.env.OPENROUTER_API_KEY) {
+if (!PREFLIGHT && !QUALIFICATION && !process.env.OPENROUTER_API_KEY) {
   throw new Error("live execution needs OPENROUTER_API_KEY in the launcher environment");
 }
 
