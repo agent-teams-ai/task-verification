@@ -228,6 +228,7 @@ remains open and is stated as a limitation, not met by re-running existing ones.
 | `internal/tool` | **fails** — `TestManagedContextTools`, the pre-existing Windows newline-filename failure documented in P7; identical at `e9aff15` |
 | Corpus validator | pass |
 | P7 research tests (`d4/p7/tests/p7.test.mjs`) | 9/9 pass |
+| CI at `f504f01` | run `46473171543` (`verify`) **pass**, 3m44s |
 | Secret scan of changed files | clean |
 
 The P2b E2E cases are exit-gated on `REQUIREMENTS_FIXTURE_ROOT` + `REQUIREMENTS_FIXTURE_MANIFEST` +
