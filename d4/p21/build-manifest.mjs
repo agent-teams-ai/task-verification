@@ -77,6 +77,11 @@ const manifest = {
     pr15: "f504f018ab842dc919ae3091650d4a924dc6f84c",
   },
   binaries: { before: binary("before"), after: binary("after") },
+  proxy: {
+    path: "D:/Project/agent-teams-ai-task-verification-m2-synthetic/synthetic/tooling/openrouter-bounded-proxy.mjs",
+    sha256: sha("D:/Project/agent-teams-ai-task-verification-m2-synthetic/synthetic/tooling/openrouter-bounded-proxy.mjs"),
+    amendment: "D12-B3 Sub2API provider amendment; no OpenRouter fallback in sub2api mode",
+  },
   model: {
     requested: "openai/gpt-6.1-terra",
     expectedObserved: "gpt-6.1-terra",

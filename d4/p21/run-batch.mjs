@@ -71,8 +71,9 @@ function spawnSyncGit(repo, gitArgs) {
   return result.status;
 }
 
-const proxyPath = path.join(ROOT, "synthetic/tooling/openrouter-bounded-proxy.mjs");
+const proxyPath = manifest.proxy.path;
 if (!fs.existsSync(proxyPath)) fail("bounded proxy is missing");
+if (sha(proxyPath) !== manifest.proxy.sha256) fail("bounded proxy hash mismatch");
 
 async function waitForPort(port) {
   for (let i = 0; i < 200; i++) {

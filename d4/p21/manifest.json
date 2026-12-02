@@ -1,6 +1,6 @@
 {
   "schema": "d4-p21.manifest/v1",
-  "frozenAt": "2026-12-02T19:41:20.174Z",
+  "frozenAt": "2026-12-02T19:42:56.718Z",
   "status": "PRE_REGISTERED",
   "hypothesis": "A proportional prompt reassessment of output-artifact coverage increases source-grounded mandatory discovery through the existing append-only intent revision without proliferation or control regression.",
   "treatment": {
@@ -25,6 +25,11 @@
       "path": "D:/Project/_d4p1/p21/bin/after.exe",
       "sha256": "6e7baab09e6d6726eac330b27a9e241871623c491341db64e4631df207ad96d8"
     }
+  },
+  "proxy": {
+    "path": "D:/Project/agent-teams-ai-task-verification-m2-synthetic/synthetic/tooling/openrouter-bounded-proxy.mjs",
+    "sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698",
+    "amendment": "D12-B3 Sub2API provider amendment; no OpenRouter fallback in sub2api mode"
   },
   "model": {
     "requested": "openai/gpt-6.1-terra",
