@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-6f69442b9e42ee235f6b",
+  "candidate_id": "cand-fe8672217b13b05c6455f917",
+  "run_id": "run-050f08ba9ddc8233d9275882",
+  "requirement_id": "R2",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "revision": "5e124a83b05793c1f986f7f44a4a7505c4379287",
+  "observation_id": "obs-8ce81717332b1de5",
+  "evidence_sha256": "sha256:f80cd9f905f37a2b92d528f85eace5724cada707617e4f6b92e922926bbf1b30",
+  "start_line": 58,
+  "end_line": 67,
+  "claim": "The startup sweep was removed: the service starts a ticker-driven worker and begins serving immediately. Since Run waits for its first tick and Admit does not check expiry, an exhausted window that expired while the service was down continues returning 429 until the first sweep (30 seconds by default).",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:28:35.8177634Z"
+}

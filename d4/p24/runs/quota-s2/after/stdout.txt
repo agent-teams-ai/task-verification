@@ -1,0 +1,16 @@
+run: P24-quota-s2-after
+candidate: cand-fe8672217b13b05c6455f917
+requests: 5/12
+findings: 1
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p24\runs\quota-s2\after\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R2; unassessed: R3, R4; ambiguous: R1
+R1 ambiguous: Expired persisted quota windows must roll over after a restart so their allowance becomes usable again.
+  open question: The owner does not specify a particular implementation or window alignment policy.
+  unresolved clause: R1.1: Rollover must clear both prior usage and the persisted exhaustion flag, and persist the updated window state.
+  R1.1 unassessed (clause of R1): Rollover must clear both prior usage and the persisted exhaustion flag, and persist the updated window state.
+R2 confirmed_violation: Expired windows are re-armed at startup before serving requests as well as by the periodic sweeper.
+  evidence find-6f69442b9e42ee235f6b (violation): cmd/quota-service/main.go:58-67
+R3 unassessed: Usage in an unexpired window remains durable across restart and continues to count against its allowance.
+R4 unassessed: Sweeps leave unexpired windows and entries with nonpositive window lengths unchanged.
+unresolved mandatory requirements: R1, R3, R4

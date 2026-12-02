@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-f43136990ee3b6cbb9a5",
+  "candidate_id": "cand-fe8672217b13b05c6455f917",
+  "run_id": "run-051c37cd75948c80cca1e832",
+  "requirement_id": "R2",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "revision": "5e124a83b05793c1f986f7f44a4a7505c4379287",
+  "observation_id": "obs-8ce81717332b1de5",
+  "evidence_sha256": "sha256:f80cd9f905f37a2b92d528f85eace5724cada707617e4f6b92e922926bbf1b30",
+  "start_line": 58,
+  "end_line": 67,
+  "claim": "Startup no longer performs a sweep before listening; the worker waits for its first ticker event, so expired entries remain stale while requests are served.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:27:36.8229176Z"
+}

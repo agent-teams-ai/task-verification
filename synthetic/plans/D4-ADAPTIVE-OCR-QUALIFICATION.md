@@ -1417,3 +1417,26 @@ no cap failure); the frozen stop rule prevented P5 AFTER and all omission runs.
 The P23 correction is therefore unproven. No adoption, transfer, merge or PR #15
 status change follows. Full report:
 `docs/experiments/d4-p23-requirement-precision.md`.
+
+## P24 — corrective evaluation and stop-rule resolution (2026-12-02)
+
+**Status `D4_P24_PARTIAL — CORRECTION_INCONCLUSIVE`.** P24 froze a revised policy
+that reuses P23 P5-good BEFORE as an explicitly labelled historical matched baseline
+and permits only its corresponding fresh AFTER arm despite the known baseline false
+violation. All other safety stops remained active. The exact Sub2API model remained
+available and all dispatched calls observed `gpt-6.1-terra`.
+
+P23 AFTER removed the unsupported resolve-mode preserved-contract violation from
+the P5 correct head: no violation was admitted, though the run exhausted its
+12-request budget. The correction did not suppress the independently oracled quota
+S2 startup-sweep defect: BEFORE and AFTER both detected it, with AFTER using five
+rather than six requests. However, P5 omission BEFORE and AFTER both missed the
+actual malformed unavailable-witness defect and instead reported an equivalent
+unsupported resolve-mode concern. Target P5 obligation recall/detection is 0/1 in
+both arms. This is a limited known-control precision improvement, not a qualified
+general correction or an output-contract-discovery improvement.
+
+No independently oracled non-Review-Router real-project transfer case exists. Keep
+the P23 correction experimental; do not merge it into PR #15. Full report:
+`docs/experiments/d4-p24-corrective-evaluation.md`. PR #15 remains Ready for
+Review, open, unmerged and undeployed.

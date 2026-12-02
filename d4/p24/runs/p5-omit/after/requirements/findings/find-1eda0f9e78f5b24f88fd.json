@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-1eda0f9e78f5b24f88fd",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-616c5109e1524e8ec6ad086f",
+  "requirement_id": "R2",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+  "observation_id": "obs-8c43091933d159ec",
+  "evidence_sha256": "sha256:1ce1b9bb668aee75c4b7f0bed7cf5e4724cbe7e4d311034791fd9c3cc910eb00",
+  "start_line": 49,
+  "end_line": 56,
+  "claim": "A single unavailable history changes the mode for the entire plan to report, so in a mixed batch even independently qualified, confidently fixed threads are no longer automatically resolved despite resolve being configured. The previous planner excluded the unavailable target while retaining resolve mode for qualified targets; eligibility for resolution needs to be evaluated per target.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:32:26.2323741Z"
+}

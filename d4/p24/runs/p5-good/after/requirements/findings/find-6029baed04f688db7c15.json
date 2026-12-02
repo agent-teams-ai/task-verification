@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-6029baed04f688db7c15",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-df51c0d8516874f0e0bc1bb3",
+  "requirement_id": "R1",
+  "path": "src/review-projection/infrastructure/legacy/legacy-review-projection-policy-adapter.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "9ae2ce7e18c1f287834f0ef77e0b9b6bde9c03a6",
+  "observation_id": "obs-10e7cde6ddfe1a52",
+  "evidence_sha256": "sha256:4567dfae7734b66501f4988f7138503727c0a68f642c1df425ba8aed5c9c32e9",
+  "start_line": 718,
+  "end_line": 744,
+  "claim": "Unavailable history is admitted to semantic revalidation, and verified open targets are rendered with their title, message and location in the review summary.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T21:26:19.584556Z"
+}

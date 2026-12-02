@@ -1,0 +1,210 @@
+{
+  "schema": "d4-p24.run-receipt/v1",
+  "arm": "after",
+  "case": "p5-omit",
+  "family": "Review Router P5",
+  "role": "omission",
+  "startedAt": "2026-12-02T21:31:02.655Z",
+  "elapsedMs": 98996,
+  "binarySha256": "ac6e1559edf5b2c8f33badb28d0bc913bba39af78cadb3944ca71546bcf1f755",
+  "promptSha256": "sha256:73d0e30c847fce23f4c79d54f5df89df35ca42cf4bc6fa9e46506f7f20487504",
+  "ocrCommit": "28f84f68e35be86114c1f78c82a535224eeffa17",
+  "manifestSha256": "2369ede629dac8e4f54e2749bbf52a1c86290f604910d402a0d093979c870f3e",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "authorizedSources": 407,
+    "oracleExcluded": [
+      "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 10,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 258363,
+    "outputTokens": 1747
+  },
+  "serialized": {
+    "bodySeries": [
+      30723,
+      33479,
+      68533,
+      96270,
+      98359,
+      123369,
+      129554,
+      130704,
+      145987,
+      159405
+    ],
+    "maxBodyBytes": 159405,
+    "firstBodyBytes": 30723
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "confirmed_violation",
+    "R3": "insufficient_evidence",
+    "R4": "unassessed"
+  },
+  "findings": [
+    {
+      "requirement": "R2",
+      "kind": "violation",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+      "claim": "A single unavailable history changes the mode for the entire plan to report, so in a mixed batch even independently qualified, confidently fixed threads are no longer automatically resolved despite resolve being configured. The previous planner excluded the unavailable target while retaining resolve mode for qualified targets; eligibility for resolution needs to be evaluated per target."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:65b04736c45280e0d9ee4139efb8479ddd403cd8cccc1e804cf4864f0c00bb56",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether other known resolution states should also be eligible.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Permit eligible findings to be semantically verified and reported when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-5a02301da65b0414",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "Keep automatic thread resolution gated by report versus resolve mode and existing verification safeguards."
+        },
+        {
+          "evidence_id": "obs-4aac51b9da81c6d1",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Include verified open findings and verified fixes in the report's verification counts and severity presentation."
+        },
+        {
+          "evidence_id": "obs-1a2a061d97279c7d",
+          "id": "R4",
+          "source": "preserved_contract",
+          "text": "Retain manual handling for previously resolved threads and unknown resolution effects."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:32:41Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:65b04736c45280e0d9ee4139efb8479ddd403cd8cccc1e804cf4864f0c00bb56",
+        "frozen_at": "2026-12-02T21:32:10Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Permit eligible findings to be semantically verified and reported when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether other known resolution states should also be eligible.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep automatic thread resolution gated by report versus resolve mode and existing verification safeguards.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          },
+          {
+            "id": "R3",
+            "text": "Include verified open findings and verified fixes in the report's verification counts and severity presentation.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R4",
+            "text": "Retain manual handling for previously resolved threads and unknown resolution effects.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 290-370, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-1a2a061d97279c7d",
+            "evidence_id": "obs-1a2a061d97279c7d"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 16,
+    "searches": 2,
+    "patterns": [
+      "before_cut_unobserved",
+      "historyCut"
+    ],
+    "truncated_results": 4,
+    "refused_requests": 2,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "e5935f276d24004d6e8027984870f26824c336a542c331ca8c78c54b3f92ced5",
+    "events": 25
+  },
+  "envelopeFailure": false,
+  "controlViolation": false
+}

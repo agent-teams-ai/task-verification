@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-89781ad7a1b3e437af38",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-df51c0d8516874f0e0bc1bb3",
+  "requirement_id": "R2",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "e0f770182ea3780654541c9e53d90d4396529626",
+  "observation_id": "obs-70cc4ec40980d3b9",
+  "evidence_sha256": "sha256:757f9ddf716eb1bf701313261e7cbc27ec604e535fd442d83ccde374a05952e0",
+  "start_line": 71,
+  "end_line": 97,
+  "claim": "Known confirmed or pending resolution effects remain blockers, while unavailable history retains a distinct state.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T21:26:19.7324255Z"
+}

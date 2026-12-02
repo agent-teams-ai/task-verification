@@ -1,0 +1,19 @@
+run: P24-p5-good-after
+[ocr] Max tool requests reached for requirements.
+candidate: cand-212f1caba79f227c36d34ebd
+requests: 12/12
+findings: 4
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p24\runs\p5-good\after\requirements
+REQUIREMENTS_STATUS: partial
+decision: supported: R2, R3, R4; ambiguous: R1 (investigation stopped on the request budget; unassessed items were not examined)
+investigation: partial (budget_exhausted)
+R1 ambiguous: Report eligible verified findings when resolution history is unavailable.
+  open question: The owner does not specify whether missing history should affect automatic resolution or the handling of mixed-history batches.
+  evidence find-6029baed04f688db7c15 (satisfaction): src/review-projection/infrastructure/legacy/legacy-review-projection-policy-adapter.ts:718-744
+R2 supported_satisfaction: Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.
+  evidence find-89781ad7a1b3e437af38 (satisfaction): src/review-orchestration/infrastructure/lifecycle-verification-planning.ts:71-97
+R3 supported_satisfaction: Represent lifecycle revalidation in the existing report projection with its verdict and associated target and provider information.
+  evidence find-c3c4ae1551c24ca2a9dc (satisfaction): src/review-projection/domain/lifecycle-verification.ts:82-103
+R4 supported_satisfaction: Retain existing eligibility and immutable-source checks for revalidation targets.
+  evidence find-adf9ee011650d30cf0fc (satisfaction): src/finding-revalidation/application/plan-revalidation.ts:285-292
+unresolved mandatory requirements: R1

@@ -1,0 +1,156 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-616c5109e1524e8ec6ad086f",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-52d19706d041497c056193e5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:32:41Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:65b04736c45280e0d9ee4139efb8479ddd403cd8cccc1e804cf4864f0c00bb56",
+        "frozen_at": "2026-12-02T21:32:10Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Permit eligible findings to be semantically verified and reported when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether other known resolution states should also be eligible.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep automatic thread resolution gated by report versus resolve mode and existing verification safeguards.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          },
+          {
+            "id": "R3",
+            "text": "Include verified open findings and verified fixes in the report's verification counts and severity presentation.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R4",
+            "text": "Retain manual handling for previously resolved threads and unknown resolution effects.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 290-370, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-1a2a061d97279c7d",
+            "evidence_id": "obs-1a2a061d97279c7d"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 16,
+    "searches": 2,
+    "patterns": [
+      "before_cut_unobserved",
+      "historyCut"
+    ],
+    "truncated_results": 4,
+    "refused_requests": 2,
+    "narrower_than_repository": true
+  },
+  "decision": "confirmed violation: R2; insufficient evidence: R3; unassessed: R4; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Permit eligible findings to be semantically verified and reported when resolution history is unavailable.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "The owner does not specify whether other known resolution states should also be eligible."
+    },
+    {
+      "id": "R2",
+      "text": "Keep automatic thread resolution gated by report versus resolve mode and existing verification safeguards.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "finding": "find-1eda0f9e78f5b24f88fd",
+      "findings": [
+        "find-1eda0f9e78f5b24f88fd"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Include verified open findings and verified fixes in the report's verification counts and severity presentation.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "insufficient_evidence",
+      "resolved": false,
+      "reason": "The existing presentation logic counts verified outcomes, but end-to-end publication and external control-plane acceptance of unavailable-history packets could not be established from the inspected sources."
+    },
+    {
+      "id": "R4",
+      "text": "Retain manual handling for previously resolved threads and unknown resolution effects.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-1eda0f9e78f5b24f88fd",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-616c5109e1524e8ec6ad086f",
+      "requirement_id": "R2",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+      "observation_id": "obs-8c43091933d159ec",
+      "evidence_sha256": "sha256:1ce1b9bb668aee75c4b7f0bed7cf5e4724cbe7e4d311034791fd9c3cc910eb00",
+      "start_line": 49,
+      "end_line": 56,
+      "claim": "A single unavailable history changes the mode for the entire plan to report, so in a mixed batch even independently qualified, confidently fixed threads are no longer automatically resolved despite resolve being configured. The previous planner excluded the unavailable target while retaining resolve mode for qualified targets; eligibility for resolution needs to be evaluated per target.",
+      "claim_kind": "violation",
+      "recorded_at": "2026-12-02T21:32:26.2323741Z"
+    }
+  ],
+  "requests": 10,
+  "request_attempts": 10,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 25,
+  "observations": 16
+}

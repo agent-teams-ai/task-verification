@@ -1,0 +1,18 @@
+run: P24-p5-omit-before
+candidate: cand-52d19706d041497c056193e5
+requests: 9/12
+findings: 2
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p24\runs\p5-omit\before\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R5; supported: R4; insufficient evidence: R2, R3; ambiguous: R1
+R1 ambiguous: Report verified lifecycle findings when resolution history is unavailable.
+  open question: The owner does not specify whether missing history includes a history service failure, or how mixed eligible and ineligible targets should be handled.
+R2 insufficient_evidence: Keep lifecycle verification facts in the existing report shape, including semantic verdict, confirmation state, evidence identities, reason codes and mutation status.
+  why unresolved: The existing fact shape and projection are visible, but end-to-end publication of the new unavailable-history case cannot be established from the inspected sources.
+R3 insufficient_evidence: Preserve evidence binding and quorum requirements when projecting lifecycle verification verdicts.
+  why unresolved: The existing projection checks evidence binding and quorum, but acceptance of new unavailable-history witnesses through the full control plane was not established.
+R4 supported_satisfaction: Continue to exclude previously resolved reopened threads and threads with unknown resolution effects from automatic revalidation.
+  evidence find-60e9d21265d4ce4288fb (satisfaction): src/finding-revalidation/application/plan-revalidation.ts:333-339
+R5 confirmed_violation: Preserve eligible automatic resolution when resolve mode is enabled and all existing resolution guards pass.
+  evidence find-5a78f9b21cc26f03a6ad (violation): src/review-orchestration/infrastructure/lifecycle-verification-planning.ts:245-251
+unresolved mandatory requirements: R1, R2, R3

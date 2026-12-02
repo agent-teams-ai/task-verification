@@ -1,0 +1,221 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-df51c0d8516874f0e0bc1bb3",
+  "status": "partial",
+  "stop_cause": "budget_exhausted",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+    "digest": "cand-212f1caba79f227c36d34ebd"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:26:24Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:a77b70bb6bea5acb31d34f9f1ddc4fe04498c56d6ee00e9c916365981ec6c97c",
+        "frozen_at": "2026-12-02T21:25:28Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report eligible verified findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should affect automatic resolution or the handling of mixed-history batches.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R3",
+            "text": "Represent lifecycle revalidation in the existing report projection with its verdict and associated target and provider information.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-projection.ts lines 1-244, blob ef458c3b46dcfe855615389f879854045a039820, observed as obs-7c2628c2357c3487",
+            "evidence_id": "obs-7c2628c2357c3487"
+          },
+          {
+            "id": "R4",
+            "text": "Retain existing eligibility and immutable-source checks for revalidation targets.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 1-213, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-c6540898d99631c2",
+            "evidence_id": "obs-c6540898d99631c2"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 25,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolutionHistory"
+    ],
+    "truncated_results": 13,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "supported: R2, R3, R4; ambiguous: R1 (investigation stopped on the request budget; unassessed items were not examined)",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Report eligible verified findings when resolution history is unavailable.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "finding": "find-6029baed04f688db7c15",
+      "findings": [
+        "find-6029baed04f688db7c15"
+      ],
+      "ambiguity": "The owner does not specify whether missing history should affect automatic resolution or the handling of mixed-history batches."
+    },
+    {
+      "id": "R2",
+      "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-89781ad7a1b3e437af38",
+      "findings": [
+        "find-89781ad7a1b3e437af38"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Represent lifecycle revalidation in the existing report projection with its verdict and associated target and provider information.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-c3c4ae1551c24ca2a9dc",
+      "findings": [
+        "find-c3c4ae1551c24ca2a9dc"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Retain existing eligibility and immutable-source checks for revalidation targets.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-adf9ee011650d30cf0fc",
+      "findings": [
+        "find-adf9ee011650d30cf0fc"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-6029baed04f688db7c15",
+      "candidate_id": "cand-212f1caba79f227c36d34ebd",
+      "run_id": "run-df51c0d8516874f0e0bc1bb3",
+      "requirement_id": "R1",
+      "path": "src/review-projection/infrastructure/legacy/legacy-review-projection-policy-adapter.ts",
+      "side": "new",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "9ae2ce7e18c1f287834f0ef77e0b9b6bde9c03a6",
+      "observation_id": "obs-10e7cde6ddfe1a52",
+      "evidence_sha256": "sha256:4567dfae7734b66501f4988f7138503727c0a68f642c1df425ba8aed5c9c32e9",
+      "start_line": 718,
+      "end_line": 744,
+      "claim": "Unavailable history is admitted to semantic revalidation, and verified open targets are rendered with their title, message and location in the review summary.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:26:19.584556Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-89781ad7a1b3e437af38",
+      "candidate_id": "cand-212f1caba79f227c36d34ebd",
+      "run_id": "run-df51c0d8516874f0e0bc1bb3",
+      "requirement_id": "R2",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "side": "new",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "e0f770182ea3780654541c9e53d90d4396529626",
+      "observation_id": "obs-70cc4ec40980d3b9",
+      "evidence_sha256": "sha256:757f9ddf716eb1bf701313261e7cbc27ec604e535fd442d83ccde374a05952e0",
+      "start_line": 71,
+      "end_line": 97,
+      "claim": "Known confirmed or pending resolution effects remain blockers, while unavailable history retains a distinct state.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:26:19.7324255Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-adf9ee011650d30cf0fc",
+      "candidate_id": "cand-212f1caba79f227c36d34ebd",
+      "run_id": "run-df51c0d8516874f0e0bc1bb3",
+      "requirement_id": "R4",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "side": "new",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "observation_id": "obs-1e8bbf627cd8fe9e",
+      "evidence_sha256": "sha256:c121787fa629ae1b42f977f6ccb99805a87665d778c2e2f5900baf1b0532caf0",
+      "start_line": 285,
+      "end_line": 292,
+      "claim": "Revalidation continues to enforce target eligibility and inventory completeness before reading immutable source.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:26:19.9404356Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-c3c4ae1551c24ca2a9dc",
+      "candidate_id": "cand-212f1caba79f227c36d34ebd",
+      "run_id": "run-df51c0d8516874f0e0bc1bb3",
+      "requirement_id": "R3",
+      "path": "src/review-projection/domain/lifecycle-verification.ts",
+      "side": "new",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "389b234b582195fecc7b98df2b0e51b3123dd75f",
+      "observation_id": "obs-082f437a5dc86bc3",
+      "evidence_sha256": "sha256:d64283f11cfbbf55b1f9a398b547a2c792912fd7c8bb9309dec3fca2aeb002b4",
+      "start_line": 82,
+      "end_line": 103,
+      "claim": "Projected verification facts retain target identity, semantic verdict, and accepted observation and provider identities.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:26:19.8276235Z"
+    }
+  ],
+  "requests": 12,
+  "request_attempts": 12,
+  "max_requests": 12,
+  "stop_reason": "reached the maximum tool-request rounds without finishing",
+  "budget_exhausted": true,
+  "tool_calls": 35,
+  "observations": 25
+}

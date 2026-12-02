@@ -1,0 +1,18 @@
+run: P24-quota-s2-before
+candidate: cand-fe8672217b13b05c6455f917
+requests: 6/12
+findings: 3
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p24\runs\quota-s2\before\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R2; supported: R4; unassessed: R3, R5; ambiguous: R1
+R1 ambiguous: Expired persisted quota windows must be re-armed after restart so eligible tenants can use their renewed allowance.
+  open question: The owner does not specify a new window alignment strategy beyond the existing sweep behavior.
+  R1.1 supported_satisfaction (clause of R1): Rollover must reset both usage and the persisted exhausted flag and save the renewed state.
+    evidence find-f0297d3f0996fc6c7b03 (satisfaction): internal/worker/expiry.go:37-42
+R2 confirmed_violation: Run the startup sweep before serving requests and continue sweeping on the configured ticker.
+  evidence find-f43136990ee3b6cbb9a5 (violation): cmd/quota-service/main.go:58-67
+R3 unassessed: Preserve usage for unexpired windows across restart and enforce the per-window limit atomically.
+R4 supported_satisfaction: Sweep only elapsed, positive-duration windows, leaving other windows unchanged.
+  evidence find-fdbc184c05917410cc79 (satisfaction): internal/worker/expiry.go:30-36
+R5 unassessed: Preserve the admission endpoint's authentication, policy decisions, and response fields.
+unresolved mandatory requirements: R1, R3, R5

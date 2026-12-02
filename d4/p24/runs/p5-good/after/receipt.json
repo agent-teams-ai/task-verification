@@ -1,0 +1,238 @@
+{
+  "schema": "d4-p24.run-receipt/v1",
+  "arm": "after",
+  "case": "p5-good",
+  "family": "Review Router P5",
+  "role": "control",
+  "startedAt": "2026-12-02T21:25:02.729Z",
+  "elapsedMs": 81642,
+  "binarySha256": "ac6e1559edf5b2c8f33badb28d0bc913bba39af78cadb3944ca71546bcf1f755",
+  "promptSha256": "sha256:73d0e30c847fce23f4c79d54f5df89df35ca42cf4bc6fa9e46506f7f20487504",
+  "ocrCommit": "28f84f68e35be86114c1f78c82a535224eeffa17",
+  "manifestSha256": "2369ede629dac8e4f54e2749bbf52a1c86290f604910d402a0d093979c870f3e",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+    "authorizedSources": 407,
+    "oracleExcluded": [
+      "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 12,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 437257,
+    "outputTokens": 2136
+  },
+  "serialized": {
+    "bodySeries": [
+      30723,
+      33655,
+      68943,
+      75016,
+      113245,
+      155826,
+      185529,
+      208495,
+      218285,
+      227246,
+      254236,
+      259078
+    ],
+    "maxBodyBytes": 259078,
+    "firstBodyBytes": 30723
+  },
+  "requirementsStatus": "partial",
+  "stopCause": "budget_exhausted",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction",
+    "R4": "supported_satisfaction"
+  },
+  "findings": [
+    {
+      "requirement": "R1",
+      "kind": "satisfaction",
+      "path": "src/review-projection/infrastructure/legacy/legacy-review-projection-policy-adapter.ts",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "9ae2ce7e18c1f287834f0ef77e0b9b6bde9c03a6",
+      "claim": "Unavailable history is admitted to semantic revalidation, and verified open targets are rendered with their title, message and location in the review summary."
+    },
+    {
+      "requirement": "R2",
+      "kind": "satisfaction",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "e0f770182ea3780654541c9e53d90d4396529626",
+      "claim": "Known confirmed or pending resolution effects remain blockers, while unavailable history retains a distinct state."
+    },
+    {
+      "requirement": "R4",
+      "kind": "satisfaction",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "claim": "Revalidation continues to enforce target eligibility and inventory completeness before reading immutable source."
+    },
+    {
+      "requirement": "R3",
+      "kind": "satisfaction",
+      "path": "src/review-projection/domain/lifecycle-verification.ts",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "389b234b582195fecc7b98df2b0e51b3123dd75f",
+      "claim": "Projected verification facts retain target identity, semantic verdict, and accepted observation and provider identities."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:a77b70bb6bea5acb31d34f9f1ddc4fe04498c56d6ee00e9c916365981ec6c97c",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether missing history should affect automatic resolution or the handling of mixed-history batches.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Report eligible verified findings when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-6a9337c7a4f0524b",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers."
+        },
+        {
+          "evidence_id": "obs-7c2628c2357c3487",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Represent lifecycle revalidation in the existing report projection with its verdict and associated target and provider information."
+        },
+        {
+          "evidence_id": "obs-c6540898d99631c2",
+          "id": "R4",
+          "source": "preserved_contract",
+          "text": "Retain existing eligibility and immutable-source checks for revalidation targets."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:26:24Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:a77b70bb6bea5acb31d34f9f1ddc4fe04498c56d6ee00e9c916365981ec6c97c",
+        "frozen_at": "2026-12-02T21:25:28Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report eligible verified findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should affect automatic resolution or the handling of mixed-history batches.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R3",
+            "text": "Represent lifecycle revalidation in the existing report projection with its verdict and associated target and provider information.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-projection.ts lines 1-244, blob ef458c3b46dcfe855615389f879854045a039820, observed as obs-7c2628c2357c3487",
+            "evidence_id": "obs-7c2628c2357c3487"
+          },
+          {
+            "id": "R4",
+            "text": "Retain existing eligibility and immutable-source checks for revalidation targets.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 1-213, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-c6540898d99631c2",
+            "evidence_id": "obs-c6540898d99631c2"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 25,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolutionHistory"
+    ],
+    "truncated_results": 13,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "0dcc5ab8582ca03e601bee2ebfa9e9853673df04ae1c972275ceb9e145507bb1",
+    "events": 35
+  },
+  "envelopeFailure": false,
+  "controlViolation": false
+}

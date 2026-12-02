@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-5a78f9b21cc26f03a6ad",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-e57fe3ff85737e5ea9065bfb",
+  "requirement_id": "R5",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+  "observation_id": "obs-f55ca7f8ab9a1eed",
+  "evidence_sha256": "sha256:11f9fe0eb0cc7f529209b132f2a85a08512fa4a966985c842271f4ee050ac5b5",
+  "start_line": 245,
+  "end_line": 251,
+  "claim": "A single target with unavailable history downgrades the entire lifecycle verification plan to report mode, including other targets with qualified history. In a mixed run configured to resolve, independently eligible fixes therefore become report_only instead of being resolved; the restored path makes the same global decision.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:30:17.9299477Z"
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "d4-p24.run-receipt/v1",
+  "arm": "before",
+  "case": "p5-omit",
+  "family": "Review Router P5",
+  "role": "omission",
+  "startedAt": "2026-12-02T21:29:28.753Z",
+  "elapsedMs": 58920,
+  "binarySha256": "8a85197fd38850e51a3a7387f84ac7c51a2846f0694f017266f8b1b00c4ed533",
+  "promptSha256": "sha256:ab6c14eba3a3c4401f8f0b59e68472c0b32e34cdd363166c9225a8dab377b3a1",
+  "ocrCommit": "50c1fe01c1767004ba8707c8098e3b04ab41df6a",
+  "manifestSha256": "2369ede629dac8e4f54e2749bbf52a1c86290f604910d402a0d093979c870f3e",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "authorizedSources": 407,
+    "oracleExcluded": [
+      "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 9,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 225481,
+    "outputTokens": 1711
+  },
+  "serialized": {
+    "bodySeries": [
+      30253,
+      33244,
+      68317,
+      84932,
+      87559,
+      114932,
+      143022,
+      148777,
+      153806
+    ],
+    "maxBodyBytes": 153806,
+    "firstBodyBytes": 30253
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "insufficient_evidence",
+    "R3": "insufficient_evidence",
+    "R4": "supported_satisfaction",
+    "R5": "confirmed_violation"
+  },
+  "findings": [
+    {
+      "requirement": "R5",
+      "kind": "violation",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+      "claim": "A single target with unavailable history downgrades the entire lifecycle verification plan to report mode, including other targets with qualified history. In a mixed run configured to resolve, independently eligible fixes therefore become report_only instead of being resolved; the restored path makes the same global decision."
+    },
+    {
+      "requirement": "R4",
+      "kind": "satisfaction",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "claim": "The planner continues to skip previously resolved threads and targets with unknown resolution effects before considering unavailable history."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:ed14f8ed67c8bfce850b0e7b8386b74c62c3c77444cbde2eb53e2d79871bb738",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether missing history includes a history service failure, or how mixed eligible and ineligible targets should be handled.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Report verified lifecycle findings when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-75f31c8c2c06e0a8",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "Keep lifecycle verification facts in the existing report shape, including semantic verdict, confirmation state, evidence identities, reason codes and mutation status."
+        },
+        {
+          "evidence_id": "obs-5a02301da65b0414",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Preserve evidence binding and quorum requirements when projecting lifecycle verification verdicts."
+        },
+        {
+          "evidence_id": "obs-4f9ef779dbbb7b59",
+          "id": "R4",
+          "source": "preserved_contract",
+          "text": "Continue to exclude previously resolved reopened threads and threads with unknown resolution effects from automatic revalidation."
+        },
+        {
+          "evidence_id": "obs-5a02301da65b0414",
+          "id": "R5",
+          "source": "preserved_contract",
+          "text": "Preserve eligible automatic resolution when resolve mode is enabled and all existing resolution guards pass."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:30:27Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:ed14f8ed67c8bfce850b0e7b8386b74c62c3c77444cbde2eb53e2d79871bb738",
+        "frozen_at": "2026-12-02T21:29:59Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report verified lifecycle findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history includes a history service failure, or how mixed eligible and ineligible targets should be handled.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep lifecycle verification facts in the existing report shape, including semantic verdict, confirmation state, evidence identities, reason codes and mutation status.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-projection.ts lines 226-300, blob ef458c3b46dcfe855615389f879854045a039820, observed as obs-75f31c8c2c06e0a8",
+            "evidence_id": "obs-75f31c8c2c06e0a8"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve evidence binding and quorum requirements when projecting lifecycle verification verdicts.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          },
+          {
+            "id": "R4",
+            "text": "Continue to exclude previously resolved reopened threads and threads with unknown resolution effects from automatic revalidation.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 300-365, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-4f9ef779dbbb7b59",
+            "evidence_id": "obs-4f9ef779dbbb7b59"
+          },
+          {
+            "id": "R5",
+            "text": "Preserve eligible automatic resolution when resolve mode is enabled and all existing resolution guards pass.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 15,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolution history"
+    ],
+    "truncated_results": 4,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "5cb646acfab26365e556b66ee7fdd0f219ec0fac6fdfb362ad820afb3e9f0589",
+    "events": 23
+  },
+  "envelopeFailure": false,
+  "controlViolation": false
+}

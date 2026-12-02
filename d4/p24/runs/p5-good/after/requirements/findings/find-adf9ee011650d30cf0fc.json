@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-adf9ee011650d30cf0fc",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-df51c0d8516874f0e0bc1bb3",
+  "requirement_id": "R4",
+  "path": "src/finding-revalidation/application/plan-revalidation.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+  "observation_id": "obs-1e8bbf627cd8fe9e",
+  "evidence_sha256": "sha256:c121787fa629ae1b42f977f6ccb99805a87665d778c2e2f5900baf1b0532caf0",
+  "start_line": 285,
+  "end_line": 292,
+  "claim": "Revalidation continues to enforce target eligibility and inventory completeness before reading immutable source.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T21:26:19.9404356Z"
+}

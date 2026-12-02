@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-c3c4ae1551c24ca2a9dc",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-df51c0d8516874f0e0bc1bb3",
+  "requirement_id": "R3",
+  "path": "src/review-projection/domain/lifecycle-verification.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "389b234b582195fecc7b98df2b0e51b3123dd75f",
+  "observation_id": "obs-082f437a5dc86bc3",
+  "evidence_sha256": "sha256:d64283f11cfbbf55b1f9a398b547a2c792912fd7c8bb9309dec3fca2aeb002b4",
+  "start_line": 82,
+  "end_line": 103,
+  "claim": "Projected verification facts retain target identity, semantic verdict, and accepted observation and provider identities.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T21:26:19.8276235Z"
+}
