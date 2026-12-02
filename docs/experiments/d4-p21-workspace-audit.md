@@ -53,8 +53,8 @@ The machine-readable record is `d4/p21/workspace-inventory.json`.
 
 - There is **one canonical** OCR implementation clone and **one canonical**
   research clone. The other OCR/research directories are registered linked
-  worktrees of those two common Git directories. The P5/7 case clone, the five
-  fixture clones and `review-router` are separate case/oracle repositories.
+  worktrees of those two common Git directories. The P5/7 case clone, the four
+  quota fixture clones and `review-router` are separate case/oracle repositories.
 - One temporary **duplicate full clone** exists at `_d4p1/p21/test-clone`; it was
   created solely for the clean qualification suite and is not a second canonical
   checkout.
@@ -62,8 +62,8 @@ The machine-readable record is `d4/p21/workspace-inventory.json`.
 - Every tracked branch is level with its remote ref. Both P21 branches were
   published before this snapshot; later report-only commits do not change the
   workspace layout. The temporary clone tracks the OCR P21 branch.
-- There are **four** quota fixture clones (S1, S2, S3, S7), not five; they are
-  separately listed below.
+- There are **four** quota fixture clones (S1, S2, S3, S7), separately listed
+  below.
 - `.serena/` is local tool state and is untracked, not repository content.
 - The synthetic worktree's modified `native/control/ledger.jsonl` is appended
   non-inference `/health` and auth path refusals, unrelated to P21. It is preserved.

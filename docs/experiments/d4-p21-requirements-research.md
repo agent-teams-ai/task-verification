@@ -207,7 +207,8 @@ the raw blocked attempt is retained under
 
 | Item | Result |
 |---|---|
-| Endpoint | `http://127.0.0.1:8080/v1` |
+| Gateway upstream | `http://127.0.0.1:8080/v1` |
+| CLI proxy endpoint (frozen command) | `http://127.0.0.1:60667/v1` |
 | Container | `sub2api`, healthy |
 | Models endpoint | HTTP 200, 25 models, `gpt-6.1-terra` listed |
 | Gateway responses request | HTTP 503 |
