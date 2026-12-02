@@ -1524,3 +1524,17 @@ oracle receipts, source scope and oracle exclusion are not established. No new c
 OCR change, treatment, inference or transfer claim; corpus remains seven qualified.
 Report `docs/experiments/d4-p29-deeptutor-qualification.md`. PR #15 stays open,
 Ready for Review, unmerged and undeployed.
+
+## P30 — DeepTutor authority gate and bounded pivot (2026-12-02)
+
+**Status `D4_P30_PARTIAL — NO_QUALIFIABLE_INDEPENDENT_FAMILY`.** The final
+#2538 narrow authority check did not establish an independently accepted pre-fix
+TypeScript progress-pause contract; the historical parser probe remains behavioral
+observation, not an acceptance oracle. Three alternatives were screened. The
+strongest lead is DeepTutor issue #2330 / merged PR #2357: an authentic updater
+bug and independently reported synthetic probe, with a 1.7.x-only fix boundary.
+No independent reproduction, oracle freeze, authorized scope or qualified pair was
+completed; no case is added, and all four real-project cases remain Review Router.
+No OCR change or model call. Report
+`docs/experiments/d4-p30-authority-gate-and-candidate-pivot.md`. PR #15 remains
+Ready for Review, open, unmerged and undeployed.
