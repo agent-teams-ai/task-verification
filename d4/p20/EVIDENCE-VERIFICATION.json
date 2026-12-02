@@ -1,0 +1,37 @@
+{
+  "schema": "d4-p20.evidence-verification/v1",
+  "verified_at": "2026-12-02T19:35:00Z",
+  "source": "D:/Project/_d4p1/tv/d4/p20",
+  "freeze_check": {
+    "supplied": "all 10 listed files verified by sha256sum -c",
+    "owner_only": "all 10 listed files verified by sha256sum -c"
+  },
+  "artifact_identity": {
+    "supplied": {
+      "receipt_sha256": "da586aa29856423ca3ae103caf324968d043e0790378e2ed3f0a0c1585c6ae6c",
+      "result_sha256": "0afe519f64ded3e8c6a8acce2fe84a7b6e695c44d9dde2ac84709a4a65206548",
+      "receipt_result_sha256_field": "0afe519f64ded3e8c6a8acce2fe84a7b6e695c44d9dde2ac84709a4a65206548",
+      "byte_identical": false
+    },
+    "owner_only": {
+      "receipt_sha256": "706b06aaaf89b0c1fb0e8b940db75f9ff464d8bfec9f5c3fb6d9ee77f15ada76",
+      "result_sha256": "968affd57cfed95923e9ba755303012bdd550c85535478bbc1b1f84e643fc7c9",
+      "receipt_result_sha256_field": "968affd57cfed95923e9ba755303012bdd550c85535478bbc1b1f84e643fc7c9",
+      "byte_identical": false
+    },
+    "disposition": "No artifact-identity defect. The equal value is the receipt's resultSha256 field, which correctly names requirements/result.json; the receipt bytes themselves hash differently. The supplied diagnostic receipt and result are not the same artifact."
+  },
+  "private_trace_policy": {
+    "committed": false,
+    "reason": "traces embed model-visible source and are ignored by d4/**/private-tool-trace.jsonl",
+    "retained_hashes_only": true
+  },
+  "new_finding": {
+    "id": "P20-F1",
+    "severity": "provenance_gap",
+    "statement": "The owner-only result.json has an empty intent record (sha256 null, requirements []) even though the private trace contains two accepted declare_intent revisions, v1 sha256 9b22e054... and v2 sha256 e6d65846....",
+    "impact": "A failed run's published result does not retain the interpretation it actually froze; intent must be read from the private trace, which is not public. This is a result-serialization gap, not evidence that the model failed to declare intent.",
+    "not_fixed_in_p20": true,
+    "p21_handling": "read intent revisions from the trace; do not treat the empty result intent as evidence of no intent"
+  }
+}

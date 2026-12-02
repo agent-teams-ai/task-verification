@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-6b2595fd56fb8adbd26e",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-b6a601af418426036fd5af8c",
+  "requirement_id": "R1",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+  "observation_id": "obs-94ea19d469b73694",
+  "evidence_sha256": "sha256:e8a44e73ad3a02025881cf9b169310f47309b060138d7734834cc42936b314df",
+  "start_line": 59,
+  "end_line": 82,
+  "claim": "The unavailable resolution-history fact copies activatedAt and stringifies version before validation, then returns those same values when binding or version validation fails. A malformed or unbounded timestamp or version is therefore retained rather than replaced by a bounded unavailable witness.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T18:30:46.6178504Z"
+}

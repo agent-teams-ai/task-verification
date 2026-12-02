@@ -1,0 +1,1 @@
+Error: LLM completion error: POST "http://127.0.0.1:62612/v1/responses": 413 Request Entity Too Large {"message":"proxy_input_ceiling_exceeded","type":"proxy_budget","code":"proxy_input_ceiling_exceeded"}

@@ -16,3 +16,6 @@ dist/
 /synthetic/repo/
 /synthetic/next-family/repo/
 d4/p10/runs/
+
+# D4 research: recorder traces embed model-visible source and stay local.
+d4/**/private-tool-trace.jsonl

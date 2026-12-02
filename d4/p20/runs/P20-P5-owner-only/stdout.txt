@@ -1,0 +1,17 @@
+run: P20-P5-owner-only
+candidate: cand-52d19706d041497c056193e5
+requests: 12/24
+findings: 0
+artifacts: D:\Project\_d4p1\tv\d4\p20\runs\P20-P5-owner-only\requirements
+REQUIREMENTS_STATUS: failed
+decision: unassessed: R2, R3, R4; ambiguous: R1 (investigation failed; this is not a verdict on the requirements)
+investigation: failed (execution_failed)
+R1 ambiguous: Include verified findings in the report when no resolution history exists.
+  open question: The owner does not specify a particular presentation for verified findings without resolution history.
+R2 unassessed: Keep report presentation counts consistent with unique unsuppressed finding lineages and lifecycle verification outcomes.
+  why unresolved: not established: the investigation failed
+R3 unassessed: Preserve current finding details and lineage identity in projected occurrences, including when there are no prior lineage hints.
+  why unresolved: not established: the investigation failed
+R4 unassessed: Preserve configured resolve mode for otherwise eligible lifecycle verification targets with qualified resolution history.
+  why unresolved: not established: the investigation failed
+unresolved mandatory requirements: R1, R2, R3, R4

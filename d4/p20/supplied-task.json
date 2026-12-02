@@ -1,0 +1,13 @@
+{
+  "id": "d4-p20-p5-supplied-output-contract",
+  "owner_text": "Report verified findings even when there is no resolution history.",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "When reporting a resolution-history fact, malformed or unavailable required history values must be represented by a bounded unavailable witness rather than raw invalid values.",
+      "kind": "mandatory",
+      "source": "evaluator_supplied",
+      "provenance": "D4-P20 supplied-requirement diagnostic; evaluator-only diagnostic input, not owner-only discovery"
+    }
+  ]
+}

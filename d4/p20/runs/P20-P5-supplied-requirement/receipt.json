@@ -1,0 +1,64 @@
+{
+  "schema": "d4-p20.p5-diagnostic-receipt/v1",
+  "run": "P20-P5-supplied-requirement",
+  "mode": "supplied",
+  "startedAt": "2026-12-02T18:30:27.956Z",
+  "elapsedMs": 21602,
+  "binarySha256": "0e6bd6d464863bab10e147cc325e188b8e9672a85d3caa5a769d20df9ff8bd72",
+  "task": {
+    "path": "d4/p20/supplied-task.json",
+    "sha256": "01356b82770460d4a4295577391259026725d9249c5bafa9bb91f8e2e210ae79"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "authorizedSources": 407,
+    "oracleExcluded": "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+  },
+  "model": {
+    "request": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 24,
+    "bodyBytes": 262144,
+    "inputTokens": 262720,
+    "outputTokens": 8192,
+    "specialTokens": 576
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 6,
+  "charged": {
+    "inputTokens": 69681,
+    "outputTokens": 594
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "confirmed_violation"
+  },
+  "findings": [
+    {
+      "requirement": "R1",
+      "kind": "violation",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+      "claim": "The unavailable resolution-history fact copies activatedAt and stringifies version before validation, then returns those same values when binding or version validation fails. A malformed or unbounded timestamp or version is therefore retained rather than replaced by a bounded unavailable witness."
+    }
+  ],
+  "resultSha256": "0afe519f64ded3e8c6a8acce2fe84a7b6e695c44d9dde2ac84709a4a65206548",
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "cf3e9c2a47c4f4d33677187d0c27197192537e5e7e6ec59177b8690c0f6dce8c",
+    "events": 10
+  }
+}

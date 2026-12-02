@@ -1,0 +1,63 @@
+{
+  "schema": "d4-p20.p5-diagnostic-receipt/v1",
+  "run": "P20-P5-owner-only",
+  "mode": "owner",
+  "startedAt": "2026-12-02T18:31:21.208Z",
+  "elapsedMs": 70548,
+  "binarySha256": "0e6bd6d464863bab10e147cc325e188b8e9672a85d3caa5a769d20df9ff8bd72",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "authorizedSources": 407,
+    "oracleExcluded": "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+  },
+  "model": {
+    "request": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 24,
+    "bodyBytes": 262144,
+    "inputTokens": 262720,
+    "outputTokens": 8192,
+    "specialTokens": 576
+  },
+  "nativeExitCode": 1,
+  "forwardedRequests": 11,
+  "charged": {
+    "inputTokens": 341225,
+    "outputTokens": 2258
+  },
+  "requirementsStatus": "failed",
+  "stopCause": "execution_failed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "unassessed",
+    "R3": "unassessed",
+    "R4": "unassessed"
+  },
+  "findings": [],
+  "resultSha256": "968affd57cfed95923e9ba755303012bdd550c85535478bbc1b1f84e643fc7c9",
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "22ac37aaa04c32c98df2e4893f90144fdc5117e64dc0d22ce092bf11ac9c97da",
+    "events": 34
+  }
+}

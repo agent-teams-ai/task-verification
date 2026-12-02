@@ -1,0 +1,9 @@
+run: P20-P5-supplied-requirement
+candidate: cand-52d19706d041497c056193e5
+requests: 6/24
+findings: 1
+artifacts: D:\Project\_d4p1\tv\d4\p20\runs\P20-P5-supplied-requirement\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R1
+R1 confirmed_violation: When reporting a resolution-history fact, malformed or unavailable required history values must be represented by a bounded unavailable witness rather than raw invalid values.
+  evidence find-6b2595fd56fb8adbd26e (violation): src/review-orchestration/infrastructure/lifecycle-verification-planning.ts:59-82

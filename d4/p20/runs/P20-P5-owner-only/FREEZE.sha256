@@ -1,0 +1,10 @@
+79e742635b41e1e95aa1187e7df7855cc539971115ff9b8867c83f685684c82f  PRE-REGISTRATION.md
+01356b82770460d4a4295577391259026725d9249c5bafa9bb91f8e2e210ae79  supplied-task.json
+4b2d1dc13036eda8fc673594a78b954899af8655211960c9cf390add48d16b8a  runs/P20-P5-owner-only/command.json
+706b06aaaf89b0c1fb0e8b940db75f9ff464d8bfec9f5c3fb6d9ee77f15ada76  runs/P20-P5-owner-only/receipt.json
+86f53e2f8005cac39e53685e8fb5ce987791cca61bbbe4124e375f60d6bf234c  runs/P20-P5-owner-only/proxy-ledger.jsonl
+dc007e8f8fef70ba1290508ee35fe3ed2101eb8ddb3b77eaadabd40452ae79a4  runs/P20-P5-owner-only/proxy.log
+b5239336d675a03afa11acc448d74ebaf4cb353027393ddbf343620650f07517  runs/P20-P5-owner-only/stdout.txt
+869b49cf2888d559599c6af35161a1cb3dd97946f0a2aee27a22fa345a17ff60  runs/P20-P5-owner-only/stderr.txt
+22ac37aaa04c32c98df2e4893f90144fdc5117e64dc0d22ce092bf11ac9c97da  runs/P20-P5-owner-only/private-tool-trace.jsonl
+968affd57cfed95923e9ba755303012bdd550c85535478bbc1b1f84e643fc7c9  runs/P20-P5-owner-only/requirements/result.json

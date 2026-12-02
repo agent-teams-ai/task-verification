@@ -1,0 +1,76 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-b6a601af418426036fd5af8c",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-52d19706d041497c056193e5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T18:30:28Z",
+    "mandatory": null,
+    "evaluator_supplied": [
+      "R1"
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 5,
+    "searches": 1,
+    "patterns": [
+      "resolutionHistory"
+    ],
+    "truncated_results": 1,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "confirmed violation: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "When reporting a resolution-history fact, malformed or unavailable required history values must be represented by a bounded unavailable witness rather than raw invalid values.",
+      "kind": "mandatory",
+      "source": "evaluator_supplied",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "finding": "find-6b2595fd56fb8adbd26e",
+      "findings": [
+        "find-6b2595fd56fb8adbd26e"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-6b2595fd56fb8adbd26e",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-b6a601af418426036fd5af8c",
+      "requirement_id": "R1",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+      "observation_id": "obs-94ea19d469b73694",
+      "evidence_sha256": "sha256:e8a44e73ad3a02025881cf9b169310f47309b060138d7734834cc42936b314df",
+      "start_line": 59,
+      "end_line": 82,
+      "claim": "The unavailable resolution-history fact copies activatedAt and stringifies version before validation, then returns those same values when binding or version validation fails. A malformed or unbounded timestamp or version is therefore retained rather than replaced by a bounded unavailable witness.",
+      "claim_kind": "violation",
+      "recorded_at": "2026-12-02T18:30:46.6178504Z"
+    }
+  ],
+  "requests": 6,
+  "request_attempts": 6,
+  "max_requests": 24,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 10,
+  "observations": 5
+}

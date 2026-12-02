@@ -1130,3 +1130,188 @@ Local Docker cannot supply the required non-local Go image without a pull; Windo
 Git 2.35.3 and missing make remain documented limitations. Supplied-requirement and
 owner-only P5 manifests were revalidated and remain unexecuted. Full report:
 `docs/experiments/d4-p20-policy-gate-and-recorder-integration.md`.
+
+### Maintainer live-research decision — 2026-12-02
+
+**Decision owner: Iliya. Reference: D4-P20 maintainer directive (2026-12-02).**
+The source-extraction assignment and routine engineering qualification remain
+model-free: source extraction, deterministic correctness, provenance/recorder
+behavior, regressions and fake-provider qualification do not use live inference.
+Model-backed `ocr review` is not a commit, CI or ordinary engineering gate.
+
+Within the agreed D4 scope, standalone native `ocr requirements` research is
+permitted through the existing bounded loopback Sub2API proxy: the prepared P5
+supplied-requirement and owner-only diagnostics, later independently justified
+correction experiments, and frozen matched BEFORE/AFTER studies. Routine model,
+effort and finite budget choices are delegated. Preserve oracle independence, exact
+revision binding, secure raw evidence, correct controls and ordinary OCR behavior;
+qualify improvements beyond P5 and avoid false satisfaction.
+
+Separate authorization remains required for material scope expansion, new financial
+commitments, unapproved providers/accounts, production changes, merge decisions or
+production adoption. The minimal fork clarification is OCR recorder branch
+`50c1fe0…`; it does not grant arbitrary live inference.
+
+## P20 — authorized recorder diagnostics (2026-12-02)
+
+**Status `D4_P20_PARTIAL — SUPPLIED_DIAGNOSTIC_ONLY`.** Iliya authorized two
+standalone bounded D4 Requirements runs through loopback Sub2API. Recorder binary
+from OCR `50c1fe0…` (SHA-256 `0e6bd6d4…ff8bd72`) is distinct from PR #15 and not
+merged. Supplied-requirement P5 diagnostic completed: six requests, 69,681 input /
+594 output tokens, 21,602 ms, source-backed `confirmed_violation` of the known
+malformed-output contract. It proves source investigation/settlement given the
+obligation, not autonomous discovery.
+
+Owner-only P5 diagnostic retained 34 private recorder events, read the actual
+producer lines constructing the malformed unavailable fact, and used an append-only
+intent revision—but revised only an unrelated resolve-mode obligation. It did not
+add the output contract. Its twelfth native request was refused before forwarding at
+273,167 bytes over the 262,144-byte cap; the result is `execution_failed`, no finding
+and no semantic verdict. It is not retried. Thus trace evidence now supports an
+intent/semantic-revision gap plus a separate context-envelope failure; target lines
+were visible, so truncation is not the explanation for this missed contract.
+
+Full report: `docs/experiments/d4-p20-authorized-p5-recorder-diagnostics.md`. No
+correction is implemented: next requires a separately frozen recorder-enabled
+BEFORE/AFTER study with correct and held-back controls. PR #15 remains Ready for
+Review, unmerged and not merge-ready.
+
+## P21 — Evidence-Grounded Intent Coverage Correction, Context Efficiency and Safe Repository Workspace Audit (2026-12-02)
+
+**Status `D4_P21_DESIGN_FROZEN — AWAITING_INDEPENDENT_CASES_AND_PROVISIONING`.** This
+section records the frozen P21 experiment design. No implementation or live execution
+has occurred. PR #15 remains Ready for Review at `f504f018…`, open, unmerged and
+undeployed.
+
+### P21.1 Root-Cause Summary (from P20)
+
+| Finding | Evidence |
+|---------|----------|
+| Supplied-requirement detection works | P20 Diagnostic A: 6 requests, valid `confirmed_violation` of P5 malformed-output contract |
+| Owner-only autonomous discovery fails | P20 Diagnostic B: Initial intent missed output contract; model SAW target lines 59–65; used `declare_intent` revision but added unrelated R4; request 12 refused at 273,167 B > 262,144 B cap |
+| Truncation did not hide target contract | P20 trace: target lines 59–65 rendered in model-visible response despite `truncated` status |
+| Context-envelope failure is separate | 341k input tokens, 26 reads, 11 truncations → body cap breach before final settlement |
+
+**Root cause isolated to**: Autonomous intent coverage — the model observes relevant source but does not convert observed output contracts into mandatory obligations via the available revision mechanism.
+
+### P21.2 Minimal Correction (Frozen Design)
+
+**Treatment**: Add a targeted prompt clause to `requirements_intent.md` triggering a proportional, evidence-grounded contract-coverage reassessment using the existing append-only `declare_intent` revision mechanism.
+
+**Exact addition** (after line 27 of `requirements_intent.md`):
+
+```markdown
+- After reading source that produces or validates an output artifact the task
+  concerns, pause and check: does the current frozen intent include a mandatory
+  obligation for that artifact's required shape, content or contract? If the
+  observed evidence establishes a concrete output requirement that is not yet
+  declared, call `declare_intent` again with `revises` set to the current
+  intent digest and a `revision_reason` citing the observation. Do not add
+  obligations the evidence does not ground; preserve uncertainty instead.
+```
+
+**Constraints satisfied**:
+- No second model call, judge, runtime, planning framework, or retrieval infrastructure
+- No automatic requirement proliferation or forced revision on every read
+- No Review Router-specific names, new constants, or product logic changes
+- Uses existing `declare_intent` tool and append-only revision semantics
+- Architecture unchanged; prompt-only adjustment
+
+### P21.3 Frozen BEFORE/AFTER Comparison
+
+| Dimension | BEFORE | AFTER |
+|-----------|--------|-------|
+| Investigator commit | `f504f01` (PR #15 head) | `f504f01` + prompt adjustment only |
+| Recorder | P19 branch `50c1fe0` (opt-in) | Identical |
+| Model | `gpt-6.1-terra` via loopback Sub2API | Identical |
+| Request cap | 24 | Identical |
+| Body cap | 262,144 bytes | Identical (do NOT increase) |
+| Token caps | 262,720 in / 8,192 out per request | Identical |
+| Candidate | P5 base `f69e348` → head `3439b31` | Identical |
+| Owner task | P5 owner-only text | Identical |
+| Oracle | Frozen P5 oracle | Identical |
+
+### P21.4 Required Case Families (Matched Invariants)
+
+| Family | Cases | Independence | Status |
+|--------|-------|--------------|--------|
+| P5 Omission | P5 owner-only | Development (known) | Ready |
+| P5 Correct Control | P5 supplied-requirement | Development (known) | Ready |
+| Review Router Span-Coverage | Omission/control pair | **Non-independent** (same codebase) | Ready |
+| Quota-Service Fixture | S1 complete, S2 incomplete | Independent oracle (P13 qualified) | Ready |
+| Held-Back Real Project | ≥1 output-contract case | **Must be independently oracled** | **NOT YET QUALIFIED** |
+| Cross-Component Real Project | ≥1 cross-component case | **Must be independently oracled** | **NOT YET QUALIFIED** |
+
+**Gate**: Formal BEFORE/AFTER batch does not execute until at least one genuinely held-back, independently oracled non-Review-Router real-project case is qualified. P5 is a development case, not an untouched evaluation.
+
+### P21.5 Scoring Rubric (Frozen)
+
+| Category | Metrics |
+|----------|---------|
+| Autonomous requirement discovery | Mandatory recall, mandatory precision, missing output obligations, unsupported inferred requirements, correct optional/ambiguous classification, intent revisions, grounded provenance |
+| Correctness | Correct violation detection, correct satisfaction, false satisfaction, false violation, justified inconclusive, missed defects, non-verdict runs |
+| Efficiency | Model requests, input/output tokens, source searches, files/lines inspected, tool-response truncation, serialized request sizes, wall-clock latency, gateway quota consumption |
+
+**Critical**: An unrelated finding does not count as detecting the target omission. A supplied-requirement success does not count as autonomous discovery. A body-cap refusal is not a semantic verdict.
+
+### P21.6 Context-Envelope Mitigation (Engineering, Not Causal)
+
+The P21 batch uses a 5-request design (4 investigation + 1 grace) instead of P20's 24-request cap, inherently limiting conversation growth. No proxy body-cap increase. If AFTER still hits cap → report as limitation, keep case unqualified. Same bound for BEFORE and AFTER.
+
+### P21.7 Adoption Gate (Frozen)
+
+Recommend adoption **only if**:
+- Known P5 autonomous obligation discovery improves
+- Target defect correctly investigated
+- Correct controls remain correct
+- Independent transfer cases show compatible improvement
+- Unsupported requirements do not proliferate
+- False satisfaction does not increase
+- Source provenance remains valid
+- Context/execution overhead remains proportionate
+- Ordinary OCR behavior unchanged
+- Change fits existing architecture
+
+If evidence insufficient → keep experimental. If correction helps P5 but harms controls → reject. If no independent transfer cases → report improvement only on tested development family.
+
+### P21.8 Workspace Audit Summary (This Phase)
+
+**Canonical repositories**:
+1. `D:\Project\open-code-review` — implementation (diverged from PR #15; 4 commits ahead)
+2. `D:\Project\agent-teams-ai-task-verification-m2` — research (M2 baseline)
+
+**Necessary linked worktrees**:
+- `D:\Project\open-code-review-d4` — PR #15 exact head (`f504f01`)
+- `D:\Project\open-code-review-d4-p19` — Recorder branch (`50c1fe0`)
+- `D:\Project\_d4p1\tv` — D4 research branch (P20 report, living plan)
+- `D:\Project\agent-teams-ai-task-verification-m2-synthetic` — Synthetic D4 pilot
+
+**Opencode session worktrees** (ephemeral, tied to agent sessions):
+- `C:\Users\Adak\.local\share\opencode\worktree\2cc14d\d4-p19-recorder`
+- `C:\Users\Adak\.local\share\opencode\worktree\f2fcf5\d4-p18-diagnostics`
+
+**Duplicate/unverified folders** (safe-to-retire candidates, subject to approval):
+- `D:\Project\_d4p1` — Working directory (not a git repo; contains artifacts, backups, eval runs)
+- `D:\Project\agent-teams-ai-task-verification-m2-synthetic;C` — Appears to be a copy artifact
+
+**Unique/unpushed work requiring preservation**:
+- `open-code-review` main: 4 commits beyond PR #15 (D12 evidence-assisted)
+- `open-code-review-d4-p19`: 1 commit (P19 recorder doc clarification)
+- `_d4p1/tv`: P20 report, updated living plan, P20 manifests
+- `task-verification-m2-synthetic`: Modified `ledger.jsonl`, local decision package
+
+**No destructive changes in this phase**. Consolidation proposal requires explicit operator approval.
+
+### P21.9 Next Steps (Conditional)
+
+1. **Qualify independent held-back cases** (real-project, non-Review-Router, independently oracled)
+2. **Resolve Sub2API provisioning** (operator balance credit for research identity)
+3. **Freeze binary SHAs, prompt digests, complete experimental manifest** for both arms
+4. **Execute BEFORE batch** (correct controls first, then omissions)
+5. **Implement prompt adjustment** in a P21 branch off `f504f01`
+6. **Execute AFTER batch** (identical conditions)
+7. **Apply independent oracle scoring**; preserve all negative outcomes
+8. **Publish two reports**: Requirements Research + Workspace Audit
+9. **Update living plan** with actual results and adoption decision
+
+**No merge, no deployment, no PR #15 modification** in this phase.

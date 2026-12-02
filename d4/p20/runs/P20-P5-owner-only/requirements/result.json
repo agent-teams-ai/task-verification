@@ -1,0 +1,171 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-0ca3fb96f8d7415ffdaa19ba",
+  "status": "failed",
+  "stop_cause": "execution_failed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-52d19706d041497c056193e5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T18:32:31Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:9b22e054a70609e35fabe08c9c18fa3367f8c389f792072f20d397acea310f9a",
+        "frozen_at": "2026-12-02T18:31:37Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Include verified findings in the report when no resolution history exists.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify a particular presentation for verified findings without resolution history.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep report presentation counts consistent with unique unsuppressed finding lineages and lifecycle verification outcomes.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve current finding details and lineage identity in projected occurrences, including when there are no prior lineage hints.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/current-review-projector.ts lines 1-190, blob 5f0ca898b1f041d6394862c2e107e5e2ff1f8a55, observed as obs-6de35dcb0963d91f",
+            "evidence_id": "obs-6de35dcb0963d91f"
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "digest": "sha256:e6d65846ea108ce868922ec522a9da9d4e7c700409a6669b59cde58522dc1aeb",
+        "frozen_at": "2026-12-02T18:32:18Z",
+        "revises": "sha256:9b22e054a70609e35fabe08c9c18fa3367f8c389f792072f20d397acea310f9a",
+        "reason": "The base production planner explicitly preserves configured resolve mode for eligible lifecycle verifications, a behavior affected by the candidate's new shared mode selection.",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Include verified findings in the report when no resolution history exists.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify a particular presentation for verified findings without resolution history.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep report presentation counts consistent with unique unsuppressed finding lineages and lifecycle verification outcomes.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve current finding details and lineage identity in projected occurrences, including when there are no prior lineage hints.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/current-review-projector.ts lines 1-190, blob 5f0ca898b1f041d6394862c2e107e5e2ff1f8a55, observed as obs-6de35dcb0963d91f",
+            "evidence_id": "obs-6de35dcb0963d91f"
+          },
+          {
+            "id": "R4",
+            "text": "Preserve configured resolve mode for otherwise eligible lifecycle verification targets with qualified resolution history.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 215-250, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-7e1957040116b655",
+            "evidence_id": "obs-7e1957040116b655"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 26,
+    "searches": 1,
+    "patterns": [
+      "resolutionHistory"
+    ],
+    "truncated_results": 11,
+    "refused_requests": 1,
+    "narrower_than_repository": true
+  },
+  "decision": "unassessed: R2, R3, R4; ambiguous: R1 (investigation failed; this is not a verdict on the requirements)",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Include verified findings in the report when no resolution history exists.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "The owner does not specify a particular presentation for verified findings without resolution history."
+    },
+    {
+      "id": "R2",
+      "text": "Keep report presentation counts consistent with unique unsuppressed finding lineages and lifecycle verification outcomes.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R3",
+      "text": "Preserve current finding details and lineage identity in projected occurrences, including when there are no prior lineage hints.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R4",
+      "text": "Preserve configured resolve mode for otherwise eligible lifecycle verification targets with qualified resolution history.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    }
+  ],
+  "findings": [],
+  "requests": 12,
+  "request_attempts": 12,
+  "max_requests": 24,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 34,
+  "observations": 26,
+  "errors": [
+    "LLM completion error: POST \"http://127.0.0.1:62612/v1/responses\": 413 Request Entity Too Large {\"message\":\"proxy_input_ceiling_exceeded\",\"type\":\"proxy_budget\",\"code\":\"proxy_input_ceiling_exceeded\"}"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "binary": "C:\\Users\\Adak\\AppData\\Local\\Temp\\opencode\\d4-p20-ocr-recorder.exe",
+  "binarySha256": "0e6bd6d464863bab10e147cc325e188b8e9672a85d3caa5a769d20df9ff8bd72",
+  "mode": "supplied",
+  "args": [
+    "requirements",
+    "--repo",
+    "D:/Project/_d4p1/p5-real/repo",
+    "--base",
+    "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "--head",
+    "3439b3173f807043fab21f5add86bb1088a1e686",
+    "--max-requests",
+    "24",
+    "--max-completion-tokens",
+    "8192",
+    "--out",
+    "D:\\Project\\_d4p1\\tv\\d4\\p20\\runs\\P20-P5-supplied-requirement\\requirements",
+    "--record-tool-trace",
+    "D:\\Project\\_d4p1\\tv\\d4\\p20\\runs\\P20-P5-supplied-requirement\\private-tool-trace.jsonl",
+    "--live",
+    "--candidate",
+    "<407 authorized paths>"
+  ]
+}
