@@ -1093,3 +1093,24 @@ observation retention and a genuine additional independently oracled real-projec
 family before any general correction can be accepted. Corpus remains seven qualified
 distinct cases. Full report:
 `docs/experiments/d4-p17-root-cause-and-correction-decision.md`.
+
+## P19 — opt-in recorder and model-free diagnostic readiness (2026-12-02)
+
+**Status `D4_P19_COMPLETE — RECORDER_QUALIFIED; LIVE_DIAGNOSTICS_PREPARED`.** The
+P19 recorder is isolated on OCR `exp/d4-p19-recorder` at `b8abd39…`, not merged into
+PR #15. It records exact post-admission model-visible tool payloads, normalized gated
+arguments, range/truncation state, observation identity and intent version timeline
+only when the hidden research flag is supplied. It changes no default OCR behavior,
+provider routing, source authorization or settlement policy; recorder write failure
+fails the research run.
+
+The maintained-fork instructions make this qualification model-free, so P19 used no
+live model/OCR self-review. Focused native `-race` recorder/intent/observation tests,
+build, vet, gofmt and offline-fake CLI smoke pass. Full local Requirements race tests
+remain host-blocked by Git 2.35.3 `git grep --max-count`; `make` is unavailable and
+not claimed run. Supplied-requirement and owner-only P5 diagnostic manifests are
+prepared under `d4/p19/`, with P5 oracle exclusion and no live execution. Any future
+Sub2API diagnostic requires a narrow maintainer exception and an independently
+attested, frozen study; P10 remains immutable OpenRouter/GLM research.
+
+Full report: `docs/experiments/d4-p19-recorder-and-diagnostic-readiness.md`.
