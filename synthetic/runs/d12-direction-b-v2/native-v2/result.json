@@ -1,0 +1,30 @@
+{
+  "schema": "d12-direction-b-v2.native-evaluation/v2",
+  "preRegistration": "native-v2/PRE-REGISTRATION.md",
+  "freezeSha256": "6437e55fd2cac083af59d5c85dcb818fd7282767c7fcfe81afbeeff00272e90e",
+  "startedAt": "2026-12-02T15:51:37.592Z",
+  "elapsedMs": 16628,
+  "nativeExitCode": 0,
+  "forwardedRequests": 3,
+  "charged": {
+    "inputTokens": 11556,
+    "outputTokens": 607
+  },
+  "observedModels": [
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra"
+  ],
+  "statuses": {
+    "R1": "supported_satisfaction",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction"
+  },
+  "findingEvidenceKinds": [
+    "source",
+    "source",
+    "source"
+  ],
+  "checkCitations": [],
+  "outcome": "SOURCE_ONLY_DECISION"
+}

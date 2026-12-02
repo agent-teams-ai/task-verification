@@ -1,0 +1,19 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-711bfc936a3d8d36e5c0",
+  "candidate_id": "cand-b636536470215e12c3e405f5",
+  "run_id": "run-f479001f5b0e3b56cf90d91a",
+  "requirement_id": "R3",
+  "evidence_kind": "source",
+  "path": "src/records.ts",
+  "side": "new",
+  "commit": "980a14cb5ac95cc917acf033dd74dc70e1a246f5",
+  "revision": "2a9c446998af3f38165cd63521579ec46424828c",
+  "observation_id": "obs-1e61fa4f1582135b",
+  "evidence_sha256": "sha256:cf2899ec5a0dd4b754322fbbf29aad154e4ea3f81c23c75bc68dfa712d401f04",
+  "start_line": 110,
+  "end_line": 129,
+  "claim": "CSV export uses the same matches predicate as the listing, emits the record column header and rows via the shared CSV row helper, and is exposed by GET /records.csv.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T15:51:49.4518686Z"
+}

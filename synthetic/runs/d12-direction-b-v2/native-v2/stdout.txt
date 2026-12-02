@@ -1,0 +1,15 @@
+run: d12-b4-native-citation-v2
+[ocr] Max tool requests reached for requirements.
+candidate: cand-b636536470215e12c3e405f5
+requests: 3/3
+findings: 3
+artifacts: D:\Project\agent-teams-ai-task-verification-m2-synthetic\synthetic\runs\d12-direction-b-v2\native-v2\artifacts
+REQUIREMENTS_STATUS: partial
+decision: supported: R1, R2, R3 (investigation stopped on the request budget; unassessed items were not examined)
+investigation: partial (budget_exhausted)
+R1 supported_satisfaction: The API must list records with the requested filters and pagination.
+  evidence find-3f221c5fc87d200a730e (satisfaction): src/records.ts:58-107
+R2 supported_satisfaction: Record timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper.
+  evidence find-1e13a5378f45856c9614 (satisfaction): src/records.ts:93-126
+R3 supported_satisfaction: The API must export the same filtered records as CSV, including correct headers and escaping, using the existing CSV escaping helper.
+  evidence find-711bfc936a3d8d36e5c0 (satisfaction): src/records.ts:110-129
