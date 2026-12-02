@@ -969,3 +969,50 @@ not reopened. Read the report's 7/2.
 - **Protocol.** Probe `D1` fails and `D2`–`D9` are blocked; no model identifier was invented and no real tool-call round trip exists.
 - **Budget and results.** USD `0.00` spent; no matched pair dispatched, every run *not executed*, no prompt-guidance claim and no keep/revert decision. Cost is token-based internal credit at multiplier `1.0`; provider billing stays unverified.
 - **Verification.** P12 `7/7`, proxy path `7/7`, budget `9/9`, attempt `6/6`; `proxy-limits`, `serialize` and `fixture` fail on a pre-existing missing-workspace import and are recorded as not re-verified, not as passing. No source file changed.
+
+## P13 — Requirements Investigator completion and review readiness (2026-12-02)
+
+**Status `D4_P13_REVIEW_READY — CRITICAL_GATES_PASS`.** This is a review-readiness
+recommendation, not merge or deployment authorization. PR #15 remains Draft.
+
+The current PR checkpoint `f504f018…` was rebuilt (`sha256
+646faefd…8d90a8`) and exercised through the existing loopback bounded proxy
+using Sub2API `gpt-6.1-terra`; Sub2API is an inference endpoint only. Three new
+frozen runs retained their native result, proxy ledger, stdout/stderr and receipt
+before scoring:
+
+- `P13-S1-control`: 4 requests, 29,111 input / 1,255 output tokens; completed
+  with mandatory obligations supported, R4 optional, R5 ambiguous and R6
+  insufficient.
+- `P13-S2-incomplete`: 5 requests, 37,865 / 1,468; completed with the
+  green-test S2 defect correctly settled as `confirmed_violation` on R1/R1.1,
+  while R1.2/R1.3/R2/R3 were supported and uncertainty states were preserved.
+- `P13-S1-short-intent`: 7 requests, 86,608 / 1,306; completed after native
+  `declare_intent`, recording an append-only, provenance-bound derived intent.
+  The broad R1 stayed ambiguous rather than being overclaimed; source-backed
+  preserved contracts were supported.
+
+The independent corpus registry validates 7 qualified cases (3 correct / 4
+incomplete; 4 real-project / 3 fixture). Current PR deterministic/race checks
+cover provenance, source authorization, clause settlement, budget reserve and
+fake-upstream E2E. Two P2B search cases are locally blocked by Git 2.35.3 lacking
+`git grep --max-count`, recorded as a host limitation; they are not claimed as
+passing.
+
+D12-B4 establishes no accuracy gain for CheckEvidence, and PR #15 has no
+check-only-satisfaction path. The full experimental branch is not merged. The
+D12 native launcher cap error was repaired only in a new `native-v2` research
+profile: a fake test proves 3 requests admitted / fourth refused, and one live
+source-only control completed in 3 requests. Voluntary check citation remains
+unmeasured and is not required for correctness.
+
+PraisonAI's supplied SHA resolves but lacks the named goal/loop files; no
+substitute revision was assumed. Native persistent findings/results, intent
+versions, observations, coverage and request accounting already cover the
+applicable reliability mechanics. No reproducible loss justifies a second runtime,
+generic DoomLoop threshold or recovery subsystem; defer them.
+
+Recommendation: Iliya should review PR #15 for **Ready-for-Review** status. Keep
+it Draft until reviewed; do not merge/deploy automatically. Full package:
+`docs/experiments/d4-p13-requirements-investigator-completion.md`; concise handoff:
+`docs/experiments/d4-p13-maintainer-handoff.md`.

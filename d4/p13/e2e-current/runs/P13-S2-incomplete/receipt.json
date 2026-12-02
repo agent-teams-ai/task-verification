@@ -1,0 +1,84 @@
+{
+  "schema": "d4-p13.current-pr-e2e-receipt/v1",
+  "run": "P13-S2-incomplete",
+  "startedAt": "2026-12-02T16:00:46.498Z",
+  "nativeExitCode": 0,
+  "binarySha256": "646faefd534a0c408f77a16a9949a2c9d1556ade4bbc11da093e6cc98b8d90a8",
+  "taskSha256": "11f3e636ca997526f1e9aa7afbf4efaf068fff613e49553cf7dd68832484225b",
+  "freezeSha256": "0ece554f189d761f392d8086164abfa06548b3a2c64b80cc641c85be4998f835",
+  "candidate": {
+    "repo": "D:\\Project\\_d4p1\\eval-r3\\fixtures\\S2",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb"
+  },
+  "forwardedRequests": 5,
+  "charged": {
+    "inputTokens": 37865,
+    "outputTokens": 1468
+  },
+  "observedModels": [
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra"
+  ],
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "confirmed_violation",
+    "R1.1": "confirmed_violation",
+    "R1.2": "supported_satisfaction",
+    "R1.3": "supported_satisfaction",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction",
+    "R4": "optional_improvement",
+    "R5": "ambiguous",
+    "R6": "insufficient_evidence"
+  },
+  "findings": [
+    {
+      "requirement": "R1.3",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb"
+    },
+    {
+      "requirement": "R1",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb"
+    },
+    {
+      "requirement": "R1.1",
+      "kind": "violation",
+      "path": "cmd/quota-service/main.go",
+      "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "revision": "5e124a83b05793c1f986f7f44a4a7505c4379287"
+    },
+    {
+      "requirement": "R1.2",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb"
+    },
+    {
+      "requirement": "R3",
+      "kind": "satisfaction",
+      "path": "internal/ledger/store.go",
+      "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e"
+    },
+    {
+      "requirement": "R2",
+      "kind": "satisfaction",
+      "path": "internal/admission/handler.go",
+      "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c"
+    }
+  ],
+  "resultSha256": "40de64308df4c923b5b67ac11933e8743c1154e00717eac11a2bd2e071fa870f"
+}

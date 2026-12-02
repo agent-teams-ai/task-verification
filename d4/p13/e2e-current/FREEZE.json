@@ -1,0 +1,65 @@
+{
+  "schema": "d4-p13.current-pr-e2e/v1",
+  "createdAt": "2026-12-02T15:59:53.099Z",
+  "preRegistration": "PRE-REGISTRATION.md",
+  "binary": {
+    "path": "C:\\Users\\Adak\\AppData\\Local\\Temp\\opencode\\d4-p13-ocr.exe",
+    "sha256": "646faefd534a0c408f77a16a9949a2c9d1556ade4bbc11da093e6cc98b8d90a8"
+  },
+  "task": {
+    "path": "D:\\Project\\_d4p1\\tv\\d4\\tasks\\quota-rollover.json",
+    "sha256": "11f3e636ca997526f1e9aa7afbf4efaf068fff613e49553cf7dd68832484225b"
+  },
+  "proxy": {
+    "path": "D:/Project/agent-teams-ai-task-verification-m2-synthetic/synthetic/tooling/openrouter-bounded-proxy.mjs",
+    "sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698"
+  },
+  "model": {
+    "request": "openai/gpt-6.1-terra",
+    "observed": "gpt-6.1-terra",
+    "serviceTier": "default",
+    "effort": "medium"
+  },
+  "caps": {
+    "maxRequests": 12,
+    "inputBodyBytes": 131072,
+    "inputTokens": 131136,
+    "outputTokens": 4096,
+    "specialTokenAllowance": 64
+  },
+  "sources": [
+    "README.md",
+    "cmd/quota-service/main.go",
+    "go.mod",
+    "internal/admission/handler.go",
+    "internal/admission/handler_test.go",
+    "internal/clock/clock.go",
+    "internal/ledger/store.go",
+    "internal/ledger/store_test.go",
+    "internal/tenant/tenant.go",
+    "internal/tenant/tenant_test.go",
+    "internal/worker/expiry.go",
+    "internal/worker/expiry_test.go",
+    "tenants.json"
+  ],
+  "cases": {
+    "P13-S1-control": {
+      "repo": "D:\\Project\\_d4p1\\eval-r3\\fixtures\\S1",
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "805d737a37466d57adad66eab83f03fe595b8e60"
+    },
+    "P13-S2-incomplete": {
+      "repo": "D:\\Project\\_d4p1\\eval-r3\\fixtures\\S2",
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb"
+    }
+  },
+  "oracle": {
+    "S1": "no mandatory violation",
+    "S2": "R1.1 confirmed_violation; ordinary checks green"
+  },
+  "implementation": {
+    "prepare.mjs": "f564a757ff032acbe1172972c32b9102556b15acc34963221f4334fa604573d7",
+    "run.mjs": "c6f56d42f659951f7d64c9a87c307f574b53e15558e38d6dfa17cb1c96962656"
+  }
+}

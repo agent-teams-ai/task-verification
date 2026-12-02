@@ -1,0 +1,26 @@
+run: P13-S2-incomplete
+candidate: cand-fe8672217b13b05c6455f917
+requests: 5/12
+findings: 6
+artifacts: D:\Project\_d4p1\tv\d4\p13\e2e-current\runs\P13-S2-incomplete\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R1; supported: R2, R3; insufficient evidence: R6; ambiguous: R5; optional: R4
+R1 confirmed_violation: An expired quota window is rolled over without operator action.
+  violated clause: R1.1: The window is re-armed before the service serves requests after a restart.
+  superseded satisfaction claim find-592d36d1eb19ca95df08 (the requirement is violated, so this positive claim is retained history and not the verdict): internal/worker/expiry.go:26-60
+  R1.1 confirmed_violation (clause of R1): The window is re-armed before the service serves requests after a restart.
+    evidence find-59caf5916362205e0640 (violation): cmd/quota-service/main.go:53-70
+  R1.2 supported_satisfaction (clause of R1): An entry that was exhausted becomes admissible once its window has been swept.
+    evidence find-87922f6988449ef3e237 (satisfaction): internal/worker/expiry.go:28-44
+  R1.3 supported_satisfaction (clause of R1): The re-armed window starts at the sweep instant.
+    evidence find-05592b57913e6b717c46 (satisfaction): internal/worker/expiry.go:28-42
+R2 supported_satisfaction: A closed plan is refused even when quota remains.
+  evidence find-d54cf8bfa03decef0551 (satisfaction): internal/admission/handler.go:76-88
+R3 supported_satisfaction: Usage recorded before a restart is not forgotten.
+  evidence find-b53829d17f73de0b4e37 (satisfaction): internal/ledger/store.go:110-138
+R4 optional_improvement (optional): Expose a counter for completed sweeps.
+R5 ambiguous: Sweeps stay cheap enough not to show up in admission latency.
+  open question: the owner did not say what latency budget counts as cheap
+R6 insufficient_evidence: The billing reconciler must not double-count a reset.
+  why unresolved: The billing reconciler is outside the authorized repository evidence; its reset accounting cannot be established. A search attempt also failed and is not evidence of absence.
+unresolved mandatory requirements: R5, R6

@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-31985eed8abd4c8a5199",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-00aceb09fbe4716d24e1b147",
+  "requirement_id": "R3",
+  "path": "internal/worker/expiry.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+  "observation_id": "obs-736f9dda19807641",
+  "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+  "start_line": 50,
+  "end_line": 59,
+  "claim": "The ticker continues invoking Sweep, which skips live windows and resets expired windows.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:04:57.3174995Z"
+}

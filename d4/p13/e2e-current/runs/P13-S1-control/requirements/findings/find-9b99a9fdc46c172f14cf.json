@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-9b99a9fdc46c172f14cf",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-58dcdcaaf7dd35f1637a081e",
+  "requirement_id": "R2",
+  "path": "internal/admission/handler.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c",
+  "observation_id": "obs-a7d1f560e10e08da",
+  "evidence_sha256": "sha256:1161f84bfc8a5891394b5031cc9569ad4de8d6d12151b0ec94383dd221d133f6",
+  "start_line": 76,
+  "end_line": 88,
+  "claim": "Authenticated closed tenants are refused before the ledger is charged, independently of remaining quota.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:00:24.556835Z"
+}

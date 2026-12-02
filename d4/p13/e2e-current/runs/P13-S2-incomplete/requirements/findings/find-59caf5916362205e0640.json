@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-59caf5916362205e0640",
+  "candidate_id": "cand-fe8672217b13b05c6455f917",
+  "run_id": "run-a9a9625fe64f90b6e91b362d",
+  "requirement_id": "R1.1",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "revision": "5e124a83b05793c1f986f7f44a4a7505c4379287",
+  "observation_id": "obs-8ce81717332b1de5",
+  "evidence_sha256": "sha256:f80cd9f905f37a2b92d528f85eace5724cada707617e4f6b92e922926bbf1b30",
+  "start_line": 53,
+  "end_line": 70,
+  "claim": "Startup launches the ticker-driven sweeper but does not sweep before listening and serving; an expired persisted window can remain exhausted until the first tick.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T16:01:03.9295078Z"
+}

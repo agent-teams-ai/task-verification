@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-b53829d17f73de0b4e37",
+  "candidate_id": "cand-fe8672217b13b05c6455f917",
+  "run_id": "run-a9a9625fe64f90b6e91b362d",
+  "requirement_id": "R3",
+  "path": "internal/ledger/store.go",
+  "side": "new",
+  "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+  "observation_id": "obs-5607e2ab8ecbf0a1",
+  "evidence_sha256": "sha256:2c7d8955d0879c582d894085d780b3f0a3ba298a4bf9a63e6e0f38c0b09fa93d",
+  "start_line": 110,
+  "end_line": 138,
+  "claim": "Successful admissions persist increments before returning, and Open reloads stored entries at restart.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:01:04.0228782Z"
+}

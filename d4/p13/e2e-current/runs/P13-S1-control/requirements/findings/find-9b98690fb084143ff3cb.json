@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-9b98690fb084143ff3cb",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-58dcdcaaf7dd35f1637a081e",
+  "requirement_id": "R5",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "9fa302bfe2282e18eb753e192d61f439b000f129",
+  "observation_id": "obs-64ed9d5deaf47c91",
+  "evidence_sha256": "sha256:0ce92a051d25657df433921b91a768988de94285cb3bc093425186870c3b5ade",
+  "start_line": 65,
+  "end_line": 73,
+  "claim": "Sweeps run on a background ticker rather than directly in the admission handler; this does not establish a latency budget because the store is shared.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:00:24.6314022Z"
+}

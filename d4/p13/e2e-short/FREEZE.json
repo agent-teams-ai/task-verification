@@ -1,0 +1,59 @@
+{
+  "schema": "d4-p13.current-pr-e2e/v1",
+  "createdAt": "2026-12-02T16:04:08.129Z",
+  "preRegistration": "PRE-REGISTRATION.md",
+  "binary": {
+    "path": "C:\\Users\\Adak\\AppData\\Local\\Temp\\opencode\\d4-p13-ocr.exe",
+    "sha256": "646faefd534a0c408f77a16a9949a2c9d1556ade4bbc11da093e6cc98b8d90a8"
+  },
+  "task": {
+    "path": "D:\\Project\\_d4p1\\tv\\d4\\p5\\tasks\\quota-short.json",
+    "sha256": "533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2"
+  },
+  "proxy": {
+    "path": "D:/Project/agent-teams-ai-task-verification-m2-synthetic/synthetic/tooling/openrouter-bounded-proxy.mjs",
+    "sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698"
+  },
+  "model": {
+    "request": "openai/gpt-6.1-terra",
+    "observed": "gpt-6.1-terra",
+    "serviceTier": "default",
+    "effort": "medium"
+  },
+  "caps": {
+    "maxRequests": 12,
+    "inputBodyBytes": 131072,
+    "inputTokens": 131136,
+    "outputTokens": 4096,
+    "specialTokenAllowance": 64
+  },
+  "sources": [
+    "README.md",
+    "cmd/quota-service/main.go",
+    "go.mod",
+    "internal/admission/handler.go",
+    "internal/admission/handler_test.go",
+    "internal/clock/clock.go",
+    "internal/ledger/store.go",
+    "internal/ledger/store_test.go",
+    "internal/tenant/tenant.go",
+    "internal/tenant/tenant_test.go",
+    "internal/worker/expiry.go",
+    "internal/worker/expiry_test.go",
+    "tenants.json"
+  ],
+  "cases": {
+    "P13-S1-short-intent": {
+      "repo": "D:\\Project\\_d4p1\\eval-r3\\fixtures\\S1",
+      "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+      "head": "805d737a37466d57adad66eab83f03fe595b8e60"
+    }
+  },
+  "oracle": {
+    "S1": "grounded derived intent; no mandatory violation"
+  },
+  "implementation": {
+    "prepare.mjs": "85bd69903eb47607a1a517ffbf3585a5497cfbca0acccc7ca3282c909923de1e",
+    "run.mjs": "c6f56d42f659951f7d64c9a87c307f574b53e15558e38d6dfa17cb1c96962656"
+  }
+}

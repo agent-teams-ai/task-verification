@@ -1,0 +1,216 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-00aceb09fbe4716d24e1b147",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-0f87c81d970722deb6209100"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T16:05:01Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:3a192276583034367f6555e599d2bccf6b0f5110dcfe17d0669ce1bd7bda18ac",
+        "frozen_at": "2026-12-02T16:04:27Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Expired persisted quota windows must reliably roll over after a restart, restoring their allowance and persisting the rolled-over state.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Make quota rollover reliable after a restart.\"",
+            "ambiguity": "The owner does not specify whether rollover must happen only at startup or also on admission, nor how missed window intervals are aligned.",
+            "basis": "Make quota rollover reliable after a restart."
+          },
+          {
+            "id": "R2",
+            "text": "Preserve recorded usage across restarts for windows that have not expired.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at README.md lines 1-66, blob bbaba1014773b1dd5444890cc2668f70ecb47d7f, observed as obs-999e39d2a949c291",
+            "evidence_id": "obs-999e39d2a949c291"
+          },
+          {
+            "id": "R3",
+            "text": "Continue rolling over expired windows during normal operation via the periodic sweeper, leaving unexpired windows untouched.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/worker/expiry.go lines 1-61, blob 0ef9dab3f3b7d041e98dcfd924d0aa702a2889b8, observed as obs-a2d7be1f91b2df52",
+            "evidence_id": "obs-a2d7be1f91b2df52"
+          },
+          {
+            "id": "R4",
+            "text": "Preserve atomic quota admission so concurrent requests cannot both spend the last unit.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 13,
+    "excluded_files": 0,
+    "reads": 10,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": false
+  },
+  "decision": "supported: R2, R3, R4; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Expired persisted quota windows must reliably roll over after a restart, restoring their allowance and persisting the rolled-over state.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "finding": "find-7da0293629a14d724a30",
+      "findings": [
+        "find-7da0293629a14d724a30"
+      ],
+      "ambiguity": "The owner does not specify whether rollover must happen only at startup or also on admission, nor how missed window intervals are aligned."
+    },
+    {
+      "id": "R2",
+      "text": "Preserve recorded usage across restarts for windows that have not expired.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-77fb90ecabdabda5a327",
+      "findings": [
+        "find-77fb90ecabdabda5a327"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Continue rolling over expired windows during normal operation via the periodic sweeper, leaving unexpired windows untouched.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-31985eed8abd4c8a5199",
+      "findings": [
+        "find-31985eed8abd4c8a5199"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Preserve atomic quota admission so concurrent requests cannot both spend the last unit.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-9510ded1a389ae5564e6",
+      "findings": [
+        "find-9510ded1a389ae5564e6"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-31985eed8abd4c8a5199",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-00aceb09fbe4716d24e1b147",
+      "requirement_id": "R3",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 50,
+      "end_line": 59,
+      "claim": "The ticker continues invoking Sweep, which skips live windows and resets expired windows.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T16:04:57.3174995Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-77fb90ecabdabda5a327",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-00aceb09fbe4716d24e1b147",
+      "requirement_id": "R2",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 30,
+      "end_line": 35,
+      "claim": "The sweep skips windows whose end is still in the future, preserving their loaded usage.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T16:04:57.2800438Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-7da0293629a14d724a30",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-00aceb09fbe4716d24e1b147",
+      "requirement_id": "R1",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 30,
+      "end_line": 42,
+      "claim": "The startup sweep resets both usage and the persisted exhaustion flag for expired windows through the ledger's persistent Update operation.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T16:04:57.2183032Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-9510ded1a389ae5564e6",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-00aceb09fbe4716d24e1b147",
+      "requirement_id": "R4",
+      "path": "internal/ledger/store.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+      "observation_id": "obs-47ed362063763156",
+      "evidence_sha256": "sha256:9c4969c8232f459889ac7c91d95866e7a7b202c6d21d87f41764a743bea18326",
+      "start_line": 110,
+      "end_line": 135,
+      "claim": "Admission still holds the store mutex across the quota check, increment, and save.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T16:04:57.3362639Z"
+    }
+  ],
+  "requests": 7,
+  "request_attempts": 7,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 17,
+  "observations": 10
+}

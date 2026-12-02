@@ -1,0 +1,67 @@
+{
+  "schema": "d4-p13.current-pr-e2e-receipt/v1",
+  "run": "P13-S1-short-intent",
+  "startedAt": "2026-12-02T16:04:16.430Z",
+  "nativeExitCode": 0,
+  "binarySha256": "646faefd534a0c408f77a16a9949a2c9d1556ade4bbc11da093e6cc98b8d90a8",
+  "taskSha256": "533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2",
+  "freezeSha256": "62cc1ab37bed26efd4f7d2e2ca5706c9b157b92df9fdbc1974bc8de0a91d175a",
+  "candidate": {
+    "repo": "D:\\Project\\_d4p1\\eval-r3\\fixtures\\S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60"
+  },
+  "forwardedRequests": 7,
+  "charged": {
+    "inputTokens": 86608,
+    "outputTokens": 1306
+  },
+  "observedModels": [
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra"
+  ],
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction",
+    "R4": "supported_satisfaction"
+  },
+  "findings": [
+    {
+      "requirement": "R3",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb"
+    },
+    {
+      "requirement": "R2",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb"
+    },
+    {
+      "requirement": "R1",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb"
+    },
+    {
+      "requirement": "R4",
+      "kind": "satisfaction",
+      "path": "internal/ledger/store.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e"
+    }
+  ],
+  "resultSha256": "7215aec774fc2a686aece66302e7bc5fca9e88938cf0dc2e26288d708fd65941"
+}

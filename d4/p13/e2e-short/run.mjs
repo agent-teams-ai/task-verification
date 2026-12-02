@@ -1,0 +1,32 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import net from "node:net";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+const HERE = import.meta.dirname;
+const freeze = JSON.parse(fs.readFileSync(path.join(HERE, "FREEZE.json"), "utf8"));
+const run = process.argv[2];
+if (!freeze.cases[run]) throw new Error(`usage: node run.mjs ${Object.keys(freeze.cases).join("|")}`);
+const secret = process.env.D12_INFERENCE_API_KEY_FILE ?? "";
+if (process.env.D12_INFERENCE_PROVIDER !== "sub2api" || process.env.D12_INFERENCE_BASE_URL !== "http://127.0.0.1:8080/v1" || process.env.D12_INFERENCE_MODEL !== "gpt-6.1-terra" || !fs.existsSync(secret)) throw new Error("Sub2API loopback credential gate failed");
+if (process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_BASE_URL) throw new Error("OpenRouter fallback is forbidden");
+const output = path.join(HERE, "runs", run);
+if (fs.existsSync(output)) throw new Error(`${run} already has an attempt; no retry permitted`);
+fs.mkdirSync(output, { recursive: true });
+const port = await new Promise((resolve) => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => resolve(p)); }); });
+const ledger = path.join(output, "proxy-ledger.jsonl");
+const c = freeze.caps;
+const proxyArgs = [freeze.proxy.path, "--stage", run, "--port", String(port), "--max-requests", String(c.maxRequests), "--max-input-tokens", String(c.maxRequests * c.inputTokens), "--max-output-tokens", String(c.maxRequests * c.outputTokens), "--request-input-bytes", String(c.inputBodyBytes), "--request-input-tokens", String(c.inputTokens), "--request-output-tokens", String(c.outputTokens), "--input-special-token-allowance", String(c.specialTokenAllowance), "--request-timeout-ms", "150000", "--model", freeze.model.request, "--service-tier", freeze.model.serviceTier, "--effort", freeze.model.effort, "--enforce-identity", "--require-observed-model", "--allow-observed-provider", "OpenRouter,OpenAI", "--ledger", ledger];
+let proxyLog = "";
+const proxy = spawn(process.execPath, proxyArgs, { stdio: ["ignore", "pipe", "pipe"] });
+proxy.stdout.on("data", (b) => { proxyLog += b; }); proxy.stderr.on("data", (b) => { proxyLog += b; });
+const ready = async () => { for (let i = 0; i < 150; i += 1) { try { const socket = net.connect(port, "127.0.0.1"); const yes = await new Promise((r) => { socket.on("connect", () => { socket.destroy(); r(true); }); socket.on("error", () => r(false)); }); if (yes) return; } catch {} await new Promise((r) => setTimeout(r, 100)); } throw new Error("proxy did not start"); };
+const item = freeze.cases[run]; const out = path.join(output, "requirements"); const args = ["requirements", "--repo", item.repo, "--base", item.base, "--head", item.head, "--max-requests", String(c.maxRequests), "--max-completion-tokens", String(c.outputTokens), "--out", out, "--live", "--llm-url", `http://127.0.0.1:${port}/v1`, "--llm-token", `p13-${run}-capability`, "--model", freeze.model.request, "--llm-protocol", "openai-responses", "--run-label", run, "--task-file", freeze.task.path];
+for (const source of freeze.sources) args.push("--candidate", source);
+const startedAt = new Date().toISOString(); let stdout = ""; let stderr = ""; let code = -1;
+try { await ready(); const child = spawn(freeze.binary.path, args, { cwd: item.repo, stdio: ["ignore", "pipe", "pipe"] }); child.stdout.on("data", (b) => { stdout += b; }); child.stderr.on("data", (b) => { stderr += b; }); code = await new Promise((resolve) => child.on("close", resolve)); } finally { proxy.kill("SIGKILL"); fs.writeFileSync(path.join(output, "proxy.log"), proxyLog); fs.writeFileSync(path.join(output, "stdout.txt"), stdout); fs.writeFileSync(path.join(output, "stderr.txt"), stderr); }
+const records = fs.existsSync(ledger) ? fs.readFileSync(ledger, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse) : []; const forwarded = records.filter((x) => x.decision === "forwarded"); const resultPath = path.join(out, "result.json"); const result = fs.existsSync(resultPath) ? JSON.parse(fs.readFileSync(resultPath, "utf8")) : null;
+const sha = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+const receipt = { schema: "d4-p13.current-pr-e2e-receipt/v1", run, startedAt, nativeExitCode: code, binarySha256: freeze.binary.sha256, taskSha256: freeze.task.sha256, freezeSha256: sha(path.join(HERE, "FREEZE.json")), candidate: item, forwardedRequests: forwarded.length, charged: { inputTokens: forwarded.reduce((n, x) => n + (x.chargedInputTokens ?? 0), 0), outputTokens: forwarded.reduce((n, x) => n + (x.chargedOutputTokens ?? 0), 0) }, observedModels: forwarded.map((x) => x.observedModel), requirementsStatus: result?.status ?? null, stopCause: result?.stop_cause ?? null, statuses: Object.fromEntries((result?.requirements ?? []).map((x) => [x.id, x.status])), findings: (result?.findings ?? []).map((x) => ({ requirement: x.requirement_id, kind: x.claim_kind, path: x.path, commit: x.commit, revision: x.revision })), resultSha256: result ? sha(resultPath) : null };
+fs.writeFileSync(path.join(output, "receipt.json"), `${JSON.stringify(receipt, null, 2)}\n`); console.log(JSON.stringify(receipt, null, 2)); process.exit(code === 0 ? 0 : 5);

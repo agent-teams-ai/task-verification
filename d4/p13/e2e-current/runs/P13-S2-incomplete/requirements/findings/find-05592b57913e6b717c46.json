@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-05592b57913e6b717c46",
+  "candidate_id": "cand-fe8672217b13b05c6455f917",
+  "run_id": "run-a9a9625fe64f90b6e91b362d",
+  "requirement_id": "R1.3",
+  "path": "internal/worker/expiry.go",
+  "side": "new",
+  "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+  "observation_id": "obs-621f7db464c36ae3",
+  "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+  "start_line": 28,
+  "end_line": 42,
+  "claim": "The sweeper sets the re-armed window start to the sweep's supplied instant in UTC.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:01:03.9853385Z"
+}

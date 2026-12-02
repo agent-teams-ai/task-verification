@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-d54cf8bfa03decef0551",
+  "candidate_id": "cand-fe8672217b13b05c6455f917",
+  "run_id": "run-a9a9625fe64f90b6e91b362d",
+  "requirement_id": "R2",
+  "path": "internal/admission/handler.go",
+  "side": "new",
+  "commit": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+  "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c",
+  "observation_id": "obs-90888c28598b321d",
+  "evidence_sha256": "sha256:1161f84bfc8a5891394b5031cc9569ad4de8d6d12151b0ec94383dd221d133f6",
+  "start_line": 76,
+  "end_line": 88,
+  "claim": "Admission refuses a closed tenant before attempting to charge the ledger, irrespective of remaining quota.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:01:04.0040067Z"
+}

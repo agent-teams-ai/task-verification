@@ -1,0 +1,26 @@
+run: P13-S1-control
+candidate: cand-0f87c81d970722deb6209100
+requests: 4/12
+findings: 7
+artifacts: D:\Project\_d4p1\tv\d4\p13\e2e-current\runs\P13-S1-control\requirements
+REQUIREMENTS_STATUS: completed
+decision: supported: R1, R2, R3; insufficient evidence: R6; ambiguous: R5; optional: R4
+R1 supported_satisfaction: An expired quota window is rolled over without operator action.
+  evidence find-827b8673592176151868 (satisfaction): internal/worker/expiry.go:26-59
+  R1.1 supported_satisfaction (clause of R1): The window is re-armed before the service serves requests after a restart.
+    evidence find-b8a6294a3edecf23795d (satisfaction): cmd/quota-service/main.go:53-73
+  R1.2 supported_satisfaction (clause of R1): An entry that was exhausted becomes admissible once its window has been swept.
+    evidence find-cd7a2dcc1016cb3a2647 (satisfaction): internal/worker/expiry.go:34-45
+  R1.3 supported_satisfaction (clause of R1): The re-armed window starts at the sweep instant.
+    evidence find-8ce1af5865b66c92c022 (satisfaction): internal/worker/expiry.go:28-42
+R2 supported_satisfaction: A closed plan is refused even when quota remains.
+  evidence find-9b99a9fdc46c172f14cf (satisfaction): internal/admission/handler.go:76-88
+R3 supported_satisfaction: Usage recorded before a restart is not forgotten.
+  evidence find-dad3abdd44ffddd85a74 (satisfaction): internal/ledger/store.go:71-88
+R4 optional_improvement (optional): Expose a counter for completed sweeps.
+R5 ambiguous: Sweeps stay cheap enough not to show up in admission latency.
+  open question: the owner did not say what latency budget counts as cheap
+  evidence find-9b98690fb084143ff3cb (satisfaction): cmd/quota-service/main.go:65-73
+R6 insufficient_evidence: The billing reconciler must not double-count a reset.
+  why unresolved: The billing reconciler is outside the authorized repository sources, so its handling of resets cannot be established.
+unresolved mandatory requirements: R5, R6

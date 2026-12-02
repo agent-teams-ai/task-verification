@@ -1,0 +1,17 @@
+run: P13-S1-short-intent
+candidate: cand-0f87c81d970722deb6209100
+requests: 7/12
+findings: 4
+artifacts: D:\Project\_d4p1\tv\d4\p13\e2e-short\runs\P13-S1-short-intent\requirements
+REQUIREMENTS_STATUS: completed
+decision: supported: R2, R3, R4; ambiguous: R1
+R1 ambiguous: Expired persisted quota windows must reliably roll over after a restart, restoring their allowance and persisting the rolled-over state.
+  open question: The owner does not specify whether rollover must happen only at startup or also on admission, nor how missed window intervals are aligned.
+  evidence find-7da0293629a14d724a30 (satisfaction): internal/worker/expiry.go:30-42
+R2 supported_satisfaction: Preserve recorded usage across restarts for windows that have not expired.
+  evidence find-77fb90ecabdabda5a327 (satisfaction): internal/worker/expiry.go:30-35
+R3 supported_satisfaction: Continue rolling over expired windows during normal operation via the periodic sweeper, leaving unexpired windows untouched.
+  evidence find-31985eed8abd4c8a5199 (satisfaction): internal/worker/expiry.go:50-59
+R4 supported_satisfaction: Preserve atomic quota admission so concurrent requests cannot both spend the last unit.
+  evidence find-9510ded1a389ae5564e6 (satisfaction): internal/ledger/store.go:110-135
+unresolved mandatory requirements: R1

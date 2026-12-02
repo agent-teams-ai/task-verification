@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-9510ded1a389ae5564e6",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-00aceb09fbe4716d24e1b147",
+  "requirement_id": "R4",
+  "path": "internal/ledger/store.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+  "observation_id": "obs-47ed362063763156",
+  "evidence_sha256": "sha256:9c4969c8232f459889ac7c91d95866e7a7b202c6d21d87f41764a743bea18326",
+  "start_line": 110,
+  "end_line": 135,
+  "claim": "Admission still holds the store mutex across the quota check, increment, and save.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T16:04:57.3362639Z"
+}
