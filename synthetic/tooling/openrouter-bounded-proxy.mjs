@@ -53,10 +53,38 @@ const num = (value, fallback) => (value === undefined ? fallback : Number(value)
 
 const OFFLINE = Boolean(args.offline);
 const INSECURE_UPSTREAM = Boolean(args['allow-insecure-upstream']);
-const UPSTREAM_BASE = (args.upstream ?? process.env.OPENROUTER_BASE_URL ?? '')
+
+// D12-B3 provider amendment. Sub2API is an explicit alternative inference
+// endpoint, never a fallback: when it is selected the OpenRouter variables are
+// not read, and the key is loaded from a private file rather than argv or env.
+const PROVIDER = (process.env.D12_INFERENCE_PROVIDER ?? '').trim();
+const SUB2API = PROVIDER === 'sub2api';
+if (PROVIDER !== '' && !SUB2API) {
+  process.stderr.write(`proxy: unknown D12_INFERENCE_PROVIDER ${PROVIDER}; expected sub2api\n`);
+  process.exit(2);
+}
+const readKeyFile = (name) => {
+  const file = (process.env[name] ?? '').trim();
+  if (file === '') {
+    process.stderr.write(`proxy: ${name} is not set; refusing to start\n`);
+    process.exit(2);
+  }
+  try {
+    return fs.readFileSync(file, 'utf8').trim();
+  } catch {
+    process.stderr.write(`proxy: ${name} could not be read; refusing to start\n`);
+    process.exit(2);
+  }
+};
+const UPSTREAM_BASE = (SUB2API
+  ? (process.env.D12_INFERENCE_BASE_URL ?? '')
+  : (args.upstream ?? process.env.OPENROUTER_BASE_URL ?? ''))
   .trim()
   .replace(/\/+$/, '');
-const API_KEY = (process.env.OPENROUTER_API_KEY ?? '').trim();
+const API_KEY = SUB2API
+  ? readKeyFile('D12_INFERENCE_API_KEY_FILE')
+  : (process.env.OPENROUTER_API_KEY ?? '').trim();
+const PROVIDER_MODEL = SUB2API ? (process.env.D12_INFERENCE_MODEL ?? '').trim() : '';
 
 const STAGE = typeof args.stage === 'string' ? args.stage : 'unlabelled';
 const LEDGER = typeof args.ledger === 'string' ? args.ledger : null;
@@ -134,12 +162,33 @@ if (!OFFLINE) {
     process.stderr.write('proxy: OPENROUTER_API_KEY is not set; refusing to start\n');
     process.exit(2);
   }
-  const schemeOk = INSECURE_UPSTREAM
-    ? /^https?:\/\/[^/]+/.test(UPSTREAM_BASE)
-    : /^https:\/\/[^/]+/.test(UPSTREAM_BASE);
-  if (!schemeOk) {
-    process.stderr.write('proxy: upstream is not an https origin; refusing to start\n');
-    process.exit(2);
+  if (SUB2API) {
+    if (PROVIDER_MODEL === '') {
+      process.stderr.write('proxy: D12_INFERENCE_MODEL is not set; refusing to start\n');
+      process.exit(2);
+    }
+    let upstream;
+    try {
+      upstream = new URL(UPSTREAM_BASE);
+    } catch {
+      process.stderr.write('proxy: D12_INFERENCE_BASE_URL is not a URL; refusing to start\n');
+      process.exit(2);
+    }
+    // The only permitted plain-HTTP upstream is the verified loopback gateway.
+    // This is the explicit exception; it never widens to a routable host.
+    const loopback = upstream.hostname === '127.0.0.1' || upstream.hostname === 'localhost' || upstream.hostname === '::1';
+    if (upstream.protocol !== 'http:' || !loopback) {
+      process.stderr.write('proxy: Sub2API upstream must be http on loopback; refusing to start\n');
+      process.exit(2);
+    }
+  } else {
+    const schemeOk = INSECURE_UPSTREAM
+      ? /^https?:\/\/[^/]+/.test(UPSTREAM_BASE)
+      : /^https:\/\/[^/]+/.test(UPSTREAM_BASE);
+    if (!schemeOk) {
+      process.stderr.write('proxy: upstream is not an https origin; refusing to start\n');
+      process.exit(2);
+    }
   }
 }
 
@@ -342,12 +391,18 @@ const server = http.createServer(async (req, res) => {
   // Re-serializing the parsed body and injecting a missing output ceiling can each
   // grow the payload, so this is a second, independent pre-dispatch refusal instead
   // of an assumption that the forwarded body equals the received body.
-  let injectedOutput = null;
-  if (parsed !== null && typeof parsed === 'object' && declaredOutput === undefined) {
-    parsed.max_output_tokens = REQ_OUTPUT_CEILING;
-    injectedOutput = REQ_OUTPUT_CEILING;
+  	let injectedOutput = null;
+	if (parsed !== null && typeof parsed === 'object' && declaredOutput === undefined) {
+	  parsed.max_output_tokens = REQ_OUTPUT_CEILING;
+	  injectedOutput = REQ_OUTPUT_CEILING;
+	}
+	// The frozen request names the OpenRouter model id. Sub2API exposes the same
+	// model without the vendor prefix; both arms are rewritten identically and the
+	// reply must name the mapped id.
+  if (SUB2API && parsed !== null && typeof parsed === 'object') {
+    parsed.model = PROVIDER_MODEL;
   }
-  const payload = parsed === null ? raw : Buffer.from(JSON.stringify(parsed), 'utf8');
+	const payload = parsed === null ? raw : Buffer.from(JSON.stringify(parsed), 'utf8');
   const forwardedBytes = payload.length;
   // Only the provable byte bound has a forwarded-byte form; 'estimate' is a
   // fixture-only mode with no hard bound to preserve (see INPUT_ENFORCEMENT).
@@ -395,7 +450,8 @@ const server = http.createServer(async (req, res) => {
     state.reservedOutput -= reservedOut;
     const usagePresent = usage !== null && usage !== undefined;
     // Identity is verified on the reply, never assumed from the request.
-    const modelMismatch = ENFORCE_IDENTITY && observed.model !== null && observed.model !== PINNED_MODEL;
+    const expectedModel = SUB2API ? PROVIDER_MODEL : PINNED_MODEL;
+	const modelMismatch = ENFORCE_IDENTITY && observed.model !== null && observed.model !== expectedModel;
     const modelUnverified = ENFORCE_IDENTITY && REQUIRE_OBSERVED_MODEL && observed.model === null;
     const providerMismatch =
       ENFORCE_IDENTITY &&
@@ -440,8 +496,10 @@ const server = http.createServer(async (req, res) => {
       inputTokensEstimate: estIn,
       injectedMaxOutputTokens: injectedOutput,
       status,
-      observedModel: observed.model,
-      observedProvider: observed.provider,
+      	  requestedModel: model,
+  forwardedModel: SUB2API ? PROVIDER_MODEL : model,
+	  observedModel: observed.model,
+	  observedProvider: observed.provider,
       identityEnforced: ENFORCE_IDENTITY,
       identityVerified: !modelMismatch && !modelUnverified,
       providerVerified: !providerMismatch && observed.provider !== null,

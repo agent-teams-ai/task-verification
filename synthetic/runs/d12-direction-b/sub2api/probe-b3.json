@@ -1,0 +1,92 @@
+{
+ "schema": "d12-direction-b.sub2api-probe-b3/v1",
+ "checkedAt": "2026-12-02T13:44:40Z",
+ "endpoint": {
+  "provider": "Sub2API",
+  "baseUrl": "http://127.0.0.1:8080/v1",
+  "container": "sub2api",
+  "containerId": "c2f47b68f609",
+  "image": "weishaw/sub2api:latest",
+  "imageDigest": "sha256:2fae951d1050f0e0d4d62c1691af9ff919439201f3fec0b5ab7f4aefee83a8fa",
+  "created": "2026-12-02T12:35:01.965600982Z",
+  "health": "healthy",
+  "ports": "0.0.0.0:8080->8080/tcp",
+  "composeFile": "D:\\Project\\sub2api-standalone\\sub2api\\docker-compose.local.yml",
+  "separateDeploymentNotUsed": {
+   "container": "c19r1-sub2api",
+   "port": "127.0.0.1:18081"
+  }
+ },
+ "authentication": {
+  "unauthenticatedModels": 401,
+  "unauthenticatedCode": "API_KEY_REQUIRED",
+  "authenticatedModels": 200,
+  "modelCount": 31,
+  "selectedModel": "gpt-6.1-terra",
+  "selectedModelListed": true,
+  "credential": "approved local Sub2API key from the existing OpenCode provider; loaded from a private file, never printed or committed"
+ },
+ "protocolProbes": [
+  {
+   "name": "structured-output",
+   "endpoint": "/v1/responses",
+   "status": 200,
+   "elapsedMs": 2658,
+   "schemaValid": true,
+   "observedModel": "gpt-6.1-terra",
+   "usage": {
+    "input_tokens": 4121,
+    "output_tokens": 12
+   }
+  },
+  {
+   "name": "function-call",
+   "endpoint": "/v1/responses",
+   "status": 200,
+   "elapsedMs": 2291,
+   "callName": "submit",
+   "arguments": "{\"answer\":42}",
+   "callIdPresent": true,
+   "usage": {
+    "input_tokens": 4131,
+    "output_tokens": 30
+   }
+  },
+  {
+   "name": "tool-result-continuation",
+   "endpoint": "/v1/responses",
+   "status": 200,
+   "elapsedMs": 1829,
+   "outputTypes": [
+    "message"
+   ],
+   "text": "Submitted 7.",
+   "usage": {
+    "input_tokens": 4155,
+    "output_tokens": 8
+   }
+  },
+  {
+   "name": "streaming",
+   "endpoint": "/v1/responses",
+   "status": 200,
+   "contentType": "text/event-stream",
+   "elapsedMs": 1862,
+   "terminalEvent": "response.completed",
+   "usagePresent": true
+  },
+  {
+   "name": "reasoning-effort-low",
+   "endpoint": "/v1/responses",
+   "status": 200,
+   "elapsedMs": 1566,
+   "reasoningTokens": 0
+  }
+ ],
+ "quota": {
+  "authenticatedInferenceSucceeded": true,
+  "insufficientBalanceObserved": false,
+  "note": "The account now authorizes inference. The gateway does not expose a USD price; token usage is recorded from its responses."
+ },
+ "requests": []
+}

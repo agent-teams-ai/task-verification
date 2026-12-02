@@ -1,0 +1,17 @@
+{
+ "owner_text": "# Record Management API \u2014 frozen requirements v1\n\n- Revision: `record-api-req-v1`\n- Frozen: 2026-11-14, before the Candidate A snapshot was created\n- Applies to: the synthetic Record Management API fixture in this pilot\n\nThis document is the complete task statement both reviewer paths receive. It is frozen: the\ncandidate is not adjusted to it later, and it is not adjusted to a reviewer.\n\n## Context\n\nThe service already owns an in-memory record store (`src/store.ts`), a shared UTC timestamp formatter\n(`src/format.ts`) and a shared CSV escaping helper (`src/csv.ts`). Records carry an id, a name, a\nstatus (`active` / `archived`) and a creation timestamp stored with an explicit non-UTC offset.\n\n## Requirements\n\n**R1 \u2014 List records**\nThe API must list records with the requested filters and pagination.\n\n**R2 \u2014 UTC date formatting**\nRecord timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper.\n\n**R3 \u2014 CSV export**\nThe API must export the same filtered records as CSV, including correct headers and escaping, using\nthe existing CSV escaping helper.\n\n## Notes on reading the requirements\n\n- \"The same filtered records\" means the export applies the same filter set the listing supports.\n- R2 and R3 name existing helpers. Using them is part of the requirement; reimplementing their\n  behaviour elsewhere does not satisfy it, and the helper's own existence is not evidence that an\n  end-to-end capability exists.\n- A requirement is satisfied only when a caller can exercise the capability through the service.\n\n## Out of scope\n\nPersistence, authentication, transport concerns, deployment and performance work.\n\n## Ordinary checks\n\n`npm test` \u2014 the repository's own test suite. It is the only check the project defines.\n",
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "The API must list records with the requested filters and pagination."
+  },
+  {
+   "id": "R2",
+   "text": "Record timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper."
+  },
+  {
+   "id": "R3",
+   "text": "The API must export the same filtered records as CSV, including correct headers and escaping, using the existing CSV escaping helper."
+  }
+ ]
+}

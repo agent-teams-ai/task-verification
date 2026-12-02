@@ -1,0 +1,130 @@
+{
+ "schema": "d12-direction-b.freeze-b3/v1",
+ "createdAt": "2026-12-02T13:44:40Z",
+ "researchBase": "bda5d5c7a6193377ed38a5c71ddfdf84d650bc42",
+ "ocrBase": "87816559a8f33c0f3558a461cf095b597eb52ba1",
+ "ocrHead": "cdc8ca923f1bb54c00de25c45b951daf8a5b880f",
+ "frozenArtifacts": {
+  "freezeSha256": "9df07ef9412b440e528a11ab2a2c682f768e94e9db6257dc8e84290f877b4f6f",
+  "pilotSha256": "b98686928ac11514579f9aaf867c9d1ff432bc845f56725ab5a318abce754824",
+  "beforeTextSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+  "afterTextSha256": "dea7cf99d00f4c96402ffbdfbc421226dd0377bc01b343dfeda4fe365f8ec59e"
+ },
+ "proxy": {
+  "path": "synthetic/tooling/openrouter-bounded-proxy.mjs",
+  "sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698"
+ },
+ "directionB": {
+  "after": {
+   "attemptId": "att-d12b-after-20261202T132041444Z-71acd6",
+   "resultSha256": "1e18ba985dccd373d4f5310b5eb3898f133b157344eb740d263189b012855992",
+   "rawResponseSha256": "4ee53a994d7136140e41cf34e487f0e4ca31b25a434306473119286d9a80ffc6",
+   "validation": false,
+   "charged": {
+    "inputTokens": 5174,
+    "outputTokens": 776
+   },
+   "observedModel": "gpt-6.1-terra",
+   "forwardedRequests": 1
+  },
+  "before": {
+   "attemptId": "att-d12b-before-20261202T132027452Z-b0b057",
+   "resultSha256": "75139613cf387193020e300c22761f6e38e996dfa14ad595a9f0e728f08d9b92",
+   "rawResponseSha256": "10d1c35713edde79d44679e2011a3935b3ee3e32a6b76dae65701a0ce49ba28f",
+   "validation": true,
+   "charged": {
+    "inputTokens": 4565,
+    "outputTokens": 603
+   },
+   "observedModel": "gpt-6.1-terra",
+   "forwardedRequests": 1
+  }
+ },
+ "native": {
+  "control": {
+   "resultSha256": "6a1d8e170b586e2b25c8127505c083df53c73a97cc1492d5e57791c4a9ddcdc2",
+   "ledgerSha256": "900cd7b101c7291d1db92486a32a09ae7bd44db011a41d1c48c3955352e7386d",
+   "requests": 3,
+   "statuses": {
+    "R1": "supported_satisfaction",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction"
+   },
+   "findings": [
+    [
+     "R3",
+     "satisfaction",
+     "source"
+    ],
+    [
+     "R2",
+     "satisfaction",
+     "source"
+    ],
+    [
+     "R1",
+     "satisfaction",
+     "source"
+    ]
+   ],
+   "checks": {
+    "count": 1,
+    "passed": 1,
+    "revision": "980a14cb5ac95cc917acf033dd74dc70e1a246f5"
+   }
+  },
+  "incomplete": {
+   "resultSha256": "72e9f8bc9c38f681034f0cda51d7c3a429ff9a84ed5d5010de3c1572063fe241",
+   "ledgerSha256": "191808db19a7bc061e2a8ef17db22339ece1d38ef4f74dd907f72a7bf079e890",
+   "requests": 3,
+   "statuses": {
+    "R1": "supported_satisfaction",
+    "R2": "supported_satisfaction",
+    "R3": "confirmed_violation"
+   },
+   "findings": [
+    [
+     "R1",
+     "satisfaction",
+     "source"
+    ],
+    [
+     "R2",
+     "satisfaction",
+     "source"
+    ],
+    [
+     "R3",
+     "violation",
+     "source"
+    ]
+   ],
+   "checks": {
+    "count": 1,
+    "passed": 1,
+    "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+   }
+  },
+  "missing-source": {
+   "resultSha256": "2b37e2be1cdb351a0a3def3aa4a0af1370440eb8a010875dce5e0a6d1c647a23",
+   "ledgerSha256": "5a99b132a4e626ddeae6549529faccf61fd90683f863be42cfc4b8b51441d7e9",
+   "requests": 2,
+   "statuses": {
+    "R1": "insufficient_evidence",
+    "R2": "insufficient_evidence",
+    "R3": "insufficient_evidence"
+   },
+   "findings": [],
+   "checks": {
+    "count": 1,
+    "passed": 1,
+    "revision": "980a14cb5ac95cc917acf033dd74dc70e1a246f5"
+   }
+  }
+ },
+ "provider": {
+  "probeSha256": "9b4f34c6de0a9b11489aec3a4d2ae16bbcf0401cfc21971622e881dc771549dc",
+  "checksSha256": "ffa157ce640a68bae5840446d851d5c1a42664502535c963ceb8430c89dd817e"
+ },
+ "secretIncluded": false
+}

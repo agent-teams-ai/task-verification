@@ -1,0 +1,19 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-6930de8220d5def6826b",
+  "candidate_id": "cand-a3be655ac22ab33e0f1035a7",
+  "run_id": "run-7ff03a55624119761bfd00b0",
+  "requirement_id": "R3",
+  "evidence_kind": "source",
+  "path": "src/router.ts",
+  "side": "new",
+  "commit": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "revision": "1ddcb81abb837b8362733a723e4645e3254f73ee",
+  "observation_id": "obs-c9b90bff59900a5f",
+  "evidence_sha256": "sha256:925d9d11d45f10a0e30a6036cebd97053cece2c889bb2abd62f8c83e6b9239d0",
+  "start_line": 23,
+  "end_line": 40,
+  "claim": "The complete service router exposes only health and JSON record listing routes and returns 404 for every other request, so callers cannot exercise a CSV export.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T13:29:19.2283825Z"
+}

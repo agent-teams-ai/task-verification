@@ -1,0 +1,69 @@
+{
+  "schema": "d12-direction-b.attempt-result/v1",
+  "attemptId": "att-d12b-before-20261202T132027452Z-b0b057",
+  "pilotId": "single-pr-candidate-a",
+  "arm": "before",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T13:20:27.451Z",
+  "endedAt": "2026-12-02T13:20:41.184Z",
+  "elapsedMs": 13022,
+  "outcome": "completed",
+  "modelResult": {
+    "ok": true,
+    "usage": {
+      "inputTokens": 4565,
+      "outputTokens": 603,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    },
+    "receipt": {
+      "executionRef": "exec_d12-direction-b-before-a1-p",
+      "requestRef": "d12-direction-b-before-a1-r",
+      "accountRef": "openrouter-primary",
+      "authorizationEpoch": 1,
+      "taskId": "d12-direction-b-before",
+      "attempt": 1,
+      "profileId": "synthetic-d12-direction-b",
+      "model": "openai/gpt-6.1-terra",
+      "observedModel": "gpt-6.1-terra",
+      "responseId": "resp_0ea01029d2affc5a016b101b1e3d0087d2a97f00754dd0004a",
+      "requestSha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040",
+      "outputSha256": "10d1c35713edde79d44679e2011a3935b3ee3e32a6b76dae65701a0ce49ba28f"
+    },
+    "cleanup": "closed"
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "execution": {
+    "forwardedBodies": 1,
+    "forwardedRequests": 1,
+    "refusals": [],
+    "charged": {
+      "inputTokens": 4565,
+      "outputTokens": 603
+    },
+    "usageReliable": true,
+    "settlement": {
+      "state": "settled",
+      "settledUsd": 0.00872125
+    },
+    "observed": [
+      {
+        "status": 200,
+        "model": "gpt-6.1-terra",
+        "provider": null,
+        "identityVerified": true,
+        "providerVerified": false,
+        "halted": null
+      }
+    ]
+  },
+  "transport": {
+    "directProviderEgress": false,
+    "credentialHolder": "bounded-proxy-only",
+    "note": "cost is reconciled from the proxy ledger's reported usage; the provider account is not read directly"
+  },
+  "rawResponsePath": "synthetic/runs/d12-direction-b/attempts/att-d12b-before-20261202T132027452Z-b0b057/raw/response.txt"
+}

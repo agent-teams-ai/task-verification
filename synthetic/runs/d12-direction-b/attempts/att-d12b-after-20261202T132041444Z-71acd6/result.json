@@ -1,0 +1,80 @@
+{
+  "schema": "d12-direction-b.attempt-result/v1",
+  "attemptId": "att-d12b-after-20261202T132041444Z-71acd6",
+  "pilotId": "single-pr-candidate-a",
+  "arm": "after",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T13:20:41.441Z",
+  "endedAt": "2026-12-02T13:20:56.933Z",
+  "elapsedMs": 15357,
+  "outcome": "completed",
+  "modelResult": {
+    "ok": true,
+    "usage": {
+      "inputTokens": 5174,
+      "outputTokens": 776,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    },
+    "receipt": {
+      "executionRef": "exec_d12-direction-b-after-a1-p",
+      "requestRef": "d12-direction-b-after-a1-r",
+      "accountRef": "openrouter-primary",
+      "authorizationEpoch": 1,
+      "taskId": "d12-direction-b-after",
+      "attempt": 1,
+      "profileId": "synthetic-d12-direction-b",
+      "model": "openai/gpt-6.1-terra",
+      "observedModel": "gpt-6.1-terra",
+      "responseId": "resp_08d43762bab4b7fc016b101b2b4cb487d2b060491167cb501f",
+      "requestSha256": "d9fe00a947ab97dacb4718ba566c21e1b06fbb1c5040cc6537bb2cf44e1c076f",
+      "outputSha256": "4ee53a994d7136140e41cf34e487f0e4ca31b25a434306473119286d9a80ffc6"
+    },
+    "cleanup": "closed"
+  },
+  "validation": {
+    "ok": false,
+    "errors": [
+      {
+        "code": "INVALID_EVIDENCE_REFERENCE",
+        "requirementId": "R1",
+        "detail": "unknown check id: package.json#scripts.test"
+      },
+      {
+        "code": "INVALID_EVIDENCE_REFERENCE",
+        "requirementId": "R2",
+        "detail": "unknown check id: package.json#scripts.test"
+      }
+    ]
+  },
+  "execution": {
+    "forwardedBodies": 1,
+    "forwardedRequests": 1,
+    "refusals": [],
+    "charged": {
+      "inputTokens": 5174,
+      "outputTokens": 776
+    },
+    "usageReliable": true,
+    "settlement": {
+      "state": "settled",
+      "settledUsd": 0.0103475
+    },
+    "observed": [
+      {
+        "status": 200,
+        "model": "gpt-6.1-terra",
+        "provider": null,
+        "identityVerified": true,
+        "providerVerified": false,
+        "halted": null
+      }
+    ]
+  },
+  "transport": {
+    "directProviderEgress": false,
+    "credentialHolder": "bounded-proxy-only",
+    "note": "cost is reconciled from the proxy ledger's reported usage; the provider account is not read directly"
+  },
+  "rawResponsePath": "synthetic/runs/d12-direction-b/attempts/att-d12b-after-20261202T132041444Z-71acd6/raw/response.txt"
+}

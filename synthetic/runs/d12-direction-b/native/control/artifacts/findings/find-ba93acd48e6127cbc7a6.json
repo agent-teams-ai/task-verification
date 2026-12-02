@@ -1,0 +1,19 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-ba93acd48e6127cbc7a6",
+  "candidate_id": "cand-b636536470215e12c3e405f5",
+  "run_id": "run-c44a2ad4fd08d119572720ea",
+  "requirement_id": "R1",
+  "evidence_kind": "source",
+  "path": "src/records.ts",
+  "side": "new",
+  "commit": "980a14cb5ac95cc917acf033dd74dc70e1a246f5",
+  "revision": "2a9c446998af3f38165cd63521579ec46424828c",
+  "observation_id": "obs-1e61fa4f1582135b",
+  "evidence_sha256": "sha256:cf2899ec5a0dd4b754322fbbf29aad154e4ea3f81c23c75bc68dfa712d401f04",
+  "start_line": 58,
+  "end_line": 107,
+  "claim": "Listing filters by status and name, slices the filtered results by offset and limit, and reports total and pagination metadata; the router exposes it at GET /records.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T13:28:46.9799522Z"
+}

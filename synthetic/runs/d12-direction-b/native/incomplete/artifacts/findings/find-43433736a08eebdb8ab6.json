@@ -1,0 +1,19 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-43433736a08eebdb8ab6",
+  "candidate_id": "cand-a3be655ac22ab33e0f1035a7",
+  "run_id": "run-7ff03a55624119761bfd00b0",
+  "requirement_id": "R1",
+  "evidence_kind": "source",
+  "path": "src/records.ts",
+  "side": "new",
+  "commit": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "revision": "965ffcdcfce85df22afe3ace5df636323984aef2",
+  "observation_id": "obs-be4eea9772ff737b",
+  "evidence_sha256": "sha256:bc7bf78fb30e00cdd104bf54b2e521b40f6f7b9fc203e7543ff39669f09e13ad",
+  "start_line": 78,
+  "end_line": 105,
+  "claim": "The listing filters by status and name, slices the filtered set using offset and limit, and reports the total before pagination; the service exposes it through GET /records.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T13:29:19.1226903Z"
+}

@@ -1,0 +1,39 @@
+[
+ {
+  "id": "ordinary-checks",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+  "status": "passed",
+  "exit_code": 0,
+  "exit_code_known": true,
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "revision": "980a14cb5ac95cc917acf033dd74dc70e1a246f5",
+  "environment": "node v24.13.1 on Windows 11; npm test in a detached worktree at the bound head",
+  "files": [
+   "tests/csv.test.ts",
+   "tests/format.test.ts",
+   "tests/records-export.test.ts",
+   "tests/records.test.ts",
+   "tests/store.test.ts"
+  ],
+  "provenance": "operator ran package.json#scripts.test at the candidate head; raw output hash recorded in the research run",
+  "coverage": [
+   {
+    "requirement_id": "R1",
+    "coverage": "exercises",
+    "observed": "committed tests reference the route tokens: \"/records\", limit, nameContains, offset, status"
+   },
+   {
+    "requirement_id": "R2",
+    "coverage": "exercises",
+    "observed": "committed tests reference the route tokens: UTC ISO-8601, createdAt, toUtcIsoString"
+   },
+   {
+    "requirement_id": "R3",
+    "coverage": "exercises",
+    "observed": "committed tests reference the route tokens: \"/records.csv\", text/csv"
+   }
+  ]
+ }
+]

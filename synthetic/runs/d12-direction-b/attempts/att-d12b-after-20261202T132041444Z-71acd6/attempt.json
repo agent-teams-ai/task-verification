@@ -1,0 +1,26 @@
+{
+  "schema": "d12-direction-b.attempt/v1",
+  "attemptId": "att-d12b-after-20261202T132041444Z-71acd6",
+  "pilotId": "single-pr-candidate-a",
+  "arm": "after",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T13:20:41.441Z",
+  "state": "admitted",
+  "requestKey": "ce125e979890a06834fa3d435052bfcb7ac675bfbcc37cafe045cc2dc2503fcb",
+  "bundle": {
+    "jsonSha256": "e85f5bfdca35499136f0c2ec9be4d803e3ba7a801b14d79deeef8ef5aee89b23",
+    "textSha256": "dea7cf99d00f4c96402ffbdfbc421226dd0377bc01b343dfeda4fe365f8ec59e"
+  },
+  "body": {
+    "bytes": 21917,
+    "sha256": "d9fe00a947ab97dacb4718ba566c21e1b06fbb1c5040cc6537bb2cf44e1c076f"
+  },
+  "profile": {
+    "model": "openai/gpt-6.1-terra",
+    "serviceTier": "default",
+    "effort": "medium",
+    "instructionsSha256": "4da69fbd45c777824c3840b9cf0418a3471b75503100b3002d0e7dd55fc29bf8",
+    "schemaSha256": "3bc266b8cc957e8519a22586b0039e6f92c70856d5647779415abebc6064e95b"
+  },
+  "reservationUsd": 0.06104
+}

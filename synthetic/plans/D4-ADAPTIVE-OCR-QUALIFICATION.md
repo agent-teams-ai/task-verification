@@ -747,3 +747,22 @@ returns `403 INSUFFICIENT_BALANCE` before model selection, so no model ran. This
 does **not** alter the `AWAITING_ILIYA_DECISION` status above, does not modify
 PR #15, and is not an adoption. See
 `synthetic/runs/d12-direction-b/REPORT-d12-b2-native.md`.
+
+**D12-B3 evidence hardening and live qualification (2026-12-02, separate
+branch).** A confirmed defect in the D12-B2 semantics is corrected: a passed
+check plus the operator's own `exercises` claim could settle satisfaction
+without an independent source observation. Check evidence is now corroborative;
+check-only satisfaction is inconclusive, a failed exercised check may still
+establish a violation, and the bounded bundle is citable as source observations.
+Operator-supplied check text is single-line and bounded at admission. OCR
+`cdc8ca9` on `exp/d12-b2-evidence-assisted`; PR #15 is still `f504f018`, Draft
+and unmerged.
+
+The reinstalled Sub2API gateway authenticated and inferred with
+`gpt-6.1-terra`. The frozen BEFORE arm matched the oracle 3/3. The AFTER arm's
+raw verdicts also matched but its citations failed the frozen validator because
+the bundle renderer omits the check id; there is no valid AFTER outcome and no
+improvement claim. Three native runs returned the expected control, incomplete
+and missing-source results. This does **not** alter `AWAITING_ILIYA_DECISION`,
+the Option A decision or any authorization, and it is not an adoption. See
+`synthetic/runs/d12-direction-b/REPORT-d12-b3-hardening.md`.

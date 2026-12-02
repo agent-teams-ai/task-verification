@@ -1,0 +1,57 @@
+{
+  "schema": "d12-direction-b.sub2api-amendment-b3/v1",
+  "createdAt": "2026-12-02T13:50:00Z",
+  "status": "applied_and_qualified",
+  "researchBase": "bda5d5c7a6193377ed38a5c71ddfdf84d650bc42",
+  "ocrHead": "cdc8ca923f1bb54c00de25c45b951daf8a5b880f",
+  "endpoint": {
+    "provider": "Sub2API",
+    "baseUrl": "http://127.0.0.1:8080/v1",
+    "container": "sub2api",
+    "imageDigest": "sha256:2fae951d1050f0e0d4d62c1691af9ff919439201f3fec0b5ab7f4aefee83a8fa",
+    "health": "healthy",
+    "olderDeploymentUsed": false
+  },
+  "selection": {
+    "frozenModel": "openai/gpt-6.1-terra",
+    "providerModel": "gpt-6.1-terra",
+    "bothArmsUseSameModel": true,
+    "fallback": "none"
+  },
+  "inputs": {
+    "D12_INFERENCE_PROVIDER": "sub2api",
+    "D12_INFERENCE_BASE_URL": "http://127.0.0.1:8080/v1",
+    "D12_INFERENCE_API_KEY_FILE": "private local file; value not recorded",
+    "D12_INFERENCE_MODEL": "gpt-6.1-terra"
+  },
+  "boundary": {
+    "component": "synthetic/tooling/openrouter-bounded-proxy.mjs",
+    "requestModelPolicy": "the frozen request model must equal openai/gpt-6.1-terra",
+    "forwardedModel": "rewritten to gpt-6.1-terra only in sub2api mode",
+    "observedIdentity": "the reply model must equal gpt-6.1-terra",
+    "insecureUpstream": "http is allowed only for 127.0.0.1, localhost or ::1; any other host is refused",
+    "credentialHolder": "proxy only, read from the private file; never in argv, env value or logs",
+    "accounting": "proxy request and token ledger; the gateway exposes no USD price",
+    "openRouterFallback": false,
+    "productDependency": false
+  },
+  "qualification": {
+    "authenticatedModels": 200,
+    "modelCount": 31,
+    "structuredOutput": true,
+    "functionCalling": true,
+    "toolResultContinuation": true,
+    "streaming": true,
+    "usageReporting": true,
+    "observedModel": "gpt-6.1-terra"
+  },
+  "safety": {
+    "balanceModified": false,
+    "databaseModified": false,
+    "adminCredentialsModified": false,
+    "sub2apiServerModified": false,
+    "openRouterUsed": false,
+    "ocrPrMerged": false,
+    "deployed": false
+  }
+}

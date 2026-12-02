@@ -60,17 +60,23 @@ arms against the USD 0.15 ceiling; they are not Sub2API prices.
 
 ## Current status
 
-`D12_B2_PARTIAL — IMPLEMENTED; LIVE_ACCESS_BLOCKED`
+`D12_B3_COMPLETE — EVIDENCE_HARDENED; LIVE_QUALIFIED`
 
-The offline protocol passes 14/14 tests and is byte-reproducible. The subsequent
-local Sub2API attempt found a valid credential but the gateway returned
-`403 INSUFFICIENT_BALANCE` before model selection; no inference was dispatched.
-There is no live verdict, accuracy, latency or cost result. The hidden evaluator
-was not read, and the D4 architecture decision is unchanged. See
-`REPORT-direction-b-sub2api.md` and `sub2api/provider-amendment.json`.
+D12-B3 corrected the D12-B2 defect where a passed check plus the operator's own
+`exercises` claim could satisfy a requirement. Check evidence is now
+corroborative: satisfaction also needs a source observation of the same
+behaviour; a check-only satisfaction is inconclusive. The bounded bundle is
+citable as source observations, and operator check text is single-line and
+bounded at admission. OCR branch `exp/d12-b2-evidence-assisted` is at
+`cdc8ca9`; PR #15 is still `f504f018`, Draft and unmerged.
 
-The evidence representation is now implemented in the native investigator on the
-separate OCR branch `exp/d12-b2-evidence-assisted` (`452c0a1`, tests `8781655`).
-Twelve deterministic cases and the versioned native-equivalence regression pass;
-no model ran, PR #15 is untouched, and the D4 status is still
-`AWAITING_ILIYA_DECISION`. See `REPORT-d12-b2-native.md`.
+Sub2API now authenticates and infers. `gpt-6.1-terra` passed schema, tool-call,
+multi-turn, streaming and identity probes. The frozen BEFORE arm was valid and
+matched the oracle 3/3. The AFTER arm's raw verdicts also matched 3/3 but the
+frozen validator rejected its check citations because the rendered bundle omits
+the check id; no improvement is claimed and AFTER was not retried. Three native
+runs (control, incomplete, missing-source) returned the expected verdicts. See
+`REPORT-d12-b3-hardening.md` and `FREEZE-B3.json`.
+
+The offline protocol still passes 14/14 tests and the frozen hashes still
+verify. D4 remains `AWAITING_ILIYA_DECISION`.

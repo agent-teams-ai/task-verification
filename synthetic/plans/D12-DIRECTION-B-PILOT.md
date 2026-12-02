@@ -216,3 +216,44 @@ still refuses authenticated requests with `403 INSUFFICIENT_BALANCE`.
 Full report: `synthetic/runs/d12-direction-b/REPORT-d12-b2-native.md`.
 Recommendation: keep it research-only pending live evaluation and Iliya's
 architecture confirmation.
+
+## 14. Evidence hardening and live qualification (D12-B3)
+
+**Status: `D12_B3_COMPLETE — EVIDENCE_HARDENED; LIVE_QUALIFIED`.**
+
+D12-B2 allowed a passed check plus the caller's own `exercises` coverage claim
+to settle `supported_satisfaction`. The coverage claim is operator text and is
+not validated against the assertions, so a green suite that never reaches the
+requirement could complete it. This section records the correction and the live
+stage; it does not rewrite sections 1–13 or the frozen bundles.
+
+| | |
+| --- | --- |
+| OCR branch | `exp/d12-b2-evidence-assisted` |
+| OCR base | `87816559a8f33c0f3558a461cf095b597eb52ba1` |
+| Correction | `cdc8ca923f1bb54c00de25c45b951daf8a5b880f` |
+| Research base | `bda5d5c7a6193377ed38a5c71ddfdf84d650bc42` |
+| PR #15 / `main` | `f504f018` Draft / `5da4f4f` unchanged |
+
+The rule now enforced is: a check corroborates an independently observed
+behaviour; it never establishes satisfaction by itself. A check-only
+satisfaction settles `insufficient_evidence` with an explicit reason. A failed
+exercised check still supports a violation, and contradictory exercised checks
+still settle as inconclusive. The bounded bundle is recorded as source
+observations so it retains a legitimate citation path, and operator-supplied
+check text is single-line and bounded at admission.
+
+Live: the reinstalled Sub2API at `http://127.0.0.1:8080/v1` authenticated 31
+models; `gpt-6.1-terra` passed schema, function-call, tool-result continuation,
+streaming and identity probes. The frozen arms ran once each. BEFORE was valid
+and matched the oracle 3/3 (R1 satisfied, R2 satisfied, R3 violated). AFTER's
+raw verdicts also matched 3/3 but the frozen validator rejected its check
+citations because the bundle renderer never prints the check id
+`ordinary-checks`; AFTER has no valid scored outcome and no improvement is
+claimed. Three native runs returned the expected results: control all supported,
+Candidate A R1/R2 supported with R3 violated, and the missing-source case all
+three inconclusive with a named reason.
+
+Full report: `synthetic/runs/d12-direction-b/REPORT-d12-b3-hardening.md`.
+Evidence manifest: `synthetic/runs/d12-direction-b/FREEZE-B3.json`. OCR note:
+`docs/research/D12-B3-EVIDENCE-HARDENING.md`.

@@ -1,0 +1,147 @@
+{
+ "control": {
+  "id": "ordinary-checks",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+  "status": "passed",
+  "exitCode": 0,
+  "summary": {
+   "tests": 30,
+   "pass": 30,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "testFiles": [
+   "csv.test.ts",
+   "format.test.ts",
+   "records-export.test.ts",
+   "records.test.ts",
+   "store.test.ts"
+  ],
+  "coverage": {
+   "R1": {
+    "covered": true,
+    "routeExercised": true,
+    "files": [
+     "tests/records-export.test.ts",
+     "tests/records.test.ts"
+    ],
+    "behaviorFiles": [
+     "tests/format.test.ts"
+    ],
+    "tokens": [
+     "\"/records\"",
+     "limit",
+     "nameContains",
+     "offset",
+     "status"
+    ],
+    "conflicting": false
+   },
+   "R2": {
+    "covered": true,
+    "routeExercised": true,
+    "files": [
+     "tests/format.test.ts",
+     "tests/records-export.test.ts",
+     "tests/records.test.ts"
+    ],
+    "behaviorFiles": [],
+    "tokens": [
+     "UTC ISO-8601",
+     "createdAt",
+     "toUtcIsoString"
+    ],
+    "conflicting": false
+   },
+   "R3": {
+    "covered": true,
+    "routeExercised": true,
+    "files": [
+     "tests/records-export.test.ts"
+    ],
+    "behaviorFiles": [],
+    "tokens": [
+     "\"/records.csv\"",
+     "text/csv"
+    ],
+    "conflicting": false
+   }
+  },
+  "limitations": [
+   "The command is package.json#scripts.test at the bound head; no check was added, hidden or modified.",
+   "The suite exercises the service in process through handle(), not over HTTP.",
+   "Coverage is a lexical token scan of the committed test files, not a semantic coverage measure."
+  ]
+ },
+ "incomplete": {
+  "id": "ordinary-checks",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+  "status": "passed",
+  "exitCode": 0,
+  "summary": {
+   "tests": 21,
+   "pass": 21,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "testFiles": [
+   "csv.test.ts",
+   "format.test.ts",
+   "records.test.ts",
+   "store.test.ts"
+  ],
+  "coverage": {
+   "R1": {
+    "covered": true,
+    "routeExercised": true,
+    "files": [
+     "tests/records.test.ts"
+    ],
+    "behaviorFiles": [
+     "tests/format.test.ts"
+    ],
+    "tokens": [
+     "\"/records\"",
+     "limit",
+     "nameContains",
+     "offset",
+     "status"
+    ],
+    "conflicting": false
+   },
+   "R2": {
+    "covered": true,
+    "routeExercised": true,
+    "files": [
+     "tests/format.test.ts",
+     "tests/records.test.ts"
+    ],
+    "behaviorFiles": [],
+    "tokens": [
+     "UTC ISO-8601",
+     "createdAt",
+     "toUtcIsoString"
+    ],
+    "conflicting": false
+   },
+   "R3": {
+    "covered": false,
+    "routeExercised": false,
+    "files": [],
+    "behaviorFiles": [],
+    "tokens": [],
+    "conflicting": false
+   }
+  },
+  "limitations": [
+   "The command is package.json#scripts.test at the bound head; no check was added, hidden or modified.",
+   "The suite exercises the service in process through handle(), not over HTTP.",
+   "Coverage is a lexical token scan of the committed test files, not a semantic coverage measure.",
+   "No committed test file references the R3 route token(s) \"/records.csv\", \"/records/export\", exportRecordsCsv, text/csv; a green suite does not exercise that requirement."
+  ]
+ }
+}
