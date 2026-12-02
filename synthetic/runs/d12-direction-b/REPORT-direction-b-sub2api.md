@@ -13,7 +13,7 @@ Sub2API credential authenticates, but the gateway's account-balance gate returns
 | --- | --- |
 | Research base | `2210213bf52a5c8f16fa89c1a60c5577b71b79b9` |
 | Published pilot commit | `564b7234c23fd2fd439f67daf71691f9a8b04d92` |
-| Remote branch HEAD | `564b7234c23fd2fd439f67daf71691f9a8b04d92` |
+| Remote baseline at pilot publication | `564b7234c23fd2fd439f67daf71691f9a8b04d92` |
 | Candidate A head | `23864e3c877f2b34bbbdd90c4527ef46eb19cbd9` |
 | Base | `ce99b0d65d645124413a746ecb137b5497aad80f` |
 | Fixture tree | `aa4af8c4b01304cd1efac0917a0e9cca56374108` |
@@ -36,7 +36,8 @@ Before the provider attempt the pilot commit was verified and published:
   non-decision D4 Appendix C. It does **not** contain the pre-existing untracked
   `synthetic/next-family/runs/D3-MAINTAINER-DECISION-PACKAGE.md`.
 - `git push origin HEAD:exp/synthetic-live-pilot-01` succeeded; the remote branch
-  now points to `564b723`.
+  then pointed to `564b723`. This supplement is the next commit on the same
+  branch.
 - At the time of publication, the working tree contained only the pre-existing
   untracked D3 package; the Sub2API supplement is the only new change in this
   follow-up.
