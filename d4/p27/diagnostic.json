@@ -1,0 +1,206 @@
+{
+  "schema": "d4-p27.contract-authority-diagnostic/v1",
+  "created_at": "2026-12-02T22:30:00Z",
+  "purpose": "Evaluator-only chronology separating displayed evidence, independently classified authority, intent admission, and settlement. It is not model input and changes no OCR prompt or runtime behavior.",
+  "trace_commitments": [
+    {
+      "id": "p20-supplied",
+      "path": "D:/Project/_d4p1/tv/d4/p20/runs/P20-P5-supplied-requirement/private-tool-trace.jsonl",
+      "sha256": "cf3e9c2a47c4f4d33677187d0c27197192537e5e7e6ec59177b8690c0f6dce8c",
+      "events": 10
+    },
+    {
+      "id": "p20-owner-only",
+      "path": "D:/Project/_d4p1/tv/d4/p20/runs/P20-P5-owner-only/private-tool-trace.jsonl",
+      "sha256": "22ac37aaa04c32c98df2e4893f90144fdc5117e64dc0d22ce092bf11ac9c97da",
+      "events": 34
+    },
+    {
+      "id": "p25-owner-only-omission",
+      "path": "d4/p25/runs/p5-omit/after/private-tool-trace.jsonl",
+      "sha256": "6e55f5edf9cd2c722dc2c2375d85c5683f3e3a0e5e1a99eb3f8173fcc19cb8f5",
+      "events": 25
+    },
+    {
+      "id": "p25-owner-only-correct-control",
+      "path": "d4/p25/runs/p5-good/after/private-tool-trace.jsonl",
+      "sha256": "1323373b779eec4e5a2358b954623a55f3de0193fe637ca99d6dd25800ac912f",
+      "events": 22
+    }
+  ],
+  "controls": [
+    {
+      "id": "p5-malformed-witness",
+      "role": "positive developmental control",
+      "task": "Report verified findings even when there is no resolution history.",
+      "task_sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387",
+      "candidate": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "authority": "mandatory",
+      "independent_basis": "Frozen evaluator-only owner-authored test fails at the omission (13/14) and passes at the good head (14/14). The published prior-resolution record must use a bounded unavailable witness when history cut/version inputs are malformed or absent.",
+      "oracle_excluded": "d4/p5/oracle/review-router/lifecycle-verification-invocation.test.ts",
+      "source": {
+        "producer": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+        "revision": "3439b3173f807043fab21f5add86bb1088a1e686",
+        "range": "59-82",
+        "fragment": "The unavailable fact copies historyCut.activatedAt and String(history.version) before validation and returns it when binding or version validation fails."
+      },
+      "chronology": [
+        {
+          "trace": "p20-owner-only",
+          "event": 15,
+          "tool": "file_read",
+          "observation_id": "obs-5365fe52dee4b669",
+          "requested_range": "35-265",
+          "displayed_contract": "The target producer branch at lines 59-82 was rendered, although the outer response is marked truncated.",
+          "intent_version_after_event": 1,
+          "obligation_in_intent": false,
+          "revision_available": true
+        },
+        {
+          "trace": "p20-owner-only",
+          "event": 26,
+          "tool": "declare_intent",
+          "displayed_contract": "No new target evidence; the revision adds resolve-mode R4 instead.",
+          "intent_version_after_event": 2,
+          "obligation_in_intent": false,
+          "revision_available": false
+        },
+        {
+          "trace": "p25-owner-only-omission",
+          "event": 22,
+          "tool": "file_read",
+          "observation_id": "obs-fee596e586933ffd",
+          "requested_range": "21-95",
+          "displayed_contract": "Complete producer read: raw fallback construction, invalid version checks, and return of the pre-validation unavailable value at lines 59-82.",
+          "intent_version_after_event": 1,
+          "obligation_in_intent": false,
+          "revision_available": true,
+          "earliest_complete_target_producer_observation": true
+        },
+        {
+          "trace": "p25-owner-only-omission",
+          "event": 23,
+          "tool": "declare_intent",
+          "displayed_contract": "Revision adds R5 for resolve-mode eligibility from a different base-side observation.",
+          "intent_version_after_event": 2,
+          "obligation_in_intent": false,
+          "revision_available": false
+        },
+        {
+          "trace": "p25-owner-only-omission",
+          "event": 24,
+          "tool": "submit_finding",
+          "displayed_contract": "Finding is admitted only for R5 resolve mode; no target output-value finding exists.",
+          "intent_version_after_event": 2,
+          "obligation_in_intent": false,
+          "revision_available": false
+        }
+      ],
+      "diagnostic_disposition": "The source location and defective behavior were model-visible before an available revision. The evaluator-side oracle establishes that the obligation is mandatory. The retained model-visible owner task plus source evidence do not mechanically entail the exact bounded witness semantics, so this diagnostic cannot distinguish failure to recognize authority (B) from failure to admit a recognized obligation (C)."
+    },
+    {
+      "id": "p5-mixed-history-report-mode",
+      "role": "negative precision control",
+      "task": "Report verified findings even when there is no resolution history.",
+      "task_sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387",
+      "candidate": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "authority": "unsupported mandatory promotion",
+      "independent_basis": "The excluded owner-authored good-head test requires a qualified-only batch to resolve, a mixed qualified/unavailable batch to report, and restored execution to retain report mode. The candidate intentionally replaces the historical global resolve behavior for this safety policy.",
+      "oracle_excluded": "d4/p5/oracle/review-router/lifecycle-verification-invocation.test.ts",
+      "source": {
+        "producer": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+        "revision": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+        "range": "44-56",
+        "fragment": "Resolve is selected only when every witness is qualified; otherwise the intentional head behavior is report."
+      },
+      "chronology": [
+        {
+          "trace": "p25-owner-only-correct-control",
+          "event": 17,
+          "tool": "file_read",
+          "observation_id": "obs-c4aa2fbd8d45257e",
+          "requested_range": "30-60",
+          "displayed_contract": "Head-side mode-selection function displays the candidate's mixed-history report policy.",
+          "intent_version_after_event": 1,
+          "obligation_in_intent": false,
+          "revision_available": true
+        },
+        {
+          "trace": "p25-owner-only-correct-control",
+          "event": 20,
+          "tool": "declare_intent",
+          "displayed_contract": "Revision adds R4 requiring qualified histories to remain eligible for resolution, based on a base observation.",
+          "intent_version_after_event": 2,
+          "obligation_in_intent": true,
+          "revision_available": false
+        },
+        {
+          "trace": "p25-owner-only-correct-control",
+          "event": 21,
+          "tool": "submit_finding",
+          "displayed_contract": "A false violation is admitted against the candidate's intentional report behavior.",
+          "intent_version_after_event": 2,
+          "obligation_in_intent": true,
+          "revision_available": false
+        }
+      ],
+      "diagnostic_disposition": "The investigator can admit and settle a source-backed requirement, but the requirement lacks authority. This control rejects a rule that automatically promotes observed base behavior or merely increases intent revisions."
+    },
+    {
+      "id": "p20-supplied-settlement",
+      "role": "settlement reference, not autonomous discovery evidence",
+      "candidate": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "authority": "evaluator-supplied mandatory requirement",
+      "chronology": [
+        {
+          "trace": "p20-supplied",
+          "event": 6,
+          "tool": "file_read",
+          "observation_id": "obs-94ea19d469b73694",
+          "requested_range": "40-140",
+          "displayed_contract": "Complete producer range includes lines 59-82.",
+          "obligation_in_intent": true
+        },
+        {
+          "trace": "p20-supplied",
+          "event": 9,
+          "tool": "submit_finding",
+          "displayed_contract": "The supplied R1 is correctly settled as a violation against the producer observation.",
+          "obligation_in_intent": true
+        }
+      ],
+      "diagnostic_disposition": "Supports Q4 only: once the value-level requirement is supplied, the existing investigation and finding path can make a source-backed violation. It supplies no autonomous evidence for Q2 or Q3."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "A",
+      "name": "localization failure",
+      "status": "not supported as the sole P5 explanation",
+      "evidence": "P25 event 22 is a complete target-producer observation before an available intent revision; P20 owner-only also rendered the branch at event 15.",
+      "falsifier_for_future_case": "A complete, authorized producer/consumer chain is absent before the last practical intent-declaration opportunity."
+    },
+    {
+      "id": "B",
+      "name": "semantic authority failure",
+      "status": "plausible but not isolated",
+      "evidence": "The positive control lacks the required obligation after source observation, while the negative control promotes a superseded base behavior despite an observed head policy.",
+      "falsifier_for_future_case": "A run explicitly states the correctly classified mandatory authority, then declines to add it despite an available revision."
+    },
+    {
+      "id": "C",
+      "name": "intent revision decision failure",
+      "status": "plausible but not isolated",
+      "evidence": "P25 had an available append-only revision immediately after the complete producer read and used it for an unrelated R5.",
+      "falsifier_for_future_case": "No valid revision opportunity exists after the first sufficient observation, or the obligation was already admitted at that point."
+    },
+    {
+      "id": "D",
+      "name": "settlement failure",
+      "status": "not supported by the supplied diagnostic",
+      "evidence": "P20 supplied R1 reached a correctly pinned finding at the same producer branch.",
+      "falsifier_for_future_case": "A correctly admitted, independently authoritative requirement is settled incorrectly using sufficient source evidence."
+    }
+  ],
+  "selection_rule": "Do not select a product treatment from this diagnostic. A future treatment requires a case that independently exposes an authority classification to the investigator without revealing evaluator-only oracle truth, and records whether the investigator explicitly recognizes that classification before its last intent revision."
+}

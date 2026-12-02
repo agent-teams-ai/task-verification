@@ -1474,3 +1474,23 @@ independently oracled non-Review-Router real-project family is qualified. Next:
 prepare a discriminating model-free diagnostic and independent oracle before a new
 frozen treatment study. Report `docs/experiments/d4-p26-trace-and-intervention-decision.md`.
 PR #15 stays Ready for Review, open, unmerged and undeployed.
+
+## P27 — discriminating contract-authority diagnostic and corpus gate (2026-12-02)
+
+**Status `D4_P27_PARTIAL — DISCRIMINATING_EVIDENCE_ONLY`.** P27 added no OCR
+mechanism and made no model call. Its evaluator-only `d4/p27/diagnostic.json`
+recomputes four private-trace commitments and maps displayed source evidence,
+independent contract authority, declared intent and revision availability without
+exposing oracle truth to OCR. P25 omission complete observation
+`obs-fee596e586933ffd` showed the malformed fallback/validation return at lines
+59–82 before an available intent revision; the revision instead admitted unrelated
+resolve-mode R5. Thus pure source non-availability is not the sole P5 explanation.
+The P23 mixed-history good-control remains the required negative: observed
+historical behavior was intentionally superseded and its promotion was unsupported.
+This distinguishes visibility from authority and admission, but does not isolate
+semantic authority recognition (B) from a decision not to revise (C); no new
+treatment is justified. The registry remains seven qualified cases. The existing
+non-Review-Router orchestrator candidate lacks pinned task/revisions, an excluded
+independent output oracle, scope and reproduction receipts, so it is not counted.
+Report: `docs/experiments/d4-p27-contract-authority-and-corpus-qualification.md`.
+PR #15 remains open, unmerged and undeployed.
