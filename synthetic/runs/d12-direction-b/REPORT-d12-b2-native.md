@@ -234,7 +234,7 @@ output, reasoning settings, usage reporting) cannot be established.
 | Live requests | **0** |
 | Tokens | **0** |
 | Settled cost | not applicable; **no billable inference** |
-| Deterministic tests added | 12 named cases across 3 files |
+| Deterministic test functions added | 14 across 3 files, covering the 12 required scenarios |
 | Package test result | pass (twice), `-race` pass |
 | Owned files over 400 lines | 0 |
 | Shared production delta | 0 files outside `internal/requirementstask` and one research note |
