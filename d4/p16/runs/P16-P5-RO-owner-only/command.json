@@ -1,0 +1,21 @@
+{
+  "binary": "C:\\Users\\Adak\\AppData\\Local\\Temp\\opencode\\d4-p16-ocr.exe",
+  "args": [
+    "requirements",
+    "--repo",
+    "D:/Project/_d4p1/p5-real/repo",
+    "--base",
+    "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "--head",
+    "3439b3173f807043fab21f5add86bb1088a1e686",
+    "--max-requests",
+    "24",
+    "--max-completion-tokens",
+    "4096",
+    "--out",
+    "D:\\Project\\_d4p1\\tv\\d4\\p16\\runs\\P16-P5-RO-owner-only\\requirements",
+    "--live",
+    "--candidate",
+    "<407 authorized paths>"
+  ]
+}

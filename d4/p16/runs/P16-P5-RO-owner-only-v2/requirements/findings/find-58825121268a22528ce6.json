@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-58825121268a22528ce6",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-6c8a6f76bbc1b78b39f19081",
+  "requirement_id": "R2",
+  "path": "src/review-projection/domain/lifecycle-verification.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "389b234b582195fecc7b98df2b0e51b3123dd75f",
+  "observation_id": "obs-b3dc6693a850f1bc",
+  "evidence_sha256": "sha256:d64283f11cfbbf55b1f9a398b547a2c792912fd7c8bb9309dec3fca2aeb002b4",
+  "start_line": 38,
+  "end_line": 47,
+  "claim": "Projection still accepts only planned, authoritative observations bound to the current head and matching target state.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T17:08:39.1516613Z"
+}

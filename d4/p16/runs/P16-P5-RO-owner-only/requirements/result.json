@@ -1,0 +1,157 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-254e4d054b29629b287c531c",
+  "status": "failed",
+  "stop_cause": "execution_failed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-52d19706d041497c056193e5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T17:06:49Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:7028adbe49f229b21775c074ea9e1105ea7ef26a3a133ca4e974fe3d79230796",
+        "frozen_at": "2026-12-02T17:06:41Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Allow eligible findings to be semantically verified and reported when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The request does not specify whether a verified fix should cause an automatic thread resolution.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Report lifecycle verification using the existing confirmation states, evidence and mutation status, while retaining inventory and evidence guards.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          },
+          {
+            "id": "R3",
+            "text": "Include verified open findings and verified fixes in the existing report presentation counts.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R4",
+            "text": "Retain positive prior-resolution and unknown-effect history as blockers instead of treating them as absent history.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R5",
+            "text": "Preserve configured resolution behavior for findings with qualified resolution history.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts lines 1-197, blob b0182113a334243b883930cc437535e62a3380e7, observed as obs-b11c3c2ec34b1016",
+            "evidence_id": "obs-b11c3c2ec34b1016"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 12,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolution_history"
+    ],
+    "truncated_results": 5,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "unassessed: R2, R3, R4, R5; ambiguous: R1 (investigation failed; this is not a verdict on the requirements)",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Allow eligible findings to be semantically verified and reported when resolution history is unavailable.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "The request does not specify whether a verified fix should cause an automatic thread resolution."
+    },
+    {
+      "id": "R2",
+      "text": "Report lifecycle verification using the existing confirmation states, evidence and mutation status, while retaining inventory and evidence guards.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R3",
+      "text": "Include verified open findings and verified fixes in the existing report presentation counts.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R4",
+      "text": "Retain positive prior-resolution and unknown-effect history as blockers instead of treating them as absent history.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R5",
+      "text": "Preserve configured resolution behavior for findings with qualified resolution history.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    }
+  ],
+  "findings": [],
+  "requests": 6,
+  "request_attempts": 6,
+  "max_requests": 24,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 17,
+  "observations": 12,
+  "errors": [
+    "LLM completion error: POST \"http://127.0.0.1:49267/v1/responses\": 413 Request Entity Too Large {\"message\":\"proxy_input_ceiling_exceeded\",\"type\":\"proxy_budget\",\"code\":\"proxy_input_ceiling_exceeded\"}"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "d4-p16.p5-owner-only-receipt/v1",
+  "run": "P16-P5-RO-owner-only-v2",
+  "startedAt": "2026-12-02T17:07:43.272Z",
+  "elapsedMs": 60533,
+  "binarySha256": "646faefd534a0c408f77a16a9949a2c9d1556ade4bbc11da093e6cc98b8d90a8",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "authorizedSources": 407,
+    "oracleExcluded": "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+  },
+  "model": {
+    "request": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 24,
+    "bodyBytes": 262144,
+    "inputTokens": 262720,
+    "outputTokens": 8192,
+    "specialTokens": 576
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 10,
+  "charged": {
+    "inputTokens": 301991,
+    "outputTokens": 2088
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction",
+    "R4": "supported_satisfaction",
+    "R5": "confirmed_violation"
+  },
+  "findings": [
+    {
+      "requirement": "R4",
+      "kind": "satisfaction",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "claim": "Previously resolved and effect-unknown histories remain manual dispositions before unavailable histories are considered."
+    },
+    {
+      "requirement": "R2",
+      "kind": "satisfaction",
+      "path": "src/review-projection/domain/lifecycle-verification.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "389b234b582195fecc7b98df2b0e51b3123dd75f",
+      "claim": "Projection still accepts only planned, authoritative observations bound to the current head and matching target state."
+    },
+    {
+      "requirement": "R3",
+      "kind": "satisfaction",
+      "path": "src/review-projection/domain/review-presentation.ts",
+      "commit": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+      "revision": "2a90495c3939b43f8abe2e8ca117a956f07408a7",
+      "claim": "The existing presentation counts confirmed open findings and verified fixes and updates severity for confirmed open findings."
+    },
+    {
+      "requirement": "R5",
+      "kind": "violation",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+      "claim": "A single selected target with unavailable history switches the entire verification plan to report mode, including other targets with qualified history. Consequently, in a mixed review those otherwise eligible verified fixes are marked report-only rather than pending resolution; the restored path applies the same global decision."
+    },
+    {
+      "requirement": "R1",
+      "kind": "satisfaction",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "claim": "Planning now admits unavailable history for semantic verification when the witness has nonempty history metadata."
+    }
+  ],
+  "resultSha256": "9d7399b8dfdfa89354af9e8de5900d2ab7829ab0d6b13c91de35c62ed773f8e7"
+}

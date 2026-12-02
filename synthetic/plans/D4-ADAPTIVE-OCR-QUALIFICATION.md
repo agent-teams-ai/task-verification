@@ -1040,3 +1040,31 @@ host-limited search cases, and no P13/P14-triggered hosted CI. D12 CheckEvidence
 recovery/progress mechanisms and PraisonAI Goal Engineering remain deferred. Ask
 Iliya for the explicit acceptance/Ready-for-Review decision, then stop; do not merge
 or start another implementation phase.
+
+## P16 — P5 transfer reproduction and Ready-for-Review transition (2026-12-02)
+
+**Status `D4_P16_PARTIAL — P5_FALSE_COMPLETION_REPRODUCED`.** Under Iliya's explicit
+authorization, PR #15 was moved through GitHub's supported workflow from Draft to
+**Ready for Review** at OCR `f504f018…`; it remains open, unmerged and undeployed.
+
+The original P5 Review Router omission was revalidated before inference: owner-only
+task digest, base/head commits, 407-source authorization excluding the owner test,
+oracle-file identity and exact two-file good/omission delta pass the P5 integrity
+suite (7/7). Current PR binary SHA-256 matches P13 exactly. The first P16 attempt is
+retained as a non-verdict envelope failure (sixth native request 133,043 bytes versus
+a newly chosen 131,072-byte cap). A separately versioned v2 attempt used P5/P10's
+pre-registered real-project bounds and completed with Sub2API `gpt-6.1-terra`: 10
+requests, 301,991 input / 2,088 output tokens, 60,533 ms.
+
+V2 did not derive or assess the required malformed `priorResolutionFact` output
+contract. It instead reported a different R5 violation; this is not scored as
+correct detection. Thus the historical P5 false-completion weakness remains an
+owner-only task-interpretation/coverage failure, not a resolved defect. No product
+prompt or architecture change is justified by one run; P10's OpenRouter/GLM
+CONTROL/AFTER study remains separately frozen and unexecuted, and cannot be claimed
+as a Sub2API causal comparison. Corpus remains seven qualified distinct cases.
+
+Full report: `docs/experiments/d4-p16-p5-transfer-and-real-project-status.md`.
+Keep PR #15 Ready for Review, not merge-ready, pending Iliya's decision on whether
+this unresolved P5 result blocks experimental merge and whether a separately frozen
+general correction study is warranted.

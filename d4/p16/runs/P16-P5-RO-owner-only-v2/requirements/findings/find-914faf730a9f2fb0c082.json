@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-914faf730a9f2fb0c082",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-6c8a6f76bbc1b78b39f19081",
+  "requirement_id": "R1",
+  "path": "src/finding-revalidation/application/plan-revalidation.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+  "observation_id": "obs-d930ec32e8ab789f",
+  "evidence_sha256": "sha256:ae42427644a393f02b70366136ef45cf7d0d01062b6ea1c88c713b5bc4d8c41e",
+  "start_line": 341,
+  "end_line": 355,
+  "claim": "Planning now admits unavailable history for semantic verification when the witness has nonempty history metadata.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T17:08:39.2327195Z"
+}

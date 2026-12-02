@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-893399d539794fda59ad",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-6c8a6f76bbc1b78b39f19081",
+  "requirement_id": "R5",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+  "observation_id": "obs-88cd29f8028fadf9",
+  "evidence_sha256": "sha256:83825d7fd699f0d48f3ce59e28022ebd08ce8717756a714e43a39a8ba3d71b9d",
+  "start_line": 245,
+  "end_line": 251,
+  "claim": "A single selected target with unavailable history switches the entire verification plan to report mode, including other targets with qualified history. Consequently, in a mixed review those otherwise eligible verified fixes are marked report-only rather than pending resolution; the restored path applies the same global decision.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T17:08:30.2969189Z"
+}

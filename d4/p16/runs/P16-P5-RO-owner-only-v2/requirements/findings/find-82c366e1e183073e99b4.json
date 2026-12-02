@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-82c366e1e183073e99b4",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-6c8a6f76bbc1b78b39f19081",
+  "requirement_id": "R3",
+  "path": "src/review-projection/domain/review-presentation.ts",
+  "side": "old",
+  "commit": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+  "revision": "2a90495c3939b43f8abe2e8ca117a956f07408a7",
+  "observation_id": "obs-4aac51b9da81c6d1",
+  "evidence_sha256": "sha256:3935fc8725fe958500d8bf56208c81afa4c4360ea6db6263f44606c11ade8179",
+  "start_line": 110,
+  "end_line": 148,
+  "claim": "The existing presentation counts confirmed open findings and verified fixes and updates severity for confirmed open findings.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T17:08:39.1789004Z"
+}

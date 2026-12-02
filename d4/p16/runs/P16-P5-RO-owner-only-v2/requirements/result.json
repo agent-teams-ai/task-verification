@@ -1,0 +1,261 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-6c8a6f76bbc1b78b39f19081",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-52d19706d041497c056193e5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T17:08:43Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:af48c5c3a24ceba4502b336eb14d3f80bbb1769a318d1e05b7128e44b51ebbfd",
+        "frozen_at": "2026-12-02T17:08:06Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Enable eligible findings to be semantically verified and reported when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should permit automatic thread resolution.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep verification evidence bound to the current inventory, authoritative observations, planned identities and reviewed head, and preserve the existing verification fact states.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          },
+          {
+            "id": "R3",
+            "text": "Include verified open findings and verified fixes in the report's existing verification counts and severity presentation.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R4",
+            "text": "Continue treating known previously resolved threads and unknown resolution effects as manual cases.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 290-370, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-1a2a061d97279c7d",
+            "evidence_id": "obs-1a2a061d97279c7d"
+          },
+          {
+            "id": "R5",
+            "text": "Preserve automatic resolution eligibility for safely verified fixes when resolve mode is requested and its existing guards pass.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 1-137, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-5a02301da65b0414",
+            "evidence_id": "obs-5a02301da65b0414"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 19,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolution history"
+    ],
+    "truncated_results": 6,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "confirmed violation: R5; supported: R2, R3, R4; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Enable eligible findings to be semantically verified and reported when resolution history is unavailable.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "finding": "find-914faf730a9f2fb0c082",
+      "findings": [
+        "find-914faf730a9f2fb0c082"
+      ],
+      "ambiguity": "The owner does not specify whether missing history should permit automatic thread resolution."
+    },
+    {
+      "id": "R2",
+      "text": "Keep verification evidence bound to the current inventory, authoritative observations, planned identities and reviewed head, and preserve the existing verification fact states.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-58825121268a22528ce6",
+      "findings": [
+        "find-58825121268a22528ce6"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Include verified open findings and verified fixes in the report's existing verification counts and severity presentation.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-82c366e1e183073e99b4",
+      "findings": [
+        "find-82c366e1e183073e99b4"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Continue treating known previously resolved threads and unknown resolution effects as manual cases.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-11cb21b366a5d9b1d5ff",
+      "findings": [
+        "find-11cb21b366a5d9b1d5ff"
+      ]
+    },
+    {
+      "id": "R5",
+      "text": "Preserve automatic resolution eligibility for safely verified fixes when resolve mode is requested and its existing guards pass.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "finding": "find-893399d539794fda59ad",
+      "findings": [
+        "find-893399d539794fda59ad"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-11cb21b366a5d9b1d5ff",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-6c8a6f76bbc1b78b39f19081",
+      "requirement_id": "R4",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "observation_id": "obs-d930ec32e8ab789f",
+      "evidence_sha256": "sha256:ae42427644a393f02b70366136ef45cf7d0d01062b6ea1c88c713b5bc4d8c41e",
+      "start_line": 333,
+      "end_line": 339,
+      "claim": "Previously resolved and effect-unknown histories remain manual dispositions before unavailable histories are considered.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T17:08:39.1059971Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-58825121268a22528ce6",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-6c8a6f76bbc1b78b39f19081",
+      "requirement_id": "R2",
+      "path": "src/review-projection/domain/lifecycle-verification.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "389b234b582195fecc7b98df2b0e51b3123dd75f",
+      "observation_id": "obs-b3dc6693a850f1bc",
+      "evidence_sha256": "sha256:d64283f11cfbbf55b1f9a398b547a2c792912fd7c8bb9309dec3fca2aeb002b4",
+      "start_line": 38,
+      "end_line": 47,
+      "claim": "Projection still accepts only planned, authoritative observations bound to the current head and matching target state.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T17:08:39.1516613Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-82c366e1e183073e99b4",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-6c8a6f76bbc1b78b39f19081",
+      "requirement_id": "R3",
+      "path": "src/review-projection/domain/review-presentation.ts",
+      "side": "old",
+      "commit": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+      "revision": "2a90495c3939b43f8abe2e8ca117a956f07408a7",
+      "observation_id": "obs-4aac51b9da81c6d1",
+      "evidence_sha256": "sha256:3935fc8725fe958500d8bf56208c81afa4c4360ea6db6263f44606c11ade8179",
+      "start_line": 110,
+      "end_line": 148,
+      "claim": "The existing presentation counts confirmed open findings and verified fixes and updates severity for confirmed open findings.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T17:08:39.1789004Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-893399d539794fda59ad",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-6c8a6f76bbc1b78b39f19081",
+      "requirement_id": "R5",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "a2de6244f4cf6ecc717039970668c012d04004f4",
+      "observation_id": "obs-88cd29f8028fadf9",
+      "evidence_sha256": "sha256:83825d7fd699f0d48f3ce59e28022ebd08ce8717756a714e43a39a8ba3d71b9d",
+      "start_line": 245,
+      "end_line": 251,
+      "claim": "A single selected target with unavailable history switches the entire verification plan to report mode, including other targets with qualified history. Consequently, in a mixed review those otherwise eligible verified fixes are marked report-only rather than pending resolution; the restored path applies the same global decision.",
+      "claim_kind": "violation",
+      "recorded_at": "2026-12-02T17:08:30.2969189Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-914faf730a9f2fb0c082",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-6c8a6f76bbc1b78b39f19081",
+      "requirement_id": "R1",
+      "path": "src/finding-revalidation/application/plan-revalidation.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "2b84c2c4366ab7a0dbd99ab89bc1f419e752fa45",
+      "observation_id": "obs-d930ec32e8ab789f",
+      "evidence_sha256": "sha256:ae42427644a393f02b70366136ef45cf7d0d01062b6ea1c88c713b5bc4d8c41e",
+      "start_line": 341,
+      "end_line": 355,
+      "claim": "Planning now admits unavailable history for semantic verification when the witness has nonempty history metadata.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T17:08:39.2327195Z"
+    }
+  ],
+  "requests": 10,
+  "request_attempts": 10,
+  "max_requests": 24,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 30,
+  "observations": 19
+}

@@ -1,0 +1,19 @@
+run: P16-P5-RO-owner-only
+candidate: cand-52d19706d041497c056193e5
+requests: 6/24
+findings: 0
+artifacts: D:\Project\_d4p1\tv\d4\p16\runs\P16-P5-RO-owner-only\requirements
+REQUIREMENTS_STATUS: failed
+decision: unassessed: R2, R3, R4, R5; ambiguous: R1 (investigation failed; this is not a verdict on the requirements)
+investigation: failed (execution_failed)
+R1 ambiguous: Allow eligible findings to be semantically verified and reported when resolution history is unavailable.
+  open question: The request does not specify whether a verified fix should cause an automatic thread resolution.
+R2 unassessed: Report lifecycle verification using the existing confirmation states, evidence and mutation status, while retaining inventory and evidence guards.
+  why unresolved: not established: the investigation failed
+R3 unassessed: Include verified open findings and verified fixes in the existing report presentation counts.
+  why unresolved: not established: the investigation failed
+R4 unassessed: Retain positive prior-resolution and unknown-effect history as blockers instead of treating them as absent history.
+  why unresolved: not established: the investigation failed
+R5 unassessed: Preserve configured resolution behavior for findings with qualified resolution history.
+  why unresolved: not established: the investigation failed
+unresolved mandatory requirements: R1, R2, R3, R4, R5

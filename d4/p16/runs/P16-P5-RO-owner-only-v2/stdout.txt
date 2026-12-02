@@ -1,0 +1,19 @@
+run: P16-P5-RO-owner-only-v2
+candidate: cand-52d19706d041497c056193e5
+requests: 10/24
+findings: 5
+artifacts: D:\Project\_d4p1\tv\d4\p16\runs\P16-P5-RO-owner-only-v2\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R5; supported: R2, R3, R4; ambiguous: R1
+R1 ambiguous: Enable eligible findings to be semantically verified and reported when resolution history is unavailable.
+  open question: The owner does not specify whether missing history should permit automatic thread resolution.
+  evidence find-914faf730a9f2fb0c082 (satisfaction): src/finding-revalidation/application/plan-revalidation.ts:341-355
+R2 supported_satisfaction: Keep verification evidence bound to the current inventory, authoritative observations, planned identities and reviewed head, and preserve the existing verification fact states.
+  evidence find-58825121268a22528ce6 (satisfaction): src/review-projection/domain/lifecycle-verification.ts:38-47
+R3 supported_satisfaction: Include verified open findings and verified fixes in the report's existing verification counts and severity presentation.
+  evidence find-82c366e1e183073e99b4 (satisfaction): src/review-projection/domain/review-presentation.ts:110-148
+R4 supported_satisfaction: Continue treating known previously resolved threads and unknown resolution effects as manual cases.
+  evidence find-11cb21b366a5d9b1d5ff (satisfaction): src/finding-revalidation/application/plan-revalidation.ts:333-339
+R5 confirmed_violation: Preserve automatic resolution eligibility for safely verified fixes when resolve mode is requested and its existing guards pass.
+  evidence find-893399d539794fda59ad (violation): src/review-orchestration/infrastructure/lifecycle-verification-planning.ts:245-251
+unresolved mandatory requirements: R1
