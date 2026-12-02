@@ -1,0 +1,82 @@
+{
+  "schema": "d4-p13.provisioning-state/v1",
+  "at": "2026-12-02T08:45:00Z",
+  "gateway": {
+    "origin": "http://127.0.0.1:8080/v1",
+    "health": { "status": 200, "body": { "status": "ok" } },
+    "image": "weishaw/sub2api:latest",
+    "image_digest": "sha256:2fae951d1050f0e0d4d62c1691af9ff919439201f3fec0b5ab7f4aefee83a8fa",
+    "image_version": "0.2.26",
+    "image_revision": "9494105c7e350937a61bd78b3f913a5a10867f58",
+    "image_source": "https://github.com/Wei-Shaw/sub2api",
+    "container_id_after_hardening": "recreated 2026-12-02T08:40:50Z",
+    "sidecars": ["postgres:18-alpine", "redis:8-alpine"]
+  },
+  "authorization": {
+    "research_key": {
+      "present": true,
+      "storage": "local secret file, mode 600, outside both repositories",
+      "variable": "D4_SUB2API_API_KEY",
+      "authenticates": true,
+      "no_key_status": 401,
+      "no_key_code": "API_KEY_REQUIRED"
+    },
+    "user": {
+      "id": 1,
+      "role": "admin",
+      "status": "active",
+      "totp_enabled": false,
+      "balance": 0,
+      "subscriptions": 0
+    },
+    "api_key": { "count": 1, "group_id": 3, "group_name": "Agent-teams-ai", "group_rate_multiplier": 1.0 },
+    "admin_session": {
+      "available": false,
+      "bootstrap_log_record_present": false,
+      "reason": "the account was created 2026-12-01T06:12:55+0800 with a supplied ADMIN_EMAIL/ADMIN_PASSWORD; an authenticated session then called PUT /api/v1/user/password at 2026-12-01T06:20:26+0800, so the deployment .env value is stale",
+      "login_attempts": [{ "credential_source": "deploy/.env", "status": 401, "code": 401, "message": "invalid email or password" }, { "credential_source": "container .Config.Env", "status": 401, "code": 401, "message": "invalid email or password" }]
+    }
+  },
+  "inference_gate": {
+    "path": "/v1/models and every inference route",
+    "status": 403,
+    "code": "INSUFFICIENT_BALANCE",
+    "message": "Insufficient account balance",
+    "gate": "apiKeyBalanceBelowAuthThreshold: reject only when balance <= 0, and only when no subscription resolves for the group",
+    "table_evidence": { "users_balance": 0.0, "user_subscriptions": 0, "subscription_plans": 0, "channels": 0 }
+  },
+  "required_operator_action": {
+    "kind": "fund the existing research identity for the Agent-teams-ai group",
+    "preferred": "add a small finite balance to user 1 through the documented admin surface",
+    "ui_path": "http://127.0.0.1:8080/admin/users -> user 1 -> balance adjustment",
+    "api": {
+      "method": "POST",
+      "path": "/api/v1/admin/users/1/balance",
+      "body": { "balance": 1, "operation": "add", "notes": "D4-P13 research budget" },
+      "requires": "an authenticated admin session; the route is registered without a step-up challenge"
+    },
+    "alternative": {
+      "method": "POST",
+      "path": "/api/v1/admin/subscriptions/assign",
+      "note": "only if the operator prefers a subscription plan rather than a balance credit; no plan exists yet"
+    },
+    "verify_after": "GET /v1/models with the research key must stop returning 403 INSUFFICIENT_BALANCE"
+  },
+  "prohibited_shortcuts_rejected": [
+    "direct SQL change to users.balance",
+    "direct insert into user_subscriptions",
+    "administrator password reset or reuse of the stale .env value",
+    "RUN_MODE=simple or any billing-bypass mode",
+    "authentication middleware change or balance-gate patch",
+    "switching to another upstream account or extracting OAuth tokens",
+    "a second gateway instance or a replacement image/database"
+  ],
+  "cost_semantics": {
+    "deduction": "token-based pricing per request multiplied by the group rate_multiplier (1.0 for Agent-teams-ai), deducted from users.balance",
+    "pricing_source": "local model pricing catalogue fetched by the gateway (data/model_pricing.json)",
+    "currency": "gateway internal credits; not a verified provider invoice",
+    "provider_billing_verified": false,
+    "spent_in_p13": 0
+  },
+  "outcome": "D4_P13_READY — AUTHORIZED_PROVISIONING_REQUIRED"
+}

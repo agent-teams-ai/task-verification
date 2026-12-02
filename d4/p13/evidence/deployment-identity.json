@@ -1,0 +1,66 @@
+{
+  "schema": "d4-p13.deployment-identity/v1",
+  "at": "2026-12-02T08:45:00Z",
+  "fork": {
+    "repository": "agent-teams-ai/sub2api-standalone",
+    "head": "8f47de2ca2b7d1ab7e596188869c8521526dd241",
+    "branch": "main",
+    "remote_main": "8f47de2ca2b7d1ab7e596188869c8521526dd241",
+    "working_tree": "clean apart from a pre-existing staged deletion of deploy/.env.example, untouched by P13",
+    "version_constant": "none in tree; the build injects it through ldflags in backend/Makefile"
+  },
+  "running_image": {
+    "reference": "weishaw/sub2api:latest",
+    "digest": "sha256:2fae951d1050f0e0d4d62c1691af9ff919439201f3fec0b5ab7f4aefee83a8fa",
+    "version": "0.2.26",
+    "revision": "9494105c7e350937a61bd78b3f913a5a10867f58",
+    "source": "https://github.com/Wei-Shaw/sub2api",
+    "built": "2026-11-28T08:22:01Z",
+    "provenance": "upstream release image; it carries none of the fork's commits"
+  },
+  "compose": {
+    "file": "deploy/docker-compose.local.yml",
+    "origin": "shipped by the fork checkout; its last commits are fork commits",
+    "divergence": "the compose file passes fork-era environment names, while the container runs the upstream binary",
+    "env_names_in_container": 87,
+    "env_names_absent_as_literal_in_running_binary": 55,
+    "method": "a literal byte-scan of the copied running binary; it is an upper bound because dotted config keys can be mapped to environment names at runtime, so a literal miss does not prove the knob is ignored",
+    "confirmed_ignored_examples": [
+      "GATEWAY_DISABLE_OPENAI_TRANSPORT_ERROR_COOLDOWN",
+      "GATEWAY_OPENAI_HTTP2_ENABLED",
+      "GATEWAY_SCHEDULING_OUTBOX_LAG_REBUILD_SECONDS",
+      "GATEWAY_FORCE_CODEX_CLI"
+    ],
+    "confirmed_supported_examples": ["RUN_MODE", "SUB2API_IMAGES_MAIN_MODEL"]
+  },
+  "route_compatibility": {
+    "method": "literal scan of the copied running binary",
+    "running_binary_exposes": ["/v1/responses", "/openai/v1/responses", "/v1/chat/completions", "/v1/models", "/v1/messages"],
+    "fork_only_required_for_the_p12_transport": false,
+    "conclusion": "the Responses protocol the OCR client speaks is served by the running upstream build, so the P12 transport path needs no fork-only endpoint"
+  },
+  "database": {
+    "schema_initialized_by": "the running upstream 0.2.26 binary during auto setup at 2026-12-01T06:12:38+0800",
+    "fork_migrations_applied": false,
+    "compatibility_note": "a later move to a fork-built image would need the fork's migrations reviewed and applied, with a backup and a rollback path",
+    "migration_performed_in_p13": false,
+    "data_preserved": { "users": 1, "api_keys": 1, "groups": 3, "volumes": ["deploy/data", "deploy/postgres_data", "deploy/redis_data"] }
+  },
+  "networking": {
+    "before": "0.0.0.0:8080 -> 8080/tcp",
+    "after": "127.0.0.1:8080 -> 8080/tcp",
+    "change": "BIND_HOST=127.0.0.1 in the local, untracked deploy/.env",
+    "recreated": true,
+    "image_digest_after": "sha256:2fae951d1050f0e0d4d62c1691af9ff919439201f3fec0b5ab7f4aefee83a8fa",
+    "health_after": 200,
+    "unrelated_services_restarted": false,
+    "recommendation": "the tracked compose default remains upstream's; a durable change would be a reviewed fork commit rather than a local .env edit"
+  },
+  "migration_required": false,
+  "migration_report_prepared": {
+    "expected_downtime": "under a minute for a compose recreate",
+    "rollback": "restore the previous image digest and the backed-up postgres volume",
+    "requalification": "rerun the P12 offline suites and the P13 probe before any formal pair"
+  },
+  "outcome": "D4_P13_READY — AUTHORIZED_PROVISIONING_REQUIRED"
+}
