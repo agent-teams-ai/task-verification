@@ -1,0 +1,100 @@
+{
+  "schema": "d4-p12.gateway-probe/v1",
+  "at": "2026-12-02T08:07:58.820Z",
+  "base": "http://127.0.0.1:8080/v1",
+  "model": null,
+  "outcome": "blocked_gateway_refused_credential",
+  "blocker": {
+    "code": "INSUFFICIENT_BALANCE",
+    "message": "Insufficient account balance"
+  },
+  "checks": [
+    {
+      "id": "D1",
+      "question": "model discovery returns documented ids",
+      "verdict": "fail",
+      "observed": {
+        "status": 403,
+        "request_id": "0f8b5eed-ddce-4c3d-a622-73f3db0d98f0",
+        "models": [],
+        "body": {
+          "code": "INSUFFICIENT_BALANCE",
+          "message": "Insufficient account balance"
+        },
+        "failure": null
+      }
+    },
+    {
+      "id": "D2",
+      "question": "reasoning configuration is accepted",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D3",
+      "question": "a tool call is returned with an identifier",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D4",
+      "question": "tool-call arguments are valid JSON",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D5",
+      "question": "a tool-result continuation completes",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D6",
+      "question": "the final response decodes to text",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D7",
+      "question": "partial or incomplete output is signalled",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D8",
+      "question": "token accounting is usable",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    },
+    {
+      "id": "D9",
+      "question": "an unknown model is refused explicitly",
+      "verdict": "blocked",
+      "observed": {
+        "blocked_by": "D1",
+        "discovery_status": 403
+      }
+    }
+  ]
+}

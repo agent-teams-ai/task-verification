@@ -26,6 +26,12 @@
  * Credential rules: reads OPENROUTER_API_KEY / OPENROUTER_BASE_URL only, never
  * OPENAI_*; never writes, logs, echoes or serializes the credential, and never
  * records request headers.
+ *
+ * D4-P12 adds one opt-in profile, `--gateway sub2api_standalone`: a paid model
+ * served by a local inference gateway. It is real inference over plain http to
+ * exactly one origin, so it is neither an https provider nor the fake-upstream
+ * escape hatch. The profile names the origin, the one credential variable it may
+ * read and the metadata a run must record, and no other flag can widen it.
  */
 
 import http from 'node:http';
@@ -57,6 +63,45 @@ const UPSTREAM_BASE = (args.upstream ?? process.env.OPENROUTER_BASE_URL ?? '')
   .trim()
   .replace(/\/+$/, '');
 const API_KEY = (process.env.OPENROUTER_API_KEY ?? '').trim();
+
+// ---- D4-P12: explicit authorized local-gateway profile ----------------------
+// One profile, one exact origin. A gateway run cannot reach an arbitrary http
+// host, cannot reuse the insecure-upstream switch and cannot fall back to the
+// OpenRouter credential, because the profile's own variable is the only one read.
+const GATEWAY = typeof args.gateway === 'string' ? args.gateway : null;
+const GATEWAY_PROFILES = {
+  sub2api_standalone: {
+    origin: 'http://127.0.0.1:8080/v1',
+    credential_env: 'D4_SUB2API_API_KEY',
+    gateway_type: 'sub2api_standalone',
+    gateway_location: 'loopback',
+  },
+};
+const GATEWAY_PROFILE = GATEWAY === null ? null : (GATEWAY_PROFILES[GATEWAY] ?? null);
+if (GATEWAY !== null && GATEWAY_PROFILE === null) {
+  process.stderr.write(`proxy: unknown --gateway ${GATEWAY}; refusing to start\n`);
+  process.exit(2);
+}
+if (GATEWAY_PROFILE !== null) {
+  if (INSECURE_UPSTREAM) {
+    process.stderr.write('proxy: --gateway cannot be combined with --allow-insecure-upstream\n');
+    process.exit(2);
+  }
+  if (UPSTREAM_BASE !== GATEWAY_PROFILE.origin) {
+    process.stderr.write(
+      `proxy: --gateway ${GATEWAY} permits only ${GATEWAY_PROFILE.origin}; got ${UPSTREAM_BASE === '' ? '<unset>' : UPSTREAM_BASE}\n`
+    );
+    process.exit(2);
+  }
+}
+const CREDENTIAL = GATEWAY_PROFILE === null
+  ? API_KEY
+  : (process.env[GATEWAY_PROFILE.credential_env] ?? '').trim();
+const CREDENTIAL_ENV = GATEWAY_PROFILE === null ? 'OPENROUTER_API_KEY' : GATEWAY_PROFILE.credential_env;
+const INFERENCE_MODE = OFFLINE ? 'simulated' : INSECURE_UPSTREAM ? 'simulated' : 'real';
+const gatewayRecord = GATEWAY_PROFILE === null
+  ? null
+  : { type: GATEWAY_PROFILE.gateway_type, location: GATEWAY_PROFILE.gateway_location, origin: GATEWAY_PROFILE.origin };
 
 const STAGE = typeof args.stage === 'string' ? args.stage : 'unlabelled';
 const LEDGER = typeof args.ledger === 'string' ? args.ledger : null;
@@ -144,13 +189,17 @@ if (REQ_INPUT_BYTES + INPUT_SPECIAL_TOKEN_ALLOWANCE > REQ_INPUT_CEILING) {
 }
 
 if (!OFFLINE) {
-  if (API_KEY === '') {
-    process.stderr.write('proxy: OPENROUTER_API_KEY is not set; refusing to start\n');
+  if (CREDENTIAL === '') {
+    process.stderr.write(`proxy: ${CREDENTIAL_ENV} is not set; refusing to start\n`);
     process.exit(2);
   }
-  const schemeOk = INSECURE_UPSTREAM
-    ? /^https?:\/\/[^/]+/.test(UPSTREAM_BASE)
-    : /^https:\/\/[^/]+/.test(UPSTREAM_BASE);
+  // A gateway origin was already compared byte-for-byte above; every other run
+  // still has to prove an https origin (or the explicit fake-upstream switch).
+  const schemeOk = GATEWAY_PROFILE !== null
+    ? true
+    : INSECURE_UPSTREAM
+      ? /^https?:\/\/[^/]+/.test(UPSTREAM_BASE)
+      : /^https:\/\/[^/]+/.test(UPSTREAM_BASE);
   if (!schemeOk) {
     process.stderr.write('proxy: upstream is not an https origin; refusing to start\n');
     process.exit(2);
@@ -463,7 +512,7 @@ const server = http.createServer(async (req, res) => {
   const reservedIn = REQ_INPUT_CEILING;
   const reservedOut = REQ_OUTPUT_CEILING;
   if (RESERVE_RECORDS) {
-    record({ i: slot, decision: 'reserved', reservedIn, reservedOut, model, requestedEffort: effort, attemptedAt: new Date().toISOString() });
+    record({ i: slot, decision: 'reserved', reservedIn, reservedOut, model, requestedEffort: effort, gateway: gatewayRecord, inferenceMode: INFERENCE_MODE, attemptedAt: new Date().toISOString() });
   }
 
   // ---- end critical section -------------------------------------------------
@@ -522,6 +571,8 @@ const server = http.createServer(async (req, res) => {
       status,
       observedModel: observed.model,
       observedProvider: observed.provider,
+      gateway: gatewayRecord,
+      inferenceMode: INFERENCE_MODE,
       identityEnforced: ENFORCE_IDENTITY,
       identityVerified: !modelMismatch && !modelUnverified,
       providerVerified: !providerMismatch && observed.provider !== null,
@@ -560,7 +611,7 @@ const server = http.createServer(async (req, res) => {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          authorization: `Bearer ${API_KEY}`,
+          authorization: `Bearer ${CREDENTIAL}`,
           'content-length': Buffer.byteLength(payload),
         },
         timeout: REQUEST_TIMEOUT_MS,
@@ -611,6 +662,8 @@ server.listen(PORT, '127.0.0.1', () => {
       `per-request=${REQ_INPUT_BYTES}B/${REQ_INPUT_CEILING}tok/${REQ_OUTPUT_CEILING}tok input-enforcement=${INPUT_ENFORCEMENT} ` +
       `allowance=${INPUT_SPECIAL_TOKEN_ALLOWANCE} model=${PINNED_MODEL} tier=${PINNED_TIER} effort=${PINNED_EFFORT} ` +
       `identity-enforced=${ENFORCE_IDENTITY} require-observed-model=${REQUIRE_OBSERVED_MODEL} ` +
-      `providers=${ALLOWED_OBSERVED_PROVIDERS.join('|') || '<unchecked>'} retries=none ledger=${LEDGER ?? '<disabled>'}\n`
+      `providers=${ALLOWED_OBSERVED_PROVIDERS.join('|') || '<unchecked>'} retries=none ledger=${LEDGER ?? '<disabled>'} ` +
+      `gateway=${GATEWAY_PROFILE === null ? '<none>' : `${GATEWAY_PROFILE.gateway_type}@${GATEWAY_PROFILE.gateway_location}`} ` +
+      `inference-mode=${INFERENCE_MODE}\n`
   );
 });
