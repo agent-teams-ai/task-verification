@@ -1,0 +1,123 @@
+{
+  "schema": "d12-direction-b-v2.freeze/v1",
+  "frozenAt": "2026-12-02T14:49:26.264Z",
+  "rule": "exact serialized request bodies and hashes are frozen before any live request; no oracle or evaluator material enters model input",
+  "hiddenEvaluatorRead": false,
+  "researchBase": "bda5d5c7a6193377ed38a5c71ddfdf84d650bc42",
+  "v1Checkpoint": "1c41fd860d7bc4bf4fb9a0ce66f7f9c808cfa12f",
+  "ocrCheckpoint": "cdc8ca923f1bb54c00de25c45b951daf8a5b880f",
+  "reason": "V1 AFTER was invalid because renderChecks hid the canonical check id; V2 makes it visible and citable without changing any other input",
+  "implementation": {
+    "lib.mjs": "4bf894a61dc0a3d3e8ffb07300221b45bf68d1bc1428ea01d2bda6df802448ed",
+    "validate.mjs": "022c347558262c9caa13bc281724c2a86269f10e16a89be3e0ab19685f08facc",
+    "prepare.mjs": "86a9432ecfd4dbd50b564621f2ce47e0c686a328aa86dd63f3e488cacfe8e2b2",
+    "assess.mjs": "d126b93fec9fa7c860a7ab55f00ae030d658594de0a64c7442b5cf532397ba21",
+    "score.mjs": "cfa603ed697c007fc95f578e8670e109897e38598e6a34274236d5e3cba3c063",
+    "tests/contract.test.mjs": "960805e643c72005e0f8c463f1a58acc1f6030111c642fc39fe5346b63f44c37"
+  },
+  "source": {
+    "base": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "tree": "aa4af8c4b01304cd1efac0917a0e9cca56374108"
+  },
+  "prompt": {
+    "version": "d12-direction-b.prompt/v1",
+    "instructionsSha256": "4da69fbd45c777824c3840b9cf0418a3471b75503100b3002d0e7dd55fc29bf8",
+    "schemaSha256": "3bc266b8cc957e8519a22586b0039e6f92c70856d5647779415abebc6064e95b",
+    "sameAsV1": true
+  },
+  "sdk": {
+    "dist": "D:\\Project\\agent-teams-ai-task-verification-m2\\.isolation-tmp\\d12\\sdk-src\\packages\\account-gateway\\dist\\llm\\index.js",
+    "distSha256": "d79b0dfa6a3b17a4b936760982ba3a304d211cf44dfecae4fa409ae00308ef59"
+  },
+  "proxy": {
+    "path": "synthetic/tooling/openrouter-bounded-proxy.mjs",
+    "sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698"
+  },
+  "oracle": {
+    "path": "synthetic/runs/d12-direction-b/oracle/oracle.json",
+    "sha256": "02097224915665afd080cfffb7e5260a256d7a19e6726c047e672fc9b5b0d1b5",
+    "expected": {
+      "R1": "satisfied",
+      "R2": "satisfied",
+      "R3": "violated"
+    }
+  },
+  "check": {
+    "path": "synthetic/runs/d12-direction-b/checks/check-result.json",
+    "sha256": "3d77a4ac17e6f02351eca88e01b4a25f5537cc9905304ef0501c5ab7e678cdbb",
+    "id": "ordinary-checks",
+    "source": "package.json#scripts.test",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+    "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "status": "passed",
+    "summary": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "registrySha256": "5ebf265eb4b2d5d1cf9caf1fe7560dc26a4c91e619a9435472ca191ea7d984a8",
+    "digestSha256": "1eac7a467b4158f4f0885b4b4a6aa807386e78c29086c27c27e917ad109b44f7"
+  },
+  "bundles": {
+    "before": {
+      "jsonSha256": "33e1b70992e58ed3a78c9ccf8afd33cd430fb6b7f4d3bba6abfdb9a48937a295",
+      "textSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+      "bodyBytes": 19421,
+      "bodySha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040"
+    },
+    "after": {
+      "jsonSha256": "4f2abdc1c89529e51a4ee04a03023ecba92611d1a233db9c6a063e238f86adf3",
+      "textSha256": "e2998a066416b479f4628c6a9d7e928d283118020bfae20e76d0c163057d0d1c",
+      "bodyBytes": 23463,
+      "bodySha256": "de1d43f44cd6eb6b07a0f6a7c754322d0ce1488b3d9d2b14d90b1b03fc0ebd92"
+    }
+  },
+  "pilot": {
+    "path": "synthetic/runs/d12-direction-b-v2/pilot-v2.json",
+    "sha256": "1302a504fb64c2e6702490f4d109d3a5c4c32e705cfd964926dd09c9a24daa48"
+  },
+  "measurementsSha256": "d36cd7b7deb1b8d1c866eae79d2002dfc15554d485c99b0603a8d4b26f9cae76",
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "budget": {
+    "ceilingUsd": 0.15,
+    "maxRequests": 2,
+    "perRequestReservationUsd": 0.06104,
+    "totalReservationUsd": 0.12208,
+    "basis": "nominal accounting ceiling; provider charges not asserted"
+  },
+  "control": {
+    "v1Experiment": "synthetic/runs/d12-direction-b",
+    "v1FreezeSha256": "9df07ef9412b440e528a11ab2a2c682f768e94e9db6257dc8e84290f877b4f6f",
+    "beforeBundleByteIdenticalToV1": true,
+    "sameCandidate": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "sameBase": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "sameRequirementsSha256": "ca868a3fcc2a9100eabda736c48a8e107125a1f5a8477eede3665be96bde727f",
+    "sameCheckResultSha256": "3d77a4ac17e6f02351eca88e01b4a25f5537cc9905304ef0501c5ab7e678cdbb",
+    "sameOracleSha256": "02097224915665afd080cfffb7e5260a256d7a19e6726c047e672fc9b5b0d1b5",
+    "samePrompt": "d12-direction-b.prompt/v1",
+    "sameSchema": true,
+    "sameModel": "openai/gpt-6.1-terra",
+    "sameSettings": {
+      "serviceTier": "default",
+      "effort": "medium"
+    },
+    "noNewSourceFiles": true,
+    "noPromptTuning": true,
+    "noNewScoringRules": true,
+    "bothArmsSameSettings": true
+  },
+  "live": {
+    "status": "not_dispatched",
+    "requests": 0
+  },
+  "liveResultsIncluded": false
+}

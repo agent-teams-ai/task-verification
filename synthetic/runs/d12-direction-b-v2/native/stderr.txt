@@ -1,0 +1,1 @@
+Error: LLM completion error: POST "http://127.0.0.1:56977/v1/responses": 429 Too Many Requests {"message":"request_cap","type":"proxy_budget","code":"request_cap"}

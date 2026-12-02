@@ -1,0 +1,39 @@
+{
+  "schema": "d12-direction-b-v2.native-freeze/v1",
+  "createdAt": "2026-12-02T15:04:57.768Z",
+  "preRegistration": "PRE-REGISTRATION.md",
+  "note": "separate from V2 BEFORE/AFTER; does not alter the V2 experiment after its result",
+  "ocrCheckpoint": "cdc8ca923f1bb54c00de25c45b951daf8a5b880f",
+  "binarySha256": "bb37906c4a6de95ee0e35033577448572984c9b11b321c65189a7e9ad2dbe21f",
+  "proxyPath": "D:\\Project\\agent-teams-ai-task-verification-m2-synthetic\\synthetic\\tooling\\openrouter-bounded-proxy.mjs",
+  "proxySha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698",
+  "repo": "D:\\Project\\agent-teams-ai-task-verification-m2-synthetic\\synthetic\\repo",
+  "head": "980a14cb5ac95cc917acf033dd74dc70e1a246f5",
+  "taskFile": "D:\\Project\\agent-teams-ai-task-verification-m2-synthetic\\synthetic\\runs\\d12-direction-b\\native\\task.json",
+  "taskSha256": "0b364bf64d1242f2120802e784e7d5ad5a73fb10ed91b6093fd977002baeff2e",
+  "checksFile": "D:\\Project\\agent-teams-ai-task-verification-m2-synthetic\\synthetic\\runs\\d12-direction-b\\native\\checks-control.json",
+  "checksSha256": "05b59e8c9fcde32251a1faa2dc5033acf11aaa4db4ad26c1b4c7414897c7150d",
+  "authorizedFiles": [
+    "src/router.ts",
+    "src/records.ts",
+    "src/format.ts",
+    "src/csv.ts",
+    "src/store.ts"
+  ],
+  "maxRequests": 3,
+  "caps": {
+    "inputBodyBytes": 48000,
+    "inputTokens": 48064,
+    "outputTokens": 2048,
+    "specialTokenAllowance": 64
+  },
+  "budget": {
+    "ceilingUsd": 0.22,
+    "maxRequests": 3,
+    "basis": "nominal price-sheet accounting; Sub2API exposes no USD price"
+  },
+  "implementation": {
+    "run-native.mjs": "d0f33c938a4cac631ce9e114548f075413c1f798ff638f09eac0a218ae49fad8",
+    "prepare-native.mjs": "49478f590633701b2b29579255d2cbb1da96351e84f2ae982d5376855fb2b346"
+  }
+}

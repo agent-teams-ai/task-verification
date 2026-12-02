@@ -1,0 +1,15 @@
+run: d12-b4-native-citation
+candidate: cand-b636536470215e12c3e405f5
+requests: 2/3
+findings: 0
+artifacts: D:\Project\agent-teams-ai-task-verification-m2-synthetic\synthetic\runs\d12-direction-b-v2\native\artifacts
+REQUIREMENTS_STATUS: failed
+decision: unassessed: R1, R2, R3 (investigation failed; this is not a verdict on the requirements)
+investigation: failed (execution_failed)
+R1 unassessed: The API must list records with the requested filters and pagination.
+  why unresolved: not established: the investigation failed
+R2 unassessed: Record timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper.
+  why unresolved: not established: the investigation failed
+R3 unassessed: The API must export the same filtered records as CSV, including correct headers and escaping, using the existing CSV escaping helper.
+  why unresolved: not established: the investigation failed
+unresolved mandatory requirements: R1, R2, R3

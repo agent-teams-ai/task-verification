@@ -1,0 +1,24 @@
+{
+  "schema": "d12-direction-b-v2.native-evaluation/v1",
+  "preRegistration": "native/PRE-REGISTRATION.md",
+  "freezeSha256": "a80b6f14bee807fcdbf8b4ef53245daf373f1e1c1d0dddc04d82aeb04965aa6b",
+  "startedAt": "2026-12-02T15:05:04.435Z",
+  "elapsedMs": 19265,
+  "nativeExitCode": 1,
+  "forwardedRequests": 1,
+  "charged": {
+    "inputTokens": 1900,
+    "outputTokens": 132
+  },
+  "observedModels": [
+    "gpt-6.1-terra"
+  ],
+  "statuses": {
+    "R1": "unassessed",
+    "R2": "unassessed",
+    "R3": "unassessed"
+  },
+  "findingEvidenceKinds": [],
+  "checkCitations": [],
+  "outcome": "SOURCE_ONLY_DECISION"
+}

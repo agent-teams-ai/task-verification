@@ -1,0 +1,74 @@
+{
+  "schema": "d12-direction-b-v2.measurements/v1",
+  "note": "exact SDK bodies measured offline before any live request; same prompt, schema, model and settings",
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "before": {
+    "schema": "d12-direction-b.measurement/v1",
+    "arm": "before",
+    "bodyBytes": 19421,
+    "bodySha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040",
+    "inputBytes": 15890,
+    "inputSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+    "inputTextMatchesBundle": true,
+    "instructionsMatch": true,
+    "schemaMatches": true,
+    "addressed": {
+      "model": "openai/gpt-6.1-terra",
+      "service_tier": "default",
+      "effort": "medium",
+      "max_output_tokens": 4000,
+      "stream": true,
+      "store": false,
+      "outputMode": "json_schema",
+      "strict": true
+    },
+    "admissionRequestBytes": 19421,
+    "sdkResult": {
+      "ok": false,
+      "code": "output_lost"
+    },
+    "captureOnly": true
+  },
+  "after": {
+    "schema": "d12-direction-b.measurement/v1",
+    "arm": "after",
+    "bodyBytes": 23463,
+    "bodySha256": "de1d43f44cd6eb6b07a0f6a7c754322d0ce1488b3d9d2b14d90b1b03fc0ebd92",
+    "inputBytes": 19784,
+    "inputSha256": "e2998a066416b479f4628c6a9d7e928d283118020bfae20e76d0c163057d0d1c",
+    "inputTextMatchesBundle": true,
+    "instructionsMatch": true,
+    "schemaMatches": true,
+    "addressed": {
+      "model": "openai/gpt-6.1-terra",
+      "service_tier": "default",
+      "effort": "medium",
+      "max_output_tokens": 4000,
+      "stream": true,
+      "store": false,
+      "outputMode": "json_schema",
+      "strict": true
+    },
+    "admissionRequestBytes": 23463,
+    "sdkResult": {
+      "ok": false,
+      "code": "output_lost"
+    },
+    "captureOnly": true
+  },
+  "delta": {
+    "bodyBytes": 4042
+  },
+  "projected": {
+    "perRequestReservationUsd": 0.06104,
+    "maxRequests": 2,
+    "totalReservationUsd": 0.12208,
+    "ceilingUsd": 0.15,
+    "basis": "nominal frozen price sheet ceiling; Sub2API does not expose authoritative USD prices"
+  }
+}

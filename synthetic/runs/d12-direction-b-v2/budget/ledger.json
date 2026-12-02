@@ -1,0 +1,33 @@
+{
+  "schema": "d12-direction-b-v2.budget-ledger/v1",
+  "ceilingUsd": 0.15,
+  "requests": [
+    {
+      "requestKey": "3a43b2495fc17853797115af393cc826a0c77222a7ee0521cf1874ccb03cb786",
+      "arm": "before",
+      "state": "settled",
+      "maxUsd": 0.06104,
+      "reservedAt": "2026-12-02T14:49:26.562Z",
+      "settledUsd": 0.00901125,
+      "charged": {
+        "inputTokens": 4565,
+        "outputTokens": 661
+      },
+      "settledAt": "2026-12-02T14:49:40.980Z"
+    },
+    {
+      "requestKey": "68bb84f6f12f184dc74a2bced91401f5fa90a476c8e71a2dbcfbff642fc590be",
+      "arm": "after",
+      "state": "settled",
+      "maxUsd": 0.06104,
+      "reservedAt": "2026-12-02T14:49:46.633Z",
+      "settledUsd": 0.01172,
+      "charged": {
+        "inputTokens": 5564,
+        "outputTokens": 953
+      },
+      "settledAt": "2026-12-02T14:50:05.069Z"
+    }
+  ],
+  "createdAt": "2026-12-02T14:49:26.562Z"
+}

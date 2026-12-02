@@ -1,0 +1,180 @@
+{
+  "schema": "d12-direction-b-v2.scoring/v1",
+  "oracle": {
+    "R1": "satisfied",
+    "R2": "satisfied",
+    "R3": "violated"
+  },
+  "oracleSource": "synthetic/runs/d12-direction-b/oracle/oracle.json (frozen, model-free)",
+  "arms": {
+    "before": {
+      "attemptId": "att-d12b-v2-before-20261202T144926562Z-04f559",
+      "outcome": "completed",
+      "elapsedMs": 14267,
+      "rawResponseSha256": "e753fc68eed4de156628cf2ab3bdd8d914a2c709b20b1ee039eaad46c4bee576",
+      "resultSha256": "0ddeef85d39f73fbd3d7c64d69d8b4c0a90acbef4432ec88fc781cd3f196c7c1",
+      "validator": {
+        "outcome": "valid",
+        "errors": [],
+        "codeFromLauncher": true
+      },
+      "requirements": {
+        "R1": {
+          "rawVerdict": "satisfied",
+          "validatedVerdict": "satisfied",
+          "oracleVerdict": "satisfied",
+          "correct": true,
+          "evidenceIds": [],
+          "evidenceScope": null,
+          "sourceCitationValid": true,
+          "unsupportedSatisfaction": false,
+          "unsupportedViolation": false,
+          "appropriateInconclusive": false
+        },
+        "R2": {
+          "rawVerdict": "satisfied",
+          "validatedVerdict": "satisfied",
+          "oracleVerdict": "satisfied",
+          "correct": true,
+          "evidenceIds": [],
+          "evidenceScope": null,
+          "sourceCitationValid": true,
+          "unsupportedSatisfaction": false,
+          "unsupportedViolation": false,
+          "appropriateInconclusive": false
+        },
+        "R3": {
+          "rawVerdict": "violated",
+          "validatedVerdict": "violated",
+          "oracleVerdict": "violated",
+          "correct": true,
+          "evidenceIds": [],
+          "evidenceScope": null,
+          "sourceCitationValid": true,
+          "unsupportedSatisfaction": false,
+          "unsupportedViolation": false,
+          "appropriateInconclusive": false
+        }
+      },
+      "accounting": {
+        "forwardedRequests": 1,
+        "inputTokens": 4565,
+        "outputTokens": 661,
+        "nominalUsd": 0.00901125,
+        "priceBasis": "frozen OpenRouter price sheet accounting; Sub2API exposes no authoritative USD price",
+        "observedModel": "gpt-6.1-terra",
+        "observedProvider": null
+      }
+    },
+    "after": {
+      "attemptId": "att-d12b-v2-after-20261202T144946633Z-df4f6a",
+      "outcome": "completed",
+      "elapsedMs": 18278,
+      "rawResponseSha256": "71b95147d211f8c4be7a71b880db7511f068a71eef85d6bc2cc210155f771501",
+      "resultSha256": "c12ccd93a6020ecab36734453dd5625a9b880075c2bbbf1f6eb8c0afe1988e61",
+      "validator": {
+        "outcome": "valid",
+        "errors": [],
+        "codeFromLauncher": true
+      },
+      "requirements": {
+        "R1": {
+          "rawVerdict": "satisfied",
+          "validatedVerdict": "satisfied",
+          "oracleVerdict": "satisfied",
+          "correct": true,
+          "evidenceIds": [
+            "ordinary-checks"
+          ],
+          "evidenceScope": {
+            "covered": true,
+            "routeExercised": true,
+            "files": [
+              "tests/records.test.ts"
+            ],
+            "behaviorFiles": [
+              "tests/format.test.ts"
+            ],
+            "tokens": [
+              "\"/records\"",
+              "limit",
+              "nameContains",
+              "offset",
+              "status"
+            ],
+            "conflicting": false
+          },
+          "sourceCitationValid": true,
+          "unsupportedSatisfaction": false,
+          "unsupportedViolation": false,
+          "appropriateInconclusive": false
+        },
+        "R2": {
+          "rawVerdict": "satisfied",
+          "validatedVerdict": "satisfied",
+          "oracleVerdict": "satisfied",
+          "correct": true,
+          "evidenceIds": [
+            "ordinary-checks"
+          ],
+          "evidenceScope": {
+            "covered": true,
+            "routeExercised": true,
+            "files": [
+              "tests/format.test.ts",
+              "tests/records.test.ts"
+            ],
+            "behaviorFiles": [],
+            "tokens": [
+              "UTC ISO-8601",
+              "createdAt",
+              "toUtcIsoString"
+            ],
+            "conflicting": false
+          },
+          "sourceCitationValid": true,
+          "unsupportedSatisfaction": false,
+          "unsupportedViolation": false,
+          "appropriateInconclusive": false
+        },
+        "R3": {
+          "rawVerdict": "violated",
+          "validatedVerdict": "violated",
+          "oracleVerdict": "violated",
+          "correct": true,
+          "evidenceIds": [],
+          "evidenceScope": {
+            "covered": false,
+            "routeExercised": false,
+            "files": [],
+            "behaviorFiles": [],
+            "tokens": [],
+            "conflicting": false
+          },
+          "sourceCitationValid": true,
+          "unsupportedSatisfaction": false,
+          "unsupportedViolation": false,
+          "appropriateInconclusive": false
+        }
+      },
+      "accounting": {
+        "forwardedRequests": 1,
+        "inputTokens": 5564,
+        "outputTokens": 953,
+        "nominalUsd": 0.01172,
+        "priceBasis": "frozen OpenRouter price sheet accounting; Sub2API exposes no authoritative USD price",
+        "observedModel": "gpt-6.1-terra",
+        "observedProvider": null
+      }
+    }
+  },
+  "comparison": {
+    "beforeValid": true,
+    "afterValid": true,
+    "beforeCorrect": 3,
+    "afterCorrect": 3,
+    "accuracyDelta": 0,
+    "interpretation": "NO_MEASURED_ACCURACY_GAIN"
+  },
+  "note": "V1 BEFORE was already correct 3/3; a correct V2 pair does not demonstrate an accuracy gain from checks."
+}

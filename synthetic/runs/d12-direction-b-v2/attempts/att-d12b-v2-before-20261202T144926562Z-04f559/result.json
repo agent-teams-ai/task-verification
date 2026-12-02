@@ -1,0 +1,72 @@
+{
+  "schema": "d12-direction-b-v2.attempt-result/v1",
+  "attemptId": "att-d12b-v2-before-20261202T144926562Z-04f559",
+  "pilotId": "single-pr-candidate-a-v2-identity-repair",
+  "arm": "before",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T14:49:26.562Z",
+  "endedAt": "2026-12-02T14:49:40.980Z",
+  "elapsedMs": 14267,
+  "outcome": "completed",
+  "modelResult": {
+    "ok": true,
+    "usage": {
+      "inputTokens": 4565,
+      "outputTokens": 661,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    },
+    "receipt": {
+      "executionRef": "exec_d12-direction-b-before-a1-p",
+      "requestRef": "d12-direction-b-before-a1-r",
+      "accountRef": "openrouter-primary",
+      "authorizationEpoch": 1,
+      "taskId": "d12-direction-b-before",
+      "attempt": 1,
+      "profileId": "synthetic-d12-direction-b",
+      "model": "openai/gpt-6.1-terra",
+      "observedModel": "gpt-6.1-terra",
+      "responseId": "resp_0ddbab1fb57e9c80016b102ff91ef887d28ce35ece8b8d4c81",
+      "requestSha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040",
+      "outputSha256": "e753fc68eed4de156628cf2ab3bdd8d914a2c709b20b1ee039eaad46c4bee576"
+    },
+    "cleanup": "closed"
+  },
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "execution": {
+    "forwardedBodies": 1,
+    "forwardedRequests": 1,
+    "refusals": [],
+    "charged": {
+      "inputTokens": 4565,
+      "outputTokens": 661
+    },
+    "usageReliable": true,
+    "nominalSettlement": {
+      "state": "settled",
+      "nominalUsd": 0.00901125,
+      "basis": "frozen OpenRouter price sheet accounting; Sub2API exposes no authoritative USD price"
+    },
+    "observed": [
+      {
+        "status": 200,
+        "model": "gpt-6.1-terra",
+        "provider": null,
+        "identityVerified": true,
+        "providerVerified": false,
+        "halted": null
+      }
+    ]
+  },
+  "transport": {
+    "directProviderEgress": false,
+    "credentialHolder": "bounded-proxy-only",
+    "provider": "Sub2API",
+    "fallback": "none",
+    "note": "account-level settlement was not read; the proxy ledger is authoritative for usage only"
+  },
+  "rawResponsePath": "synthetic/runs/d12-direction-b-v2/attempts/att-d12b-v2-before-20261202T144926562Z-04f559/raw/response.txt"
+}

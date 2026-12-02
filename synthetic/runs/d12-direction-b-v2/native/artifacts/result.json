@@ -1,0 +1,105 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-f0ac6add6539c72800b1d3f5",
+  "status": "failed",
+  "stop_cause": "execution_failed",
+  "candidate": {
+    "repository": "D:/Project/agent-teams-ai-task-verification-m2-synthetic/synthetic/repo",
+    "base": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "head": "980a14cb5ac95cc917acf033dd74dc70e1a246f5",
+    "digest": "cand-b636536470215e12c3e405f5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:439b0c7a03244963a795dbdcc2856c1402198c07e9037203380df2f4f26f8a3c",
+    "frozen_at": "2026-12-02T15:05:05Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3"
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 5,
+    "excluded_files": 8,
+    "reads": 5,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "unassessed: R1, R2, R3 (investigation failed; this is not a verdict on the requirements)",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "The API must list records with the requested filters and pagination.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R2",
+      "text": "Record timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    },
+    {
+      "id": "R3",
+      "text": "The API must export the same filtered records as CSV, including correct headers and escaping, using the existing CSV escaping helper.",
+      "status": "unassessed",
+      "resolved": false,
+      "reason": "not established: the investigation failed"
+    }
+  ],
+  "findings": [],
+  "requests": 2,
+  "request_attempts": 2,
+  "max_requests": 3,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 5,
+  "observations": 5,
+  "checks": {
+    "schema_version": "ocr.requirements-check/v1",
+    "digest": "checks-2f51c46a3a7fcf0f1bc73ffb",
+    "revision": "980a14cb5ac95cc917acf033dd74dc70e1a246f5",
+    "checks": 1,
+    "passed_checks": 1,
+    "failed_checks": 0,
+    "not_run_checks": 0,
+    "unavailable_checks": 0,
+    "execution_error_checks": 0,
+    "entries": [
+      {
+        "id": "ordinary-checks",
+        "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+        "status": "passed",
+        "exit_code_known": true,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": [
+          {
+            "requirement_id": "R1",
+            "coverage": "exercises",
+            "observed": "committed tests reference the route tokens: \"/records\", limit, nameContains, offset, status"
+          },
+          {
+            "requirement_id": "R2",
+            "coverage": "exercises",
+            "observed": "committed tests reference the route tokens: UTC ISO-8601, createdAt, toUtcIsoString"
+          },
+          {
+            "requirement_id": "R3",
+            "coverage": "exercises",
+            "observed": "committed tests reference the route tokens: \"/records.csv\", text/csv"
+          }
+        ]
+      }
+    ]
+  },
+  "errors": [
+    "LLM completion error: POST \"http://127.0.0.1:56977/v1/responses\": 429 Too Many Requests {\"message\":\"request_cap\",\"type\":\"proxy_budget\",\"code\":\"request_cap\"}"
+  ]
+}

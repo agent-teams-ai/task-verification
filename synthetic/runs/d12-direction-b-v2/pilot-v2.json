@@ -1,0 +1,79 @@
+{
+  "schema": "d12-direction-b-v2.pilot/v1",
+  "pilotId": "single-pr-candidate-a-v2-identity-repair",
+  "status": "OFFLINE_FROZEN_AWAITING_LIVE",
+  "reason": "V1 AFTER was invalid because renderChecks hid the canonical check id; V2 makes it visible and citable without changing any other input",
+  "identityChange": {
+    "v1": {
+      "renderer": "renderChecks",
+      "visibleIdentifier": "package.json#scripts.test",
+      "canonicalIdVisible": false
+    },
+    "v2": {
+      "renderer": "renderChecksV2",
+      "visibleIdentifier": "ordinary-checks",
+      "canonicalIdVisible": true
+    }
+  },
+  "controls": {
+    "v1Experiment": "synthetic/runs/d12-direction-b",
+    "v1FreezeSha256": "9df07ef9412b440e528a11ab2a2c682f768e94e9db6257dc8e84290f877b4f6f",
+    "beforeBundleByteIdenticalToV1": true,
+    "sameCandidate": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "sameBase": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "sameRequirementsSha256": "ca868a3fcc2a9100eabda736c48a8e107125a1f5a8477eede3665be96bde727f",
+    "sameCheckResultSha256": "3d77a4ac17e6f02351eca88e01b4a25f5537cc9905304ef0501c5ab7e678cdbb",
+    "sameOracleSha256": "02097224915665afd080cfffb7e5260a256d7a19e6726c047e672fc9b5b0d1b5",
+    "samePrompt": "d12-direction-b.prompt/v1",
+    "sameSchema": true,
+    "sameModel": "openai/gpt-6.1-terra",
+    "sameSettings": {
+      "serviceTier": "default",
+      "effort": "medium"
+    },
+    "noNewSourceFiles": true,
+    "noPromptTuning": true,
+    "noNewScoringRules": true,
+    "bothArmsSameSettings": true
+  },
+  "provider": {
+    "name": "Sub2API (inference endpoint only)",
+    "baseUrl": "http://127.0.0.1:8080/v1",
+    "endpoint": "POST /v1/responses",
+    "frozenRequestModel": "openai/gpt-6.1-terra",
+    "providerModel": "gpt-6.1-terra",
+    "fallback": "none",
+    "productIntegration": false
+  },
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "budget": {
+    "ceilingUsd": 0.15,
+    "maxRequests": 2,
+    "perRequestReservationUsd": 0.06104,
+    "totalReservationUsd": 0.12208,
+    "basis": "nominal accounting ceiling; provider charges not asserted"
+  },
+  "bundles": {
+    "before": {
+      "jsonSha256": "33e1b70992e58ed3a78c9ccf8afd33cd430fb6b7f4d3bba6abfdb9a48937a295",
+      "textSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+      "bodyBytes": 19421,
+      "bodySha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040"
+    },
+    "after": {
+      "jsonSha256": "4f2abdc1c89529e51a4ee04a03023ecba92611d1a233db9c6a063e238f86adf3",
+      "textSha256": "e2998a066416b479f4628c6a9d7e928d283118020bfae20e76d0c163057d0d1c",
+      "bodyBytes": 23463,
+      "bodySha256": "de1d43f44cd6eb6b07a0f6a7c754322d0ce1488b3d9d2b14d90b1b03fc0ebd92"
+    }
+  },
+  "live": {
+    "status": "not_dispatched",
+    "requests": 0
+  }
+}

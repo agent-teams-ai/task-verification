@@ -1,0 +1,33 @@
+{
+  "schema": "d12-direction-b-v2.attempt/v1",
+  "attemptId": "att-d12b-v2-after-20261202T144946633Z-df4f6a",
+  "pilotId": "single-pr-candidate-a-v2-identity-repair",
+  "arm": "after",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T14:49:46.633Z",
+  "state": "admitted",
+  "requestKey": "68bb84f6f12f184dc74a2bced91401f5fa90a476c8e71a2dbcfbff642fc590be",
+  "bundle": {
+    "jsonSha256": "4f2abdc1c89529e51a4ee04a03023ecba92611d1a233db9c6a063e238f86adf3",
+    "textSha256": "e2998a066416b479f4628c6a9d7e928d283118020bfae20e76d0c163057d0d1c"
+  },
+  "body": {
+    "bytes": 23463,
+    "sha256": "de1d43f44cd6eb6b07a0f6a7c754322d0ce1488b3d9d2b14d90b1b03fc0ebd92"
+  },
+  "profile": {
+    "model": "openai/gpt-6.1-terra",
+    "serviceTier": "default",
+    "effort": "medium",
+    "promptVersion": "d12-direction-b.prompt/v1",
+    "instructionsSha256": "4da69fbd45c777824c3840b9cf0418a3471b75503100b3002d0e7dd55fc29bf8",
+    "schemaSha256": "3bc266b8cc957e8519a22586b0039e6f92c70856d5647779415abebc6064e95b"
+  },
+  "provider": {
+    "name": "Sub2API",
+    "baseUrl": "http://127.0.0.1:8080/v1",
+    "model": "gpt-6.1-terra",
+    "credentialHolder": "bounded-proxy-only"
+  },
+  "reservationUsd": 0.06104
+}

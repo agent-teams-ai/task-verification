@@ -766,3 +766,11 @@ improvement claim. Three native runs returned the expected control, incomplete
 and missing-source results. This does **not** alter `AWAITING_ILIYA_DECISION`,
 the Option A decision or any authorization, and it is not an adoption. See
 `synthetic/runs/d12-direction-b/REPORT-d12-b3-hardening.md`.
+
+**D12-B4 V2 comparison cross-reference (2026-12-02).** The AFTER presentation
+defect above was repaired in a separately frozen harness
+`synthetic/runs/d12-direction-b-v2/`; one BEFORE and one AFTER call are
+validator-valid and both match the oracle 3/3, with no measured accuracy gain.
+PR #15, `AWAITING_ILIYA_DECISION` and the single adaptive architecture remain
+unchanged; adoption is still deferred. See
+`synthetic/runs/d12-direction-b-v2/REPORT-d12-b4.md`.

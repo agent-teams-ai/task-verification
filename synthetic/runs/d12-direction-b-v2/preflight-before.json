@@ -1,0 +1,28 @@
+{
+  "schema": "d12-direction-b-v2.preflight/v1",
+  "arm": "before",
+  "pilotId": "single-pr-candidate-a-v2-identity-repair",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T14:49:26.562Z",
+  "bundle": {
+    "jsonSha256": "33e1b70992e58ed3a78c9ccf8afd33cd430fb6b7f4d3bba6abfdb9a48937a295",
+    "textSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109"
+  },
+  "body": {
+    "bytes": 19421,
+    "sha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040"
+  },
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "provider": {
+    "name": "Sub2API",
+    "baseUrl": "http://127.0.0.1:8080/v1",
+    "model": "gpt-6.1-terra",
+    "fallback": false
+  },
+  "live": "will-dispatch-after-admission"
+}

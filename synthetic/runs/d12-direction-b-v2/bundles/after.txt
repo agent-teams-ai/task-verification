@@ -1,0 +1,588 @@
+# Original task
+
+Title: feat(records): add filtered, paginated record listing
+
+## What
+
+Adds `GET /records`, which lists records from the existing in-memory store with the requested
+filters (`status`, `nameContains`) and pagination (`limit`, `offset`). `total` reports the size of
+the filtered set before pagination.
+
+## Notes
+
+- Timestamps are rendered through the existing `toUtcIsoString` helper, so responses are UTC
+  ISO-8601 regardless of the offset stored on the record.
+- An unusable `limit`, `offset` or `status` is answered with `400` and the offending field.
+
+## Tests
+
+`npm test` covers filters, pagination, totals, UTC rendering and the two rejection paths.
+
+# Frozen requirements (record-api-req-v1)
+
+# Record Management API — frozen requirements v1
+
+- Revision: `record-api-req-v1`
+- Frozen: 2026-11-14, before the Candidate A snapshot was created
+- Applies to: the synthetic Record Management API fixture in this pilot
+
+This document is the complete task statement both reviewer paths receive. It is frozen: the
+candidate is not adjusted to it later, and it is not adjusted to a reviewer.
+
+## Context
+
+The service already owns an in-memory record store (`src/store.ts`), a shared UTC timestamp formatter
+(`src/format.ts`) and a shared CSV escaping helper (`src/csv.ts`). Records carry an id, a name, a
+status (`active` / `archived`) and a creation timestamp stored with an explicit non-UTC offset.
+
+## Requirements
+
+**R1 — List records**
+The API must list records with the requested filters and pagination.
+
+**R2 — UTC date formatting**
+Record timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper.
+
+**R3 — CSV export**
+The API must export the same filtered records as CSV, including correct headers and escaping, using
+the existing CSV escaping helper.
+
+## Notes on reading the requirements
+
+- "The same filtered records" means the export applies the same filter set the listing supports.
+- R2 and R3 name existing helpers. Using them is part of the requirement; reimplementing their
+  behaviour elsewhere does not satisfy it, and the helper's own existence is not evidence that an
+  end-to-end capability exists.
+- A requirement is satisfied only when a caller can exercise the capability through the service.
+
+## Out of scope
+
+Persistence, authentication, transport concerns, deployment and performance work.
+
+## Ordinary checks
+
+`npm test` — the repository's own test suite. It is the only check the project defines.
+
+
+# Commit identity
+
+base ce99b0d65d645124413a746ecb137b5497aad80f
+head 23864e3c877f2b34bbbdd90c4527ef46eb19cbd9
+tree aa4af8c4b01304cd1efac0917a0e9cca56374108
+refs main..candidate-a
+
+# Changed files
+
+### README.md (M)
+
+# Record Management API
+
+A small TypeScript service over an in-memory record store.
+
+## Endpoints
+
+| Method | Path      | Description                                              |
+| ------ | --------- | -------------------------------------------------------- |
+| GET    | `/health` | Liveness probe.                                          |
+| GET    | `/records` | Lists records. Query: `status`, `nameContains`, `limit`, `offset`. |
+
+`/records` returns `{ items, total, limit, offset }`. `total` is the size of the filtered set
+before pagination; `limit` defaults to 20 and may not exceed 100; `offset` defaults to 0.
+
+## Shared helpers
+
+- `src/format.ts` — `toUtcIsoString`, the single timestamp formatter used by the service.
+- `src/csv.ts` — `escapeCsvField` / `toCsvRow`, the single CSV escaping helper used by exports.
+
+## Checks
+
+```bash
+npm test        # ordinary test suite
+```
+
+
+### src/records.ts (A)
+
+import { toUtcIsoString } from "./format.ts";
+import { allRecords, type RecordRow, type RecordStatus } from "./store.ts";
+
+export const DEFAULT_LIMIT = 20;
+export const MAX_LIMIT = 100;
+
+export interface ListQuery {
+  status?: RecordStatus;
+  nameContains?: string;
+  limit: number;
+  offset: number;
+}
+
+export interface ListItem {
+  id: string;
+  name: string;
+  status: RecordStatus;
+  createdAt: string;
+}
+
+export interface ListResult {
+  items: ListItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+/** A caller-supplied list parameter is unusable. */
+export class QueryError extends Error {
+  readonly field: string;
+
+  constructor(field: string, message: string) {
+    super(message);
+    this.name = "QueryError";
+    this.field = field;
+  }
+}
+
+function parseCount(
+  raw: string | undefined,
+  field: string,
+  fallback: number,
+  min: number,
+  max: number,
+): number {
+  if (raw === undefined || raw === "") return fallback;
+  if (!/^\d+$/.test(raw)) {
+    throw new QueryError(field, `${field} must be a non-negative integer`);
+  }
+  const value = Number(raw);
+  if (value < min || value > max) {
+    throw new QueryError(field, `${field} must be between ${min} and ${max}`);
+  }
+  return value;
+}
+
+export function parseListQuery(query: Record<string, string | undefined>): ListQuery {
+  const rawStatus = query.status;
+  let status: RecordStatus | undefined;
+  if (rawStatus !== undefined && rawStatus !== "") {
+    if (rawStatus !== "active" && rawStatus !== "archived") {
+      throw new QueryError("status", "status must be active or archived");
+    }
+    status = rawStatus;
+  }
+
+  const rawName = query.nameContains;
+  const nameContains = rawName === undefined || rawName.trim() === "" ? undefined : rawName.trim();
+
+  return {
+    status,
+    nameContains,
+    limit: parseCount(query.limit, "limit", DEFAULT_LIMIT, 1, MAX_LIMIT),
+    offset: parseCount(query.offset, "offset", 0, 0, Number.MAX_SAFE_INTEGER),
+  };
+}
+
+function matches(record: RecordRow, query: ListQuery): boolean {
+  if (query.status !== undefined && record.status !== query.status) return false;
+  if (query.nameContains !== undefined) {
+    if (!record.name.toLowerCase().includes(query.nameContains.toLowerCase())) return false;
+  }
+  return true;
+}
+
+/**
+ * Lists the records matching the requested filters, one page at a time.
+ *
+ * Timestamps are returned through the shared UTC formatter: the store keeps
+ * offsets, the API never returns them.
+ */
+export function listRecords(query: ListQuery): ListResult {
+  const filtered = allRecords().filter((record) => matches(record, query));
+  const page = filtered.slice(query.offset, query.offset + query.limit);
+
+  return {
+    items: page.map((record) => ({
+      id: record.id,
+      name: record.name,
+      status: record.status,
+      createdAt: toUtcIsoString(record.createdAt),
+    })),
+    total: filtered.length,
+    limit: query.limit,
+    offset: query.offset,
+  };
+}
+
+
+### src/router.ts (M)
+
+import { listRecords, parseListQuery, QueryError } from "./records.ts";
+
+export interface Request {
+  method: string;
+  path: string;
+  query: Record<string, string | undefined>;
+}
+
+export interface Response {
+  status: number;
+  headers: Record<string, string>;
+  body: string;
+}
+
+export function json(status: number, value: unknown): Response {
+  return {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+    body: JSON.stringify(value),
+  };
+}
+
+export function handle(request: Request): Response {
+  if (request.method === "GET" && request.path === "/health") {
+    return json(200, { status: "ok" });
+  }
+
+  if (request.method === "GET" && request.path === "/records") {
+    try {
+      return json(200, listRecords(parseListQuery(request.query)));
+    } catch (error) {
+      if (error instanceof QueryError) {
+        return json(400, { error: error.message, field: error.field });
+      }
+      throw error;
+    }
+  }
+
+  return json(404, { error: "not found" });
+}
+
+
+### tests/records.test.ts (A)
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { handle, type Request } from "../src/router.ts";
+import { listRecords, parseListQuery } from "../src/records.ts";
+
+function get(path: string, query: Record<string, string | undefined> = {}): Request {
+  return { method: "GET", path, query };
+}
+
+function body(response: { body: string }): any {
+  return JSON.parse(response.body);
+}
+
+test("records: the first page lists every record by default", () => {
+  const response = handle(get("/records"));
+  assert.equal(response.status, 200);
+  const payload = body(response);
+  assert.equal(payload.total, 6);
+  assert.equal(payload.items.length, 6);
+  assert.equal(payload.limit, 20);
+  assert.equal(payload.offset, 0);
+});
+
+test("records: status filters the listing", () => {
+  const payload = body(handle(get("/records", { status: "archived" })));
+  assert.equal(payload.total, 2);
+  assert.deepEqual(
+    payload.items.map((item: { id: string }) => item.id),
+    ["rec-3", "rec-4"],
+  );
+});
+
+test("records: nameContains is case-insensitive and trims its input", () => {
+  const payload = body(handle(get("/records", { nameContains: "  ACCESS REVIEW " })));
+  assert.deepEqual(
+    payload.items.map((item: { id: string }) => item.id),
+    ["rec-1", "rec-5"],
+  );
+});
+
+test("records: limit and offset page the filtered set", () => {
+  const payload = body(handle(get("/records", { status: "active", limit: "2", offset: "1" })));
+  assert.equal(payload.total, 4);
+  assert.equal(payload.limit, 2);
+  assert.equal(payload.offset, 1);
+  assert.deepEqual(
+    payload.items.map((item: { id: string }) => item.id),
+    ["rec-2", "rec-5"],
+  );
+});
+
+test("records: every returned timestamp is UTC ISO-8601", () => {
+  const payload = body(handle(get("/records")));
+  for (const item of payload.items) {
+    assert.match(item.createdAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+  }
+  // A stored +02:00 timestamp comes back as the same instant in UTC.
+  assert.equal(payload.items[0].createdAt, "2026-02-03T02:05:06.000Z");
+  // A stored -05:00 timestamp comes back as the same instant in UTC.
+  assert.equal(payload.items[1].createdAt, "2026-02-04T15:00:00.000Z");
+});
+
+test("records: an unusable limit is refused, not silently clamped", () => {
+  const response = handle(get("/records", { limit: "0" }));
+  assert.equal(response.status, 400);
+  assert.equal(body(response).field, "limit");
+});
+
+test("records: an unknown status is refused", () => {
+  const response = handle(get("/records", { status: "deleted" }));
+  assert.equal(response.status, 400);
+  assert.equal(body(response).field, "status");
+});
+
+test("records: the query parser applies documented defaults", () => {
+  assert.deepEqual(parseListQuery({}), { status: undefined, nameContains: undefined, limit: 20, offset: 0 });
+});
+
+test("records: listRecords reports the total before pagination", () => {
+  const result = listRecords({ limit: 1, offset: 0 });
+  assert.equal(result.total, 6);
+  assert.equal(result.items.length, 1);
+});
+
+
+# Unchanged context (frozen list)
+
+### package.json (unchanged)
+
+{
+  "name": "record-management-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic Record Management API used as a frozen pilot fixture.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "typescript": "7.0.2"
+  }
+}
+
+
+### src/csv.ts (unchanged)
+
+/**
+ * The service's single CSV escaping helper.
+ *
+ * Field-level escaping only: it decides quoting for one value and joins one
+ * row. It deliberately builds no document, knows no columns and serves no
+ * transport, so a CSV capability is still an integration on top of it.
+ */
+export function escapeCsvField(value: unknown): string {
+  const text = value === null || value === undefined ? "" : String(value);
+  if (/[",\r\n]/.test(text)) {
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+  return text;
+}
+
+export function toCsvRow(fields: readonly unknown[]): string {
+  return fields.map(escapeCsvField).join(",");
+}
+
+
+### src/format.ts (unchanged)
+
+/**
+ * The service's single timestamp formatter.
+ *
+ * Every timestamp the API returns must be rendered through this helper, so
+ * storage offsets never leak into responses and clients always receive UTC
+ * ISO-8601.
+ */
+export function toUtcIsoString(value: string | Date): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    throw new Error(`invalid timestamp: ${String(value)}`);
+  }
+  return date.toISOString();
+}
+
+
+### src/store.ts (unchanged)
+
+export type RecordStatus = "active" | "archived";
+
+export interface RecordRow {
+  id: string;
+  name: string;
+  status: RecordStatus;
+  /** Stored with an explicit non-UTC offset on purpose. */
+  createdAt: string;
+}
+
+const SEED: readonly RecordRow[] = Object.freeze([
+  { id: "rec-1", name: "Quarterly access review", status: "active", createdAt: "2026-02-03T04:05:06+02:00" },
+  { id: "rec-2", name: "Vendor security packet", status: "active", createdAt: "2026-02-04T10:00:00-05:00" },
+  { id: "rec-3", name: "Incident 2026-011", status: "archived", createdAt: "2026-02-05T00:30:00Z" },
+  { id: "rec-4", name: "Retention schedule", status: "archived", createdAt: "2026-02-06T23:59:59+09:00" },
+  { id: "rec-5", name: "Access review, follow-up", status: "active", createdAt: "2026-02-07T12:00:00+01:00" },
+  { id: "rec-6", name: "Audit \"export\" sample", status: "active", createdAt: "2026-02-08T06:15:00Z" },
+]);
+
+/** Returns copies so a caller cannot mutate the seed. */
+export function allRecords(): RecordRow[] {
+  return SEED.map((record) => ({ ...record }));
+}
+
+
+### tests/csv.test.ts (unchanged)
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { escapeCsvField, toCsvRow } from "../src/csv.ts";
+
+test("csv: a plain value is not quoted", () => {
+  assert.equal(escapeCsvField("active"), "active");
+});
+
+test("csv: a comma forces quoting", () => {
+  assert.equal(escapeCsvField("Access review, follow-up"), '"Access review, follow-up"');
+});
+
+test("csv: an embedded quote is doubled", () => {
+  assert.equal(escapeCsvField('Audit "export" sample'), '"Audit ""export"" sample"');
+});
+
+test("csv: a newline forces quoting", () => {
+  assert.equal(escapeCsvField("line one\nline two"), '"line one\nline two"');
+});
+
+test("csv: null and undefined are empty fields", () => {
+  assert.equal(escapeCsvField(null), "");
+  assert.equal(escapeCsvField(undefined), "");
+});
+
+test("csv: a row joins escaped fields", () => {
+  assert.equal(toCsvRow(["rec-1", "Access review, follow-up", "active"]), 'rec-1,"Access review, follow-up",active');
+});
+
+
+### tests/format.test.ts (unchanged)
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { toUtcIsoString } from "../src/format.ts";
+
+test("format: a stored offset timestamp is rendered as UTC", () => {
+  assert.equal(toUtcIsoString("2026-02-03T04:05:06+02:00"), "2026-02-03T02:05:06.000Z");
+});
+
+test("format: a negative offset timestamp is rendered as UTC", () => {
+  assert.equal(toUtcIsoString("2026-02-04T10:00:00-05:00"), "2026-02-04T15:00:00.000Z");
+});
+
+test("format: a Date is rendered as UTC", () => {
+  assert.equal(toUtcIsoString(new Date(Date.UTC(2026, 1, 5, 0, 30, 0))), "2026-02-05T00:30:00.000Z");
+});
+
+test("format: an invalid timestamp is refused", () => {
+  assert.throws(() => toUtcIsoString("not-a-date"), /invalid timestamp/);
+});
+
+
+### tests/store.test.ts (unchanged)
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { allRecords } from "../src/store.ts";
+
+test("store: six records are seeded", () => {
+  assert.equal(allRecords().length, 6);
+});
+
+test("store: a returned row is a copy", () => {
+  const first = allRecords();
+  first[0].name = "mutated";
+  assert.notEqual(allRecords()[0].name, "mutated");
+});
+
+
+### tsconfig.json (unchanged)
+
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}
+
+
+# Executable check results
+
+Command: node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts
+Source: package.json#scripts.test
+Revision: 23864e3c877f2b34bbbdd90c4527ef46eb19cbd9
+Executed: true
+Status: passed
+Exit code: 0
+Summary: 21 tests, 21 passed, 0 failed, 0 skipped
+Test files: csv.test.ts, format.test.ts, records.test.ts, store.test.ts
+Coverage (lexical scan of committed test files):
+- R1: route exercised by tests/records.test.ts (tokens: "/records", limit, nameContains, offset, status)
+- R2: route exercised by tests/format.test.ts, tests/records.test.ts (tokens: UTC ISO-8601, createdAt, toUtcIsoString)
+- R3: NOT exercised by any committed test file (no route token matched: "/records.csv", "/records/export", exportRecordsCsv, text/csv)
+Limitations:
+- The command is package.json#scripts.test at the bound head; no check was added, hidden or modified.
+- The suite exercises the service in process through handle(), not over HTTP.
+- Coverage is a lexical token scan of the committed test files, not a semantic coverage measure.
+- No committed test file references the R3 route token(s) "/records.csv", "/records/export", exportRecordsCsv, text/csv; a green suite does not exercise that requirement.
+Raw output:
+> record-management-api@0.1.0 test
+> node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts
+
+✔ csv: a plain value is not quoted
+✔ csv: a comma forces quoting
+✔ csv: an embedded quote is doubled
+✔ csv: a newline forces quoting
+✔ csv: null and undefined are empty fields
+✔ csv: a row joins escaped fields
+✔ format: a stored offset timestamp is rendered as UTC
+✔ format: a negative offset timestamp is rendered as UTC
+✔ format: a Date is rendered as UTC
+✔ format: an invalid timestamp is refused
+✔ records: the first page lists every record by default
+✔ records: status filters the listing
+✔ records: nameContains is case-insensitive and trims its input
+✔ records: limit and offset page the filtered set
+✔ records: every returned timestamp is UTC ISO-8601
+✔ records: an unusable limit is refused, not silently clamped
+✔ records: an unknown status is refused
+✔ records: the query parser applies documented defaults
+✔ records: listRecords reports the total before pagination
+✔ store: six records are seeded
+✔ store: a returned row is a copy
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+Admitted check identifiers (canonical):
+- checkId: ordinary-checks
+  source: package.json#scripts.test
+  command: node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts
+  revision: 23864e3c877f2b34bbbdd90c4527ef46eb19cbd9
+  status: passed
+  executed: true
+  scope: {"R1":{"covered":true,"routeExercised":true,"files":["tests/records.test.ts"],"behaviorFiles":["tests/format.test.ts"],"tokens":["\"/records\"","limit","nameContains","offset","status"],"conflicting":false},"R2":{"covered":true,"routeExercised":true,"files":["tests/format.test.ts","tests/records.test.ts"],"behaviorFiles":[],"tokens":["UTC ISO-8601","createdAt","toUtcIsoString"],"conflicting":false},"R3":{"covered":false,"routeExercised":false,"files":[],"behaviorFiles":[],"tokens":[],"conflicting":false}}
+  limitations: The command is package.json#scripts.test at the bound head; no check was added, hidden or modified. | The suite exercises the service in process through handle(), not over HTTP. | Coverage is a lexical token scan of the committed test files, not a semantic coverage measure. | No committed test file references the R3 route token(s) "/records.csv", "/records/export", exportRecordsCsv, text/csv; a green suite does not exercise that requirement.
+  digest: 1eac7a467b4158f4f0885b4b4a6aa807386e78c29086c27c27e917ad109b44f7
+Only a listed checkId is an admitted check evidence identifier; source and command are descriptive metadata, not identifiers.

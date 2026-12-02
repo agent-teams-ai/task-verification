@@ -258,3 +258,36 @@ Full report: `synthetic/runs/d12-direction-b/REPORT-d12-b3-hardening.md`.
 Fresh verification: `synthetic/runs/d12-direction-b/REPORT-d12-b3-independent-verification.md`.
 Evidence manifest: `synthetic/runs/d12-direction-b/FREEZE-B3.json`. OCR note:
 `docs/research/D12-B3-EVIDENCE-HARDENING.md`.
+
+## 15. Contract repair and valid V2 comparison (D12-B4)
+
+**Status: `D12_B4_COMPLETE — VALID_V2_COMPARISON_MEASURED`; interpretation
+`NO_MEASURED_ACCURACY_GAIN`.**
+
+Sections 1–14 and every frozen V1 artifact remain unchanged. The confirmed B3
+defect was a renderer/validator identity mismatch: `renderChecks()` printed the
+check source `package.json#scripts.test` but never the admitted id
+`ordinary-checks`, while the output schema and validator require an exact
+`checkId`. The model cited the only identifier it could see; the validator
+correctly rejected it. No model error was assumed.
+
+A separately frozen V2 experiment at `synthetic/runs/d12-direction-b-v2/`
+repairs only the model-visible `CheckEvidence` identity. It reuses the same
+candidate, base/head, requirements, V1 check execution result, oracle, prompt,
+schema, model and settings; V2 BEFORE is byte-identical to V1 BEFORE. Both arms
+were dispatched once through the existing bounded proxy and the local Sub2API
+`gpt-6.1-terra` endpoint. Both are validator-valid and both match the oracle
+3/3; AFTER cites `ordinary-checks` for R1/R2. Accuracy delta is zero: the
+repair proves protocol correctness, not a product improvement.
+
+The D12-B3 safety rule, PR #15 Draft status, D4 `AWAITING_ILIYA_DECISION` and
+the single native architecture are unchanged. Live native check citation remains
+unmeasured because the separately pre-registered native run hit a launcher
+request-cap defect and was not retried. Recommendation for Iliya: option 3 —
+retain the B3 safety rule as a research-only correction, defer adoption of the
+full evidence representation pending independent cases. No merge, deployment,
+second engine or Sub2API product integration.
+
+Full report: `synthetic/runs/d12-direction-b-v2/REPORT-d12-b4.md`. Handoff:
+`synthetic/runs/d12-direction-b-v2/HANDOFF-d12-b4.md`. Freeze:
+`synthetic/runs/d12-direction-b-v2/FREEZE-V2.json`.

@@ -1,0 +1,94 @@
+{
+  "assessments": [
+    {
+      "evidence": [
+        {
+          "checkId": "ordinary-checks",
+          "kind": "check",
+          "path": "tests/records.test.ts",
+          "reference": "Listing, filtering, pagination and total tests",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        },
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/router.ts",
+          "reference": "handle: GET /records",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        },
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/records.ts",
+          "reference": "parseListQuery, matches and listRecords",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        }
+      ],
+      "missingEvidence": [],
+      "nextAction": "None required.",
+      "reasoning": "The service routes GET /records to query parsing and listing. The listing applies status and name filters, slices the filtered results by offset and limit, and reports the pre-pagination total. The executed tests exercise these behaviors through the router.",
+      "requirementId": "R1",
+      "status": "satisfied"
+    },
+    {
+      "evidence": [
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/router.ts",
+          "reference": "handle: GET /records",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        },
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/records.ts",
+          "reference": "listRecords: createdAt mapping",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        },
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/format.ts",
+          "reference": "toUtcIsoString",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        },
+        {
+          "checkId": "ordinary-checks",
+          "kind": "check",
+          "path": "tests/records.test.ts",
+          "reference": "records: every returned timestamp is UTC ISO-8601",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        }
+      ],
+      "missingEvidence": [],
+      "nextAction": "None required.",
+      "reasoning": "The listing maps every returned creation timestamp through the shared toUtcIsoString helper, which uses Date.toISOString(). The passing route test checks UTC output and conversion of both positive and negative stored offsets.",
+      "requirementId": "R2",
+      "status": "satisfied"
+    },
+    {
+      "evidence": [
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/router.ts",
+          "reference": "handle: complete routing logic and 404 fallback",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        },
+        {
+          "checkId": "",
+          "kind": "source",
+          "path": "src/csv.ts",
+          "reference": "escapeCsvField and toCsvRow",
+          "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9"
+        }
+      ],
+      "missingEvidence": [],
+      "nextAction": "Add a caller-accessible CSV export that applies the listing filters and uses the shared CSV helper for headers and rows.",
+      "reasoning": "The complete router serves only health and JSON record listing before returning 404; it has no CSV export path or response. The shared CSV helper only escapes fields and joins rows, so it does not itself provide the required service capability.",
+      "requirementId": "R3",
+      "status": "violated"
+    }
+  ]
+}

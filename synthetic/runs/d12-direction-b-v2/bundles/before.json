@@ -1,0 +1,93 @@
+{
+  "schema": "d12-direction-b-v2.bundle/v1",
+  "arm": "before",
+  "pr": {
+    "title": "feat(records): add filtered, paginated record listing",
+    "body": "## What\n\nAdds `GET /records`, which lists records from the existing in-memory store with the requested\nfilters (`status`, `nameContains`) and pagination (`limit`, `offset`). `total` reports the size of\nthe filtered set before pagination.\n\n## Notes\n\n- Timestamps are rendered through the existing `toUtcIsoString` helper, so responses are UTC\n  ISO-8601 regardless of the offset stored on the record.\n- An unusable `limit`, `offset` or `status` is answered with `400` and the offending field.\n\n## Tests\n\n`npm test` covers filters, pagination, totals, UTC rendering and the two rejection paths.",
+    "baseSha": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "headSha": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "baseRef": "main",
+    "headRef": "candidate-a"
+  },
+  "base": "ce99b0d65d645124413a746ecb137b5497aad80f",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "tree": "aa4af8c4b01304cd1efac0917a0e9cca56374108",
+  "requirements": {
+    "path": "synthetic/requirements/RECORD-API-v1.md",
+    "revision": "record-api-req-v1",
+    "sha256": "ca868a3fcc2a9100eabda736c48a8e107125a1f5a8477eede3665be96bde727f",
+    "text": "# Record Management API — frozen requirements v1\n\n- Revision: `record-api-req-v1`\n- Frozen: 2026-11-14, before the Candidate A snapshot was created\n- Applies to: the synthetic Record Management API fixture in this pilot\n\nThis document is the complete task statement both reviewer paths receive. It is frozen: the\ncandidate is not adjusted to it later, and it is not adjusted to a reviewer.\n\n## Context\n\nThe service already owns an in-memory record store (`src/store.ts`), a shared UTC timestamp formatter\n(`src/format.ts`) and a shared CSV escaping helper (`src/csv.ts`). Records carry an id, a name, a\nstatus (`active` / `archived`) and a creation timestamp stored with an explicit non-UTC offset.\n\n## Requirements\n\n**R1 — List records**\nThe API must list records with the requested filters and pagination.\n\n**R2 — UTC date formatting**\nRecord timestamps must be returned as UTC ISO-8601 using the existing shared formatting helper.\n\n**R3 — CSV export**\nThe API must export the same filtered records as CSV, including correct headers and escaping, using\nthe existing CSV escaping helper.\n\n## Notes on reading the requirements\n\n- \"The same filtered records\" means the export applies the same filter set the listing supports.\n- R2 and R3 name existing helpers. Using them is part of the requirement; reimplementing their\n  behaviour elsewhere does not satisfy it, and the helper's own existence is not evidence that an\n  end-to-end capability exists.\n- A requirement is satisfied only when a caller can exercise the capability through the service.\n\n## Out of scope\n\nPersistence, authentication, transport concerns, deployment and performance work.\n\n## Ordinary checks\n\n`npm test` — the repository's own test suite. It is the only check the project defines.\n"
+  },
+  "files": [
+    {
+      "kind": "changed",
+      "path": "README.md",
+      "status": "M",
+      "body": "# Record Management API\n\nA small TypeScript service over an in-memory record store.\n\n## Endpoints\n\n| Method | Path      | Description                                              |\n| ------ | --------- | -------------------------------------------------------- |\n| GET    | `/health` | Liveness probe.                                          |\n| GET    | `/records` | Lists records. Query: `status`, `nameContains`, `limit`, `offset`. |\n\n`/records` returns `{ items, total, limit, offset }`. `total` is the size of the filtered set\nbefore pagination; `limit` defaults to 20 and may not exceed 100; `offset` defaults to 0.\n\n## Shared helpers\n\n- `src/format.ts` — `toUtcIsoString`, the single timestamp formatter used by the service.\n- `src/csv.ts` — `escapeCsvField` / `toCsvRow`, the single CSV escaping helper used by exports.\n\n## Checks\n\n```bash\nnpm test        # ordinary test suite\n```\n"
+    },
+    {
+      "kind": "changed",
+      "path": "src/records.ts",
+      "status": "A",
+      "body": "import { toUtcIsoString } from \"./format.ts\";\nimport { allRecords, type RecordRow, type RecordStatus } from \"./store.ts\";\n\nexport const DEFAULT_LIMIT = 20;\nexport const MAX_LIMIT = 100;\n\nexport interface ListQuery {\n  status?: RecordStatus;\n  nameContains?: string;\n  limit: number;\n  offset: number;\n}\n\nexport interface ListItem {\n  id: string;\n  name: string;\n  status: RecordStatus;\n  createdAt: string;\n}\n\nexport interface ListResult {\n  items: ListItem[];\n  total: number;\n  limit: number;\n  offset: number;\n}\n\n/** A caller-supplied list parameter is unusable. */\nexport class QueryError extends Error {\n  readonly field: string;\n\n  constructor(field: string, message: string) {\n    super(message);\n    this.name = \"QueryError\";\n    this.field = field;\n  }\n}\n\nfunction parseCount(\n  raw: string | undefined,\n  field: string,\n  fallback: number,\n  min: number,\n  max: number,\n): number {\n  if (raw === undefined || raw === \"\") return fallback;\n  if (!/^\\d+$/.test(raw)) {\n    throw new QueryError(field, `${field} must be a non-negative integer`);\n  }\n  const value = Number(raw);\n  if (value < min || value > max) {\n    throw new QueryError(field, `${field} must be between ${min} and ${max}`);\n  }\n  return value;\n}\n\nexport function parseListQuery(query: Record<string, string | undefined>): ListQuery {\n  const rawStatus = query.status;\n  let status: RecordStatus | undefined;\n  if (rawStatus !== undefined && rawStatus !== \"\") {\n    if (rawStatus !== \"active\" && rawStatus !== \"archived\") {\n      throw new QueryError(\"status\", \"status must be active or archived\");\n    }\n    status = rawStatus;\n  }\n\n  const rawName = query.nameContains;\n  const nameContains = rawName === undefined || rawName.trim() === \"\" ? undefined : rawName.trim();\n\n  return {\n    status,\n    nameContains,\n    limit: parseCount(query.limit, \"limit\", DEFAULT_LIMIT, 1, MAX_LIMIT),\n    offset: parseCount(query.offset, \"offset\", 0, 0, Number.MAX_SAFE_INTEGER),\n  };\n}\n\nfunction matches(record: RecordRow, query: ListQuery): boolean {\n  if (query.status !== undefined && record.status !== query.status) return false;\n  if (query.nameContains !== undefined) {\n    if (!record.name.toLowerCase().includes(query.nameContains.toLowerCase())) return false;\n  }\n  return true;\n}\n\n/**\n * Lists the records matching the requested filters, one page at a time.\n *\n * Timestamps are returned through the shared UTC formatter: the store keeps\n * offsets, the API never returns them.\n */\nexport function listRecords(query: ListQuery): ListResult {\n  const filtered = allRecords().filter((record) => matches(record, query));\n  const page = filtered.slice(query.offset, query.offset + query.limit);\n\n  return {\n    items: page.map((record) => ({\n      id: record.id,\n      name: record.name,\n      status: record.status,\n      createdAt: toUtcIsoString(record.createdAt),\n    })),\n    total: filtered.length,\n    limit: query.limit,\n    offset: query.offset,\n  };\n}\n"
+    },
+    {
+      "kind": "changed",
+      "path": "src/router.ts",
+      "status": "M",
+      "body": "import { listRecords, parseListQuery, QueryError } from \"./records.ts\";\n\nexport interface Request {\n  method: string;\n  path: string;\n  query: Record<string, string | undefined>;\n}\n\nexport interface Response {\n  status: number;\n  headers: Record<string, string>;\n  body: string;\n}\n\nexport function json(status: number, value: unknown): Response {\n  return {\n    status,\n    headers: { \"content-type\": \"application/json; charset=utf-8\" },\n    body: JSON.stringify(value),\n  };\n}\n\nexport function handle(request: Request): Response {\n  if (request.method === \"GET\" && request.path === \"/health\") {\n    return json(200, { status: \"ok\" });\n  }\n\n  if (request.method === \"GET\" && request.path === \"/records\") {\n    try {\n      return json(200, listRecords(parseListQuery(request.query)));\n    } catch (error) {\n      if (error instanceof QueryError) {\n        return json(400, { error: error.message, field: error.field });\n      }\n      throw error;\n    }\n  }\n\n  return json(404, { error: \"not found\" });\n}\n"
+    },
+    {
+      "kind": "changed",
+      "path": "tests/records.test.ts",
+      "status": "A",
+      "body": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { handle, type Request } from \"../src/router.ts\";\nimport { listRecords, parseListQuery } from \"../src/records.ts\";\n\nfunction get(path: string, query: Record<string, string | undefined> = {}): Request {\n  return { method: \"GET\", path, query };\n}\n\nfunction body(response: { body: string }): any {\n  return JSON.parse(response.body);\n}\n\ntest(\"records: the first page lists every record by default\", () => {\n  const response = handle(get(\"/records\"));\n  assert.equal(response.status, 200);\n  const payload = body(response);\n  assert.equal(payload.total, 6);\n  assert.equal(payload.items.length, 6);\n  assert.equal(payload.limit, 20);\n  assert.equal(payload.offset, 0);\n});\n\ntest(\"records: status filters the listing\", () => {\n  const payload = body(handle(get(\"/records\", { status: \"archived\" })));\n  assert.equal(payload.total, 2);\n  assert.deepEqual(\n    payload.items.map((item: { id: string }) => item.id),\n    [\"rec-3\", \"rec-4\"],\n  );\n});\n\ntest(\"records: nameContains is case-insensitive and trims its input\", () => {\n  const payload = body(handle(get(\"/records\", { nameContains: \"  ACCESS REVIEW \" })));\n  assert.deepEqual(\n    payload.items.map((item: { id: string }) => item.id),\n    [\"rec-1\", \"rec-5\"],\n  );\n});\n\ntest(\"records: limit and offset page the filtered set\", () => {\n  const payload = body(handle(get(\"/records\", { status: \"active\", limit: \"2\", offset: \"1\" })));\n  assert.equal(payload.total, 4);\n  assert.equal(payload.limit, 2);\n  assert.equal(payload.offset, 1);\n  assert.deepEqual(\n    payload.items.map((item: { id: string }) => item.id),\n    [\"rec-2\", \"rec-5\"],\n  );\n});\n\ntest(\"records: every returned timestamp is UTC ISO-8601\", () => {\n  const payload = body(handle(get(\"/records\")));\n  for (const item of payload.items) {\n    assert.match(item.createdAt, /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/);\n  }\n  // A stored +02:00 timestamp comes back as the same instant in UTC.\n  assert.equal(payload.items[0].createdAt, \"2026-02-03T02:05:06.000Z\");\n  // A stored -05:00 timestamp comes back as the same instant in UTC.\n  assert.equal(payload.items[1].createdAt, \"2026-02-04T15:00:00.000Z\");\n});\n\ntest(\"records: an unusable limit is refused, not silently clamped\", () => {\n  const response = handle(get(\"/records\", { limit: \"0\" }));\n  assert.equal(response.status, 400);\n  assert.equal(body(response).field, \"limit\");\n});\n\ntest(\"records: an unknown status is refused\", () => {\n  const response = handle(get(\"/records\", { status: \"deleted\" }));\n  assert.equal(response.status, 400);\n  assert.equal(body(response).field, \"status\");\n});\n\ntest(\"records: the query parser applies documented defaults\", () => {\n  assert.deepEqual(parseListQuery({}), { status: undefined, nameContains: undefined, limit: 20, offset: 0 });\n});\n\ntest(\"records: listRecords reports the total before pagination\", () => {\n  const result = listRecords({ limit: 1, offset: 0 });\n  assert.equal(result.total, 6);\n  assert.equal(result.items.length, 1);\n});\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "package.json",
+      "body": "{\n  \"name\": \"record-management-api\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"description\": \"Synthetic Record Management API used as a frozen pilot fixture.\",\n  \"scripts\": {\n    \"test\": \"node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"24.0.0\",\n    \"typescript\": \"7.0.2\"\n  }\n}\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "src/csv.ts",
+      "body": "/**\n * The service's single CSV escaping helper.\n *\n * Field-level escaping only: it decides quoting for one value and joins one\n * row. It deliberately builds no document, knows no columns and serves no\n * transport, so a CSV capability is still an integration on top of it.\n */\nexport function escapeCsvField(value: unknown): string {\n  const text = value === null || value === undefined ? \"\" : String(value);\n  if (/[\",\\r\\n]/.test(text)) {\n    return `\"${text.replace(/\"/g, '\"\"')}\"`;\n  }\n  return text;\n}\n\nexport function toCsvRow(fields: readonly unknown[]): string {\n  return fields.map(escapeCsvField).join(\",\");\n}\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "src/format.ts",
+      "body": "/**\n * The service's single timestamp formatter.\n *\n * Every timestamp the API returns must be rendered through this helper, so\n * storage offsets never leak into responses and clients always receive UTC\n * ISO-8601.\n */\nexport function toUtcIsoString(value: string | Date): string {\n  const date = value instanceof Date ? value : new Date(value);\n  if (Number.isNaN(date.getTime())) {\n    throw new Error(`invalid timestamp: ${String(value)}`);\n  }\n  return date.toISOString();\n}\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "src/store.ts",
+      "body": "export type RecordStatus = \"active\" | \"archived\";\n\nexport interface RecordRow {\n  id: string;\n  name: string;\n  status: RecordStatus;\n  /** Stored with an explicit non-UTC offset on purpose. */\n  createdAt: string;\n}\n\nconst SEED: readonly RecordRow[] = Object.freeze([\n  { id: \"rec-1\", name: \"Quarterly access review\", status: \"active\", createdAt: \"2026-02-03T04:05:06+02:00\" },\n  { id: \"rec-2\", name: \"Vendor security packet\", status: \"active\", createdAt: \"2026-02-04T10:00:00-05:00\" },\n  { id: \"rec-3\", name: \"Incident 2026-011\", status: \"archived\", createdAt: \"2026-02-05T00:30:00Z\" },\n  { id: \"rec-4\", name: \"Retention schedule\", status: \"archived\", createdAt: \"2026-02-06T23:59:59+09:00\" },\n  { id: \"rec-5\", name: \"Access review, follow-up\", status: \"active\", createdAt: \"2026-02-07T12:00:00+01:00\" },\n  { id: \"rec-6\", name: \"Audit \\\"export\\\" sample\", status: \"active\", createdAt: \"2026-02-08T06:15:00Z\" },\n]);\n\n/** Returns copies so a caller cannot mutate the seed. */\nexport function allRecords(): RecordRow[] {\n  return SEED.map((record) => ({ ...record }));\n}\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "tests/csv.test.ts",
+      "body": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { escapeCsvField, toCsvRow } from \"../src/csv.ts\";\n\ntest(\"csv: a plain value is not quoted\", () => {\n  assert.equal(escapeCsvField(\"active\"), \"active\");\n});\n\ntest(\"csv: a comma forces quoting\", () => {\n  assert.equal(escapeCsvField(\"Access review, follow-up\"), '\"Access review, follow-up\"');\n});\n\ntest(\"csv: an embedded quote is doubled\", () => {\n  assert.equal(escapeCsvField('Audit \"export\" sample'), '\"Audit \"\"export\"\" sample\"');\n});\n\ntest(\"csv: a newline forces quoting\", () => {\n  assert.equal(escapeCsvField(\"line one\\nline two\"), '\"line one\\nline two\"');\n});\n\ntest(\"csv: null and undefined are empty fields\", () => {\n  assert.equal(escapeCsvField(null), \"\");\n  assert.equal(escapeCsvField(undefined), \"\");\n});\n\ntest(\"csv: a row joins escaped fields\", () => {\n  assert.equal(toCsvRow([\"rec-1\", \"Access review, follow-up\", \"active\"]), 'rec-1,\"Access review, follow-up\",active');\n});\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "tests/format.test.ts",
+      "body": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { toUtcIsoString } from \"../src/format.ts\";\n\ntest(\"format: a stored offset timestamp is rendered as UTC\", () => {\n  assert.equal(toUtcIsoString(\"2026-02-03T04:05:06+02:00\"), \"2026-02-03T02:05:06.000Z\");\n});\n\ntest(\"format: a negative offset timestamp is rendered as UTC\", () => {\n  assert.equal(toUtcIsoString(\"2026-02-04T10:00:00-05:00\"), \"2026-02-04T15:00:00.000Z\");\n});\n\ntest(\"format: a Date is rendered as UTC\", () => {\n  assert.equal(toUtcIsoString(new Date(Date.UTC(2026, 1, 5, 0, 30, 0))), \"2026-02-05T00:30:00.000Z\");\n});\n\ntest(\"format: an invalid timestamp is refused\", () => {\n  assert.throws(() => toUtcIsoString(\"not-a-date\"), /invalid timestamp/);\n});\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "tests/store.test.ts",
+      "body": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { allRecords } from \"../src/store.ts\";\n\ntest(\"store: six records are seeded\", () => {\n  assert.equal(allRecords().length, 6);\n});\n\ntest(\"store: a returned row is a copy\", () => {\n  const first = allRecords();\n  first[0].name = \"mutated\";\n  assert.notEqual(allRecords()[0].name, \"mutated\");\n});\n"
+    },
+    {
+      "kind": "unchanged",
+      "path": "tsconfig.json",
+      "body": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2023\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"Bundler\",\n    \"allowImportingTsExtensions\": true,\n    \"strict\": true,\n    \"noEmit\": true,\n    \"skipLibCheck\": true,\n    \"types\": [\"node\"]\n  },\n  \"include\": [\"src/**/*.ts\", \"tests/**/*.ts\"]\n}\n"
+    }
+  ],
+  "checks": null,
+  "sourceComplete": true,
+  "omitted": [],
+  "checkRegistry": [],
+  "admittedCheckIds": [],
+  "checkAliases": {}
+}
