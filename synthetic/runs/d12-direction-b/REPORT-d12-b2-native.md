@@ -11,7 +11,7 @@ cost. This report does not convert model-free tests into product evidence.
 
 | | |
 | --- | --- |
-| Research branch | `exp/synthetic-live-pilot-01` (this report's commit follows `a3484f6`) |
+| Research branch | `exp/synthetic-live-pilot-01` @ `4577005` (`a3484f6` + this report) |
 | OCR repository | `agent-teams-ai/open-code-review` |
 | OCR branch | `exp/d12-b2-evidence-assisted` (new; PR #15 not modified) |
 | OCR base | `exp/d4-requirements-investigator` @ `f504f018ab842dc919ae3091650d4a924dc6f84c` |
@@ -69,7 +69,7 @@ Owned handwritten Go files, all within the 400-line guard:
 | `checks_admission.go` | 302 | new — admission, digest, claim rules |
 | `checks_findings.go` | 155 | new — check-cited findings, conflicts |
 | `checks_render.go` | 138 | new — deterministic rendering, bounded bundle |
-| `findings_applicability.go` | 55 | new — freshness for both evidence kinds |
+| `findings_applicability.go` | 54 | new — freshness for both evidence kinds |
 | `checks_test.go` | 331 | new — twelve deterministic cases |
 | `checks_bounded_test.go` | 159 | new — one-request bounded runs |
 | `directionb_equivalence_test.go` | 84 | new — versioned equivalence |
@@ -81,9 +81,10 @@ Owned handwritten Go files, all within the 400-line guard:
 | `tools_state.go` | 64 | modified (+10/−1) |
 | `tools_submit.go` | 110 | modified (+4/−1) |
 
-Two implementation commits, 151 inserted and 41 deleted lines in existing files,
-plus 1,583 new Go lines including tests and 7,060 bytes of research note. No
-shared package, dependency or managed-mode behaviour changed.
+Measured against `f504f018`: **16 files, 1,653 insertions, 86 deletions**. That is
+1,367 new Go lines (793 production, 574 tests), 148 inserted and 86 deleted in
+existing files, and a 138-line research note. No shared package, dependency or
+managed-mode behaviour changed.
 
 Owned-file guard result: the package's own `TestOwnedGoFileSizeGuardCurrentTree`
 passes on the committed tree (largest owned file 391 lines; `findings.go` was
@@ -158,10 +159,11 @@ evidence is already sufficient.
 
 ## 6. Deterministic verification
 
-`go test ./internal/requirementstask/ -count=1` → **pass** (12.2 s and 22.6 s on
-two runs). `-race` on the package → **pass**. `go build` (package + CLI),
+`go test ./internal/requirementstask/ -count=1` → **pass** (three runs: 12.2 s,
+16.9 s, 22.6 s). `-race` on the package → **pass**. `go build` (package + CLI),
 `go vet`, `gofmt -s -l` (empty), `go mod tidy -diff` (empty),
 `scripts/verify-license.sh` and `scripts/verify-english-only.go` → **pass**.
+`go test ./...` on the committed tree → **31 packages ok, 0 failures, exit 0**.
 
 Covered cases, mapped to the mission's list:
 
