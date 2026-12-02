@@ -1016,3 +1016,27 @@ Recommendation: Iliya should review PR #15 for **Ready-for-Review** status. Keep
 it Draft until reviewed; do not merge/deploy automatically. Full package:
 `docs/experiments/d4-p13-requirements-investigator-completion.md`; concise handoff:
 `docs/experiments/d4-p13-maintainer-handoff.md`.
+
+## P14 — maintainer review handoff and acceptance gate (2026-12-02)
+
+**Status `D4_P14_COMPLETE — MAINTAINER_REVIEW_REQUESTED`.** This is the final
+review-preparation phase, not a new feature or research cycle. PR #15 remains
+Draft/open at `f504f018…`; it is mergeable against `main` at the reviewed refs but
+has no maintainer review decision. No newer maintainer direction or PR comment was
+present.
+
+P14 independently rechecked P13's binary, frozen task/scope, candidate base/head,
+request ledger, model identity, result hashes and stop causes. S1 control (4
+requests), S2 incomplete (5, R1/R1.1 violated despite green ordinary tests), and
+short owner task (7, append-only native intent; broad R1 ambiguous) all substantiate
+their bounded claims. Receipt v1 has no elapsed-time field and the gateway supplies
+no authoritative USD/quota figures; neither is asserted.
+
+The compact gate matrix and decision questions are
+`docs/experiments/d4-p14-maintainer-review-package.md`. It separates review-ready
+from merge-ready and production-ready. Current critical gates pass; nonblocking
+limits are the small/single-model corpus, unmeasured receipt latency, two Git 2.35.3
+host-limited search cases, and no P13/P14-triggered hosted CI. D12 CheckEvidence,
+recovery/progress mechanisms and PraisonAI Goal Engineering remain deferred. Ask
+Iliya for the explicit acceptance/Ready-for-Review decision, then stop; do not merge
+or start another implementation phase.
