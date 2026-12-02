@@ -1,0 +1,145 @@
+{
+  "schema": "d12-direction-b.pilot/v1",
+  "pilotId": "single-pr-candidate-a",
+  "status": "OFFLINE_QUALIFIED_LIVE_BLOCKED",
+  "researchBase": "2210213bf52a5c8f16fa89c1a60c5577b71b79b9",
+  "repository": "synthetic/repo",
+  "pr": {
+    "title": "feat(records): add filtered, paginated record listing",
+    "body": "## What\n\nAdds `GET /records`, which lists records from the existing in-memory store with the requested\nfilters (`status`, `nameContains`) and pagination (`limit`, `offset`). `total` reports the size of\nthe filtered set before pagination.\n\n## Notes\n\n- Timestamps are rendered through the existing `toUtcIsoString` helper, so responses are UTC\n  ISO-8601 regardless of the offset stored on the record.\n- An unusable `limit`, `offset` or `status` is answered with `400` and the offending field.\n\n## Tests\n\n`npm test` covers filters, pagination, totals, UTC rendering and the two rejection paths.",
+    "baseSha": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "headSha": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "baseRef": "main",
+    "headRef": "candidate-a",
+    "prSha256": "9b48eb1b7c31af0becbe5d49a0fd507cbd450f222d4ce4a5c04120be610c1bcf"
+  },
+  "requirements": {
+    "path": "synthetic/requirements/RECORD-API-v1.md",
+    "revision": "record-api-req-v1",
+    "sha256": "ca868a3fcc2a9100eabda736c48a8e107125a1f5a8477eede3665be96bde727f",
+    "bytes": 1766
+  },
+  "check": {
+    "source": "package.json#scripts.test",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+    "cwd": "synthetic/repo",
+    "resultPath": "synthetic/runs/d12-direction-b/checks/check-result.json",
+    "resultSha256": "3d77a4ac17e6f02351eca88e01b4a25f5537cc9905304ef0501c5ab7e678cdbb",
+    "summary": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "coverage": {
+      "R1": {
+        "covered": true,
+        "routeExercised": true,
+        "files": [
+          "tests/records.test.ts"
+        ],
+        "behaviorFiles": [
+          "tests/format.test.ts"
+        ],
+        "tokens": [
+          "\"/records\"",
+          "limit",
+          "nameContains",
+          "offset",
+          "status"
+        ],
+        "conflicting": false
+      },
+      "R2": {
+        "covered": true,
+        "routeExercised": true,
+        "files": [
+          "tests/format.test.ts",
+          "tests/records.test.ts"
+        ],
+        "behaviorFiles": [],
+        "tokens": [
+          "UTC ISO-8601",
+          "createdAt",
+          "toUtcIsoString"
+        ],
+        "conflicting": false
+      },
+      "R3": {
+        "covered": false,
+        "routeExercised": false,
+        "files": [],
+        "behaviorFiles": [],
+        "tokens": [],
+        "conflicting": false
+      }
+    },
+    "rawOutputExactSha256": "91b576c1f0782f726b5259969391677ffdfa8b59e3e746fdf8f0b059ccc6dc75"
+  },
+  "oracle": {
+    "path": "synthetic/runs/d12-direction-b/oracle/oracle.json",
+    "sha256": "02097224915665afd080cfffb7e5260a256d7a19e6726c047e672fc9b5b0d1b5",
+    "expected": {
+      "R1": "satisfied",
+      "R2": "satisfied",
+      "R3": "violated"
+    }
+  },
+  "model": "openai/gpt-6.1-terra",
+  "serviceTier": "default",
+  "effort": "medium",
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "budget": {
+    "ceilingUsd": 0.15,
+    "maxRequests": 2,
+    "perRequestReservationUsd": 0.06104,
+    "totalReservationUsd": 0.12208,
+    "pricing": {
+      "inputUsdPerMillion": 1.25,
+      "outputUsdPerMillion": 5
+    },
+    "basis": "new standalone Direction B ceiling; not drawn from D3's remainder or D4's authorization"
+  },
+  "prompt": {
+    "version": "d12-direction-b.prompt/v1",
+    "instructionsSha256": "4da69fbd45c777824c3840b9cf0418a3471b75503100b3002d0e7dd55fc29bf8",
+    "schemaSha256": "3bc266b8cc957e8519a22586b0039e6f92c70856d5647779415abebc6064e95b"
+  },
+  "bundles": {
+    "before": {
+      "json": "synthetic/runs/d12-direction-b/bundles/before.json",
+      "text": "synthetic/runs/d12-direction-b/bundles/before.txt",
+      "jsonSha256": "d58263ef23c46226ba97ac8567cb208f78b2a3e62afa85ce3ce48706ece9f065",
+      "textSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109"
+    },
+    "after": {
+      "json": "synthetic/runs/d12-direction-b/bundles/after.json",
+      "text": "synthetic/runs/d12-direction-b/bundles/after.txt",
+      "jsonSha256": "e85f5bfdca35499136f0c2ec9be4d803e3ba7a801b14d79deeef8ef5aee89b23",
+      "textSha256": "dea7cf99d00f4c96402ffbdfbc421226dd0377bc01b343dfeda4fe365f8ec59e"
+    }
+  },
+  "measurements": {
+    "path": "synthetic/runs/d12-direction-b/measurements.json",
+    "sha256": "b40b69454d0cba3a4b5b035d62263a789380a2e9be9116abac25dba1ca4e1191"
+  },
+  "live": {
+    "status": "blocked_missing_credential",
+    "checkedAt": "2026-12-02T09:24:47.689Z",
+    "requests": 0,
+    "spendUsd": 0,
+    "evidence": {
+      "processEnv": "OPENROUTER_API_KEY and OPENROUTER_BASE_URL unset",
+      "osEnv": "OPENROUTER_API_KEY and OPENROUTER_BASE_URL unset in Process, User and Machine scopes (PowerShell presence check, values never read)",
+      "terminal": "no live interactive terminal in this thread"
+    },
+    "blocker": "No authorized provider credential is available to this session. Nothing was dispatched and nothing was reserved."
+  }
+}

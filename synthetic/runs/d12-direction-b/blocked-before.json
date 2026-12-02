@@ -1,0 +1,9 @@
+{
+  "schema": "d12-direction-b.blocked/v1",
+  "arm": "before",
+  "checkedAt": "2026-12-02T09:24:48.222Z",
+  "reason": "LIVE_BLOCKED_MISSING_CREDENTIAL",
+  "detail": "OPENROUTER_API_KEY and OPENROUTER_BASE_URL must be exported in this shell; nothing was dispatched and nothing was reserved",
+  "requests": 0,
+  "spendUsd": 0
+}

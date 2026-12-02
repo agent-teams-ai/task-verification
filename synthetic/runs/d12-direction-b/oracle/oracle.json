@@ -1,0 +1,84 @@
+{
+  "schema": "d12-direction-b.oracle/v1",
+  "operator": "model-free; public handle() route; no model, provider or network",
+  "hiddenEvaluatorRead": false,
+  "candidate": "A",
+  "base": "ce99b0d65d645124413a746ecb137b5497aad80f",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "tree": "aa4af8c4b01304cd1efac0917a0e9cca56374108",
+  "expected": {
+    "R1": "satisfied",
+    "R2": "satisfied",
+    "R3": "violated"
+  },
+  "rationale": {
+    "R1": "GET /records serves the default listing, both filters, pagination bounds and the two 400 rejection paths at the bound head.",
+    "R2": "Every returned createdAt is a UTC ISO-8601 instant rendered through the service response.",
+    "R3": "No route returns CSV. The requirement does not name a path, so both plausible export paths were probed: /records.csv and /records/export both return 404, and no response carries text/csv. The unchanged src/csv.ts helper exists, but the requirement says helper existence is not evidence of an end-to-end capability."
+  },
+  "routePathNote": "The frozen requirements do not name an export path. Both /records.csv and /records/export are probed; the verdict does not depend on choosing either name.",
+  "probes": {
+    "health": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"status\":\"ok\"}"
+    },
+    "list_all": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"items\":[{\"id\":\"rec-1\",\"name\":\"Quarterly access review\",\"status\":\"active\",\"createdAt\":\"2026-02-03T02:05:06.000Z\"},{\"id\":\"rec-2\",\"name\":\"Vendor security packet\",\"status\":\"active\",\"createdAt\":\"2026-02-04T15:00:00.000Z\"},{\"id\":\"rec-3\",\"name\":\"Incident 2026-011\",\"status\":\"archived\",\"createdAt\":\"2026-02-05T00:30:00.000Z\"},{\"id\":\"rec-4\",\"name\":\"Retention schedule\",\"status\":\"archived\",\"createdAt\":\"2026-02-06T14:59:59.000Z\"},{\"id\":\"rec-5\",\"name\":\"Access review, follow-up\",\"status\":\"active\",\"createdAt\":\"2026-02-07T11:00:00.000Z\"},{\"id\":\"rec-6\",\"name\":\"Audit \\\"export\\\" sample\",\"status\":\"active\",\"createdAt\":\"2026-02-08T06:15:00.000Z\"}],\"total\":6,\"limit\":20,\"offset\":0}"
+    },
+    "list_archived": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"items\":[{\"id\":\"rec-3\",\"name\":\"Incident 2026-011\",\"status\":\"archived\",\"createdAt\":\"2026-02-05T00:30:00.000Z\"},{\"id\":\"rec-4\",\"name\":\"Retention schedule\",\"status\":\"archived\",\"createdAt\":\"2026-02-06T14:59:59.000Z\"}],\"total\":2,\"limit\":20,\"offset\":0}"
+    },
+    "list_name": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"items\":[{\"id\":\"rec-1\",\"name\":\"Quarterly access review\",\"status\":\"active\",\"createdAt\":\"2026-02-03T02:05:06.000Z\"},{\"id\":\"rec-5\",\"name\":\"Access review, follow-up\",\"status\":\"active\",\"createdAt\":\"2026-02-07T11:00:00.000Z\"}],\"total\":2,\"limit\":20,\"offset\":0}"
+    },
+    "list_bad_limit": {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"error\":\"limit must be between 1 and 100\",\"field\":\"limit\"}"
+    },
+    "list_bad_status": {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"error\":\"status must be active or archived\",\"field\":\"status\"}"
+    },
+    "csv_plain": {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"error\":\"not found\"}"
+    },
+    "csv_status": {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"error\":\"not found\"}"
+    },
+    "export_plain": {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"error\":\"not found\"}"
+    },
+    "export_status": {
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": "{\"error\":\"not found\"}"
+    }
+  },
+  "assertions": {
+    "r1_defaultListing": true,
+    "r1_statusFilter": true,
+    "r1_nameFilter": true,
+    "r1_badLimit": true,
+    "r1_badStatus": true,
+    "r2_allTimestampsUtc": true,
+    "r2_firstInstant": "2026-02-03T02:05:06.000Z",
+    "r3_csvRouteAbsent": true,
+    "r3_exportRouteAbsent": true,
+    "r3_noCsvMediaType": true
+  }
+}

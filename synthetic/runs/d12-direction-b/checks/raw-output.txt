@@ -1,0 +1,33 @@
+
+> record-management-api@0.1.0 test
+> node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts
+
+✔ csv: a plain value is not quoted (1.0404ms)
+✔ csv: a comma forces quoting (0.2052ms)
+✔ csv: an embedded quote is doubled (0.1458ms)
+✔ csv: a newline forces quoting (0.1305ms)
+✔ csv: null and undefined are empty fields (0.1327ms)
+✔ csv: a row joins escaped fields (0.1503ms)
+✔ format: a stored offset timestamp is rendered as UTC (1.5557ms)
+✔ format: a negative offset timestamp is rendered as UTC (0.1574ms)
+✔ format: a Date is rendered as UTC (0.1282ms)
+✔ format: an invalid timestamp is refused (0.4288ms)
+✔ records: the first page lists every record by default (4.3937ms)
+✔ records: status filters the listing (2.7995ms)
+✔ records: nameContains is case-insensitive and trims its input (0.5593ms)
+✔ records: limit and offset page the filtered set (0.7732ms)
+✔ records: every returned timestamp is UTC ISO-8601 (1.0645ms)
+✔ records: an unusable limit is refused, not silently clamped (0.4841ms)
+✔ records: an unknown status is refused (0.3725ms)
+✔ records: the query parser applies documented defaults (0.3179ms)
+✔ records: listRecords reports the total before pagination (0.3828ms)
+✔ store: six records are seeded (1.0209ms)
+✔ store: a returned row is a copy (0.2553ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 638.0651

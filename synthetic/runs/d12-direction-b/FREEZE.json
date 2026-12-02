@@ -1,0 +1,100 @@
+{
+  "schema": "d12-direction-b.freeze/v1",
+  "frozenAt": "2026-12-02T09:24:47.692Z",
+  "rule": "bundles, prompt, schema, check result, oracle and measurements are hashed before any live request; the hidden evaluator was not read",
+  "hiddenEvaluatorRead": false,
+  "implementation": {
+    "lib.mjs": "39858d16ad63bb2fc776cef40ae4dfc3f554e96b2b2267185db74169ae6e8f05",
+    "prompt.mjs": "ecae02ed01d5867a8ceb49911a114d001aa481f4e5d37c6be4312676e8ff3cdf",
+    "validate.mjs": "1488838e61fa5da340fb6f136ad7abdd65b78154bba2838c629a4a2fbae7fb84",
+    "measure.mjs": "3db08c75551e8ac43aa753df02b9ce23a3428d0e902dc341918ca55c137f1b91",
+    "oracle.mjs": "c83e07042bcbc43f1c5f7ce9101d4479de313c48b066ecd7bdb6a9bcb23c84b6",
+    "prepare.mjs": "02eebccb67c51c45555b5f28653077750482ea2fe0ecf51f5eac5a63ea912c4d",
+    "assess.mjs": "947c882ab9917ad71945c30bb247915569c4aa38747a2068cad1a6a70a4f7c24",
+    "tests/evidence.test.mjs": "3c5a0b8c8e38e383931fcfb3e4b6c43b16a767f8f95360c12436cbe6dc6dcd35"
+  },
+  "researchBase": "2210213bf52a5c8f16fa89c1a60c5577b71b79b9",
+  "source": {
+    "base": "ce99b0d65d645124413a746ecb137b5497aad80f",
+    "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+    "tree": "aa4af8c4b01304cd1efac0917a0e9cca56374108"
+  },
+  "pilot": {
+    "path": "synthetic/runs/d12-direction-b/pilot.json",
+    "sha256": "b98686928ac11514579f9aaf867c9d1ff432bc845f56725ab5a318abce754824"
+  },
+  "prSha256": "9b48eb1b7c31af0becbe5d49a0fd507cbd450f222d4ce4a5c04120be610c1bcf",
+  "requirementsSha256": "ca868a3fcc2a9100eabda736c48a8e107125a1f5a8477eede3665be96bde727f",
+  "prompt": {
+    "version": "d12-direction-b.prompt/v1",
+    "instructionsSha256": "4da69fbd45c777824c3840b9cf0418a3471b75503100b3002d0e7dd55fc29bf8",
+    "schemaSha256": "3bc266b8cc957e8519a22586b0039e6f92c70856d5647779415abebc6064e95b"
+  },
+  "sdk": {
+    "dist": "D:\\Project\\agent-teams-ai-task-verification-m2\\.isolation-tmp\\d12\\sdk-src\\packages\\account-gateway\\dist\\llm\\index.js",
+    "distSha256": "d79b0dfa6a3b17a4b936760982ba3a304d211cf44dfecae4fa409ae00308ef59"
+  },
+  "proxy": {
+    "path": "synthetic/tooling/openrouter-bounded-proxy.mjs",
+    "sha256": "ccbd008c88db26bcf1b1fa248655f33b8f2a6cead7b2ecc96f189cce0f0985f5"
+  },
+  "check": {
+    "path": "synthetic/runs/d12-direction-b/checks/check-result.json",
+    "sha256": "3d77a4ac17e6f02351eca88e01b4a25f5537cc9905304ef0501c5ab7e678cdbb",
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+    "status": "passed",
+    "summary": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "durationMs": 1396,
+    "rawOutputExactSha256": "91b576c1f0782f726b5259969391677ffdfa8b59e3e746fdf8f0b059ccc6dc75",
+    "rawOutputExactBytes": 1446
+  },
+  "oracle": {
+    "path": "synthetic/runs/d12-direction-b/oracle/oracle.json",
+    "sha256": "02097224915665afd080cfffb7e5260a256d7a19e6726c047e672fc9b5b0d1b5",
+    "expected": {
+      "R1": "satisfied",
+      "R2": "satisfied",
+      "R3": "violated"
+    }
+  },
+  "bundles": {
+    "before": {
+      "jsonSha256": "d58263ef23c46226ba97ac8567cb208f78b2a3e62afa85ce3ce48706ece9f065",
+      "textSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+      "bodyBytes": 19421,
+      "bodySha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040"
+    },
+    "after": {
+      "jsonSha256": "e85f5bfdca35499136f0c2ec9be4d803e3ba7a801b14d79deeef8ef5aee89b23",
+      "textSha256": "dea7cf99d00f4c96402ffbdfbc421226dd0377bc01b343dfeda4fe365f8ec59e",
+      "bodyBytes": 21917,
+      "bodySha256": "d9fe00a947ab97dacb4718ba566c21e1b06fbb1c5040cc6537bb2cf44e1c076f"
+    }
+  },
+  "measurementsSha256": "b40b69454d0cba3a4b5b035d62263a789380a2e9be9116abac25dba1ca4e1191",
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "budget": {
+    "ceilingUsd": 0.15,
+    "maxRequests": 2,
+    "perRequestReservationUsd": 0.06104,
+    "totalReservationUsd": 0.12208
+  },
+  "live": {
+    "status": "blocked_missing_credential",
+    "requests": 0,
+    "spendUsd": 0
+  },
+  "liveResultsIncluded": false
+}

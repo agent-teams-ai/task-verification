@@ -712,3 +712,26 @@ not reopened. Read the report's 7/2.
 | `agent-teams-ai/account-gateway` | `c6d73002ac28bb11c3d2e88d135a05c7f2f06bd6` (`llm/domain/task.ts`) | Raw file read; no local clone |
 | `777genius/review-router` | `e3788de2ada1f33ca51db37426a5704a78efeb9b` (V4 contract, 5 read tools) | Local clone |
 | Docker image | `m2-ocr-rr7:local` (binary `443d7777…`, 87,356,967 B, `open-code-review 1.14.0-rr.1 linux/amd64`) | Retained D3 artifact record; not exercised in this phase |
+
+
+## Appendix C — Direction B follow-up (2026-12-02, separate from this decision)
+
+A separate single-PR pilot is recorded in
+`synthetic/runs/d12-direction-b/REPORT-direction-b.md` and
+`synthetic/runs/d12-direction-b/HANDOFF-direction-b.md`, with its protocol in
+`synthetic/plans/D12-DIRECTION-B-PILOT.md`. It asks whether attaching the
+repository's own executable check results — command, status, counts, route
+scope, limitations and revision — improves one bounded Requirements Assessment.
+
+Status: **`DIRECTION_B_PARTIAL — OFFLINE_QUALIFIED; LIVE_BLOCKED`**. The
+protocol, bundles, oracle and 14 missing-evidence tests are frozen and
+reproducible; no authorized provider credential was available, so no live
+BEFORE/AFTER call was made (0 requests, USD 0.00). This pilot does **not**
+change the Option A decision, the USD 0.90 ceiling, or the P1 authorization
+above, and it does not start P1 or any production integration.
+
+If the frozen live follow-up later returns GO, the only representation
+compatible with this plan is the check-evidence block and its validator rules as
+an input to the existing adaptive task's context bundle — not a second
+assessor, a second agent loop, or a parallel source index. That preserves the
+one maintainable, upstream-isolated OCR extension this plan selects.

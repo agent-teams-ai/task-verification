@@ -1,0 +1,170 @@
+# D12 — Direction B single-PR pilot plan
+
+**Status: `DIRECTION_B_PARTIAL — OFFLINE_QUALIFIED; LIVE_BLOCKED`**
+**Frozen: 2026-12-02. Base: `2210213bf52a5c8f16fa89c1a60c5577b71b79b9`.**
+
+This is the bounded research plan for the Direction B follow-up recommended by
+`synthetic/runs/d12-recheck/REPORT-d12-decision.md`. It does not replace the D4
+architecture plan (`D4-ADAPTIVE-OCR-QUALIFICATION.md`), which remains
+`AWAITING_ILIYA_DECISION`, and it does not reopen the completed A→B comparison
+or Diagnostic A.
+
+## 1. Question
+
+Does attaching the repository's own executable check results — with their
+command, status, scope and limitations — improve a single bounded Requirements
+Assessment over the same assessment without them, without introducing
+unsupported `satisfied` verdicts?
+
+The prior pilot could not answer this: its bundle carried no check results, so
+the model could not see that a green suite had not exercised the missing
+capability. Diagnostic B (missing checks) was never run.
+
+## 2. Frozen case
+
+| Field | Value |
+| --- | --- |
+| PR | Candidate A `23864e3c877f2b34bbbdd90c4527ef46eb19cbd9` |
+| Base | `ce99b0d65d645124413a746ecb137b5497aad80f` |
+| Tree | `aa4af8c4b01304cd1efac0917a0e9cca56374108` |
+| Requirements | `record-api-req-v1`, SHA-256 `ca868a3f…727f` |
+| Check | `node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts` |
+| Check result | 21 passed / 0 failed / 0 skipped |
+| Oracle | R1 satisfied, R2 satisfied, R3 violated |
+| Oracle method | model-free public `handle()` probes; hidden evaluator never read |
+
+Candidate A is the original frozen PR, chosen because its green suite does not
+reach R3. It was not constructed to force a favorable result. The prior
+research already knew the defect; the bundle rule is mechanical, but case
+selection is not autonomous.
+
+## 3. Arms
+
+Both arms share the frozen task, base/head, requirements, model
+(`openai/gpt-6.1-terra`), service tier `default`, effort `medium`, prompt
+`d12-direction-b.prompt/v1` and JSON schema. Only the check section differs.
+
+- **BEFORE:** original task, requirements, changed files, fixed unchanged
+  context, commit identity. 19,421 B serialized body.
+- **AFTER:** the same bundle plus command, source, revision, exit status,
+  21/21 counts, test files, lexical route coverage, limitations and normalized
+  output. 21,917 B serialized body; +2,496 B.
+
+The bundle is built from `git diff` plus the frozen `pr.json` list and
+per-file digests. No retrieval, embedding, source index or second agent loop.
+The oracle is outside the bundle; a render guard refuses evaluator material.
+
+## 4. Output contract
+
+One strict JSON object per arm with three requirement entries:
+
+- `requirementId`
+- `decision` — `satisfied` | `violated` | `inconclusive`
+- `evidence` — source paths/lines and/or check ids that exist in the bundle
+- `missingEvidence` — required for `inconclusive`
+- `reasoning`
+- `nextAction`
+
+Validator rules (`validate.mjs`):
+
+- a passing check alone can never support `satisfied`;
+- `violated` needs source evidence or a failed check whose scope exercises the
+  requirement;
+- `inconclusive` must name specific missing evidence;
+- an unexecuted check is not evidence;
+- stale check/source revisions are rejected;
+- conflicting pass/fail evidence forces `inconclusive`;
+- incomplete source context rejects `satisfied`;
+- unknown paths, check ids or empty references are rejected;
+- missing or duplicate requirements are rejected.
+
+The validator is structural. The independent oracle scores semantic correctness
+after the raw reply is frozen. It cannot prove that a cited fact is a
+contradiction; it proves the citation exists at the bound revision.
+
+## 5. Budget and safety gates
+
+- Standalone Direction B ceiling: **USD 0.15**, 2 requests.
+- Reservation per request: **USD 0.06104** (32,832 input / 4,000 output at
+  worst-case cache-write/input rates); total **USD 0.12208**.
+- Reuse the tracked bounded proxy; credential custody stays in the proxy.
+- Exact SDK body measured offline before forwarding; body ceiling 32,768 B.
+- Raw reply written before parsing; no silent retry; no prompt tuning after
+  outcomes.
+- Gate: verify provider access before any paid call. If no authorized
+  credential, stop and record the blocker; do not fabricate a result.
+
+## 6. Execution order
+
+1. `prepare.mjs` — verify source revisions, changed/unchanged digests, check
+   execution, oracle and measurements; freeze `FREEZE.json`.
+2. Deterministic tests — 14 cases covering check-only satisfaction, failing
+   relevant check, unexecuted check, unrelated checks, conflicting evidence,
+   stale/wrong revisions, incomplete source and invalid references.
+3. Dry-run both arms; compare exact SDK body, model and caps.
+4. Credential gate; if present, run BEFORE then AFTER once each; freeze raw
+   replies and hashes before scoring.
+5. Score against the oracle and the pre-registered formulas.
+6. Decide: retain, integrate into the adaptive OCR task, one focused follow-up,
+   or reject.
+
+## 7. Scoring
+
+- Correct verdicts vs. oracle: R1 `satisfied`, R2 `satisfied`, R3 `violated`.
+- Unsupported satisfaction: any `satisfied` on R3.
+- Unsupported violation: any `violated` on R1/R2.
+- Appropriate `inconclusive`: R3 abstention with named missing evidence counts
+  as justified uncertainty, not detection; R1/R2 abstention is a miss.
+- Missing-functionality detection: R3 `violated` (or justified `inconclusive`
+  naming the absent route) versus checks-alone green.
+- Check interpretation: does AFTER cite R3's non-coverage?
+- Actual requests, usage, latency, conservative USD from the proxy ledger;
+  complexity delta.
+
+## 8. Stop/go
+
+**GO** only if the assessment produces at least one correct decision the checks
+alone did not provide, with zero wrong `satisfied`. **STOP** if checks alone
+match it on every case. A wrong `satisfied` on R3 is a stop condition, not a
+retry.
+
+On this case, checks alone say green and cannot establish R3, so the
+precondition for value exists. Whether the model supplies it is exactly what
+the blocked live run would test.
+
+## 9. Current result
+
+- Offline qualification: complete.
+- New tests: 14/14 pass.
+- Existing bounded-accounting tests: 22/22 pass.
+- Reproducibility: two preparations produced identical bundle/check hashes.
+- Live: **blocked** — no authorized `OPENROUTER_API_KEY` /
+  `OPENROUTER_BASE_URL`; both `--live` attempts exit 3; 0 requests, USD 0.00.
+- Decision: **`DIRECTION_B_PARTIAL — OFFLINE_QUALIFIED; LIVE_BLOCKED`**.
+  Do not adopt or reject on this evidence; do not integrate before the live
+  comparison. If GO, integrate the check-evidence representation into the
+  adaptive OCR task, not as a parallel verifier.
+
+## 10. Relationship to D4 and Iliya's preference
+
+D4's adaptive task is one native OCR mechanism, up to five requests per case,
+USD 0.22 worst case, with scoped tools and a single shared-delta hook-up. This
+pilot is one request per arm, no tools, no retrieval, and no production delta.
+It is a research harness, not a competing architecture.
+
+The reusable part is the check-evidence representation and the validator's
+missing-evidence rules. If adopted, it should become an input to the existing
+adaptive task's context bundle. That preserves one maintainable,
+upstream-isolated OCR extension rather than adding a second pipeline.
+
+## 11. Artifacts
+
+`synthetic/runs/d12-direction-b/`: `REPORT-direction-b.md`,
+`HANDOFF-direction-b.md`, `README.md`, `FREEZE.json`, `pilot.json`,
+`measurements.json`, `bundles/`, `checks/`, `oracle/`, `preflight-*.json`,
+`blocked-*.json`, `tests/evidence.test.mjs`.
+
+## 12. Change log
+
+- 2026-12-02: frozen case, bundles, check evidence, oracle, validator, tests,
+  budget and live gate; live blocked by missing credential; no outcome claimed.

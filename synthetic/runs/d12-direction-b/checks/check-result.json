@@ -1,0 +1,81 @@
+{
+  "schema": "d12-direction-b.check-result/v1",
+  "id": "ordinary-checks",
+  "source": "package.json#scripts.test",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts",
+  "cwd": "synthetic/repo",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "tree": "aa4af8c4b01304cd1efac0917a0e9cca56374108",
+  "revision": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "executed": true,
+  "status": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "summary": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "testFiles": [
+    "csv.test.ts",
+    "format.test.ts",
+    "records.test.ts",
+    "store.test.ts"
+  ],
+  "coverage": {
+    "R1": {
+      "covered": true,
+      "routeExercised": true,
+      "files": [
+        "tests/records.test.ts"
+      ],
+      "behaviorFiles": [
+        "tests/format.test.ts"
+      ],
+      "tokens": [
+        "\"/records\"",
+        "limit",
+        "nameContains",
+        "offset",
+        "status"
+      ],
+      "conflicting": false
+    },
+    "R2": {
+      "covered": true,
+      "routeExercised": true,
+      "files": [
+        "tests/format.test.ts",
+        "tests/records.test.ts"
+      ],
+      "behaviorFiles": [],
+      "tokens": [
+        "UTC ISO-8601",
+        "createdAt",
+        "toUtcIsoString"
+      ],
+      "conflicting": false
+    },
+    "R3": {
+      "covered": false,
+      "routeExercised": false,
+      "files": [],
+      "behaviorFiles": [],
+      "tokens": [],
+      "conflicting": false
+    }
+  },
+  "limitations": [
+    "The command is package.json#scripts.test at the bound head; no check was added, hidden or modified.",
+    "The suite exercises the service in process through handle(), not over HTTP.",
+    "Coverage is a lexical token scan of the committed test files, not a semantic coverage measure.",
+    "No committed test file references the R3 route token(s) \"/records.csv\", \"/records/export\", exportRecordsCsv, text/csv; a green suite does not exercise that requirement."
+  ],
+  "rawOutput": "> record-management-api@0.1.0 test\n> node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts\n\n✔ csv: a plain value is not quoted\n✔ csv: a comma forces quoting\n✔ csv: an embedded quote is doubled\n✔ csv: a newline forces quoting\n✔ csv: null and undefined are empty fields\n✔ csv: a row joins escaped fields\n✔ format: a stored offset timestamp is rendered as UTC\n✔ format: a negative offset timestamp is rendered as UTC\n✔ format: a Date is rendered as UTC\n✔ format: an invalid timestamp is refused\n✔ records: the first page lists every record by default\n✔ records: status filters the listing\n✔ records: nameContains is case-insensitive and trims its input\n✔ records: limit and offset page the filtered set\n✔ records: every returned timestamp is UTC ISO-8601\n✔ records: an unusable limit is refused, not silently clamped\n✔ records: an unknown status is refused\n✔ records: the query parser applies documented defaults\n✔ records: listRecords reports the total before pagination\n✔ store: six records are seeded\n✔ store: a returned row is a copy\nℹ tests 21\nℹ suites 0\nℹ pass 21\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "rawOutputSha256": "f192c2f1ff860fff6c2345c2ca42aaa681181fa2c537b89fd1b0836046effac1",
+  "rawOutputBytes": 1188,
+  "outputTruncated": false
+}

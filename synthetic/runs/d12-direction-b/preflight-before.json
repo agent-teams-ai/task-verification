@@ -1,0 +1,46 @@
+{
+  "schema": "d12-direction-b.preflight/v1",
+  "arm": "before",
+  "pilotId": "single-pr-candidate-a",
+  "head": "23864e3c877f2b34bbbdd90c4527ef46eb19cbd9",
+  "startedAt": "2026-12-02T09:24:58.912Z",
+  "bundle": {
+    "jsonSha256": "d58263ef23c46226ba97ac8567cb208f78b2a3e62afa85ce3ce48706ece9f065",
+    "textSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109"
+  },
+  "body": {
+    "bytes": 19421,
+    "sha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040",
+    "inputBytes": 15890,
+    "inputSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+    "addressed": {
+      "model": "openai/gpt-6.1-terra",
+      "service_tier": "default",
+      "effort": "medium",
+      "max_output_tokens": 4000,
+      "stream": true,
+      "store": false,
+      "outputMode": "json_schema",
+      "strict": true
+    },
+    "admissionRequestBytes": 19421
+  },
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "budget": {
+    "ceilingUsd": 0.15,
+    "maxRequests": 2,
+    "perRequestReservationUsd": 0.06104,
+    "totalReservationUsd": 0.12208,
+    "pricing": {
+      "inputUsdPerMillion": 1.25,
+      "outputUsdPerMillion": 5
+    },
+    "basis": "new standalone Direction B ceiling; not drawn from D3's remainder or D4's authorization"
+  },
+  "live": "not-dispatched"
+}

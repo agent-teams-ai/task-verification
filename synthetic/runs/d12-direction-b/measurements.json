@@ -1,0 +1,81 @@
+{
+  "schema": "d12-direction-b.measurements/v1",
+  "caps": {
+    "inputBodyBytes": 32768,
+    "inputTokens": 32832,
+    "outputTokens": 4000,
+    "specialTokenAllowance": 64
+  },
+  "prices": {
+    "inputUsdPerMillion": 1.25,
+    "outputUsdPerMillion": 5,
+    "basis": "worst-case reservation: every input token at the cache-write rate, every output token at the output rate"
+  },
+  "before": {
+    "schema": "d12-direction-b.measurement/v1",
+    "arm": "before",
+    "bodyBytes": 19421,
+    "bodySha256": "8e63cd7c6f1a55381030f2fd02c70a664494dcad1054356d203937195c29d040",
+    "inputBytes": 15890,
+    "inputSha256": "3a00078146fc81abce18faa8da6d2efc0a98726169daa3cb4576c75995de2109",
+    "inputTextMatchesBundle": true,
+    "instructionsMatch": true,
+    "schemaMatches": true,
+    "addressed": {
+      "model": "openai/gpt-6.1-terra",
+      "service_tier": "default",
+      "effort": "medium",
+      "max_output_tokens": 4000,
+      "stream": true,
+      "store": false,
+      "outputMode": "json_schema",
+      "strict": true
+    },
+    "admissionRequestBytes": 19421,
+    "sdkResult": {
+      "ok": false,
+      "code": "output_lost"
+    },
+    "captureOnly": true
+  },
+  "after": {
+    "schema": "d12-direction-b.measurement/v1",
+    "arm": "after",
+    "bodyBytes": 21917,
+    "bodySha256": "d9fe00a947ab97dacb4718ba566c21e1b06fbb1c5040cc6537bb2cf44e1c076f",
+    "inputBytes": 18324,
+    "inputSha256": "dea7cf99d00f4c96402ffbdfbc421226dd0377bc01b343dfeda4fe365f8ec59e",
+    "inputTextMatchesBundle": true,
+    "instructionsMatch": true,
+    "schemaMatches": true,
+    "addressed": {
+      "model": "openai/gpt-6.1-terra",
+      "service_tier": "default",
+      "effort": "medium",
+      "max_output_tokens": 4000,
+      "stream": true,
+      "store": false,
+      "outputMode": "json_schema",
+      "strict": true
+    },
+    "admissionRequestBytes": 21917,
+    "sdkResult": {
+      "ok": false,
+      "code": "output_lost"
+    },
+    "captureOnly": true
+  },
+  "capture": "both measurements use the SDK's fake execution port; a captured-body code such as output_lost means the port refused to forward, not a live model failure",
+  "delta": {
+    "bodyBytes": 2496,
+    "inputBytes": 2434,
+    "note": "the difference is the attached executable-check block and its SDK framing"
+  },
+  "projected": {
+    "perRequestReservationUsd": 0.06104,
+    "maxRequests": 2,
+    "totalReservationUsd": 0.12208,
+    "ceilingUsd": 0.15,
+    "note": "upper bound derived from the admitted caps; not an actual charge"
+  }
+}
