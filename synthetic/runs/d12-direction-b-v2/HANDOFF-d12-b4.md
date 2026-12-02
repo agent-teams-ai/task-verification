@@ -29,8 +29,8 @@ existing bounded proxy and local Sub2API `gpt-6.1-terra`.
   Secret scan 0 hits. **No hosted CI** (no research PR).
 - Exact SHAs: OCR `cdc8ca923f1bb54c00de25c45b951daf8a5b880f`; research B3
   checkpoint `1c41fd860d7bc4bf4fb9a0ce66f7f9c808cfa12f` plus independent
-  verification `2ca9d5f7c0f4a160f2a57d76853a61d6300cded0`; final D12-B4
-  commit reported in the report.
+  verification `2ca9d5f7c0f4a160f2a57d76853a61d6300cded0`; D12-B4
+  implementation commit `2a2d01bf15a0abcf0ebfb4cb9977d7c4b8f54e8d`.
 - PR #15 remains Draft at `f504f018`, unmerged. No deployment, no second
   engine, no Sub2API product integration, no OpenRouter fallback.
 

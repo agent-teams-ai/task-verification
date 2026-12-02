@@ -22,6 +22,7 @@ the B3 safety rule and all frozen V1 evidence remain intact.
 | Research branch | `exp/synthetic-live-pilot-01` |
 | B3 research checkpoint | `1c41fd860d7bc4bf4fb9a0ce66f7f9c808cfa12f` (freeze base for V2) |
 | Later B3 verification commit | `2ca9d5f7c0f4a160f2a57d76853a61d6300cded0` — read-only addendum, already on the branch before V2 dispatch; no frozen artifact changed |
+| D12-B4 implementation commit | `2a2d01bf15a0abcf0ebfb4cb9977d7c4b8f54e8d` on `exp/synthetic-live-pilot-01` (43 files; V2 harness, freeze, raw responses, scoring, plan cross-references) |
 | Worktrees | OCR clean; research clean apart from this D12-B4 addition and the pre-existing untracked `D3-MAINTAINER-DECISION-PACKAGE.md`; fixture `synthetic/repo` clean |
 | Latest owner instruction on record | `hassanbht` PR/maintainer comment `2026-11-30T17:36:45Z` (D4-P8); no newer instruction supersedes it. D4 remains `AWAITING_ILIYA_DECISION` |
 
