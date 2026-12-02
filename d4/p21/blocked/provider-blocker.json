@@ -56,5 +56,18 @@
     "before_binary_sha256": "8a85197fd38850e51a3a7387f84ac7c51a2846f0694f017266f8b1b00c4ed533",
     "proxy_sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698"
   },
-  "conclusion": "No P21 semantic result exists. The treatment remains unproven. Do not score the 503, the partial native stop or the absence of a finding as detection, false satisfaction or abstention."
+  "conclusion": "No P21 semantic result exists. The treatment remains unproven. Do not score the 503, the partial native stop or the absence of a finding as detection, false satisfaction or abstention.",
+  "native_transport": {
+    "gateway_http_status": 503,
+    "cli_http_status": 402,
+    "cli_error": "proxy_halted",
+    "interpretation": "the proxy halted after its upstream returned 503; the CLI 402 is not the gateway status and neither is semantic"
+  },
+  "retained_path_mapping": {
+    "frozen_out": "d4/p21/runs/quota-s1/before/requirements",
+    "retained_out": "d4/p21/blocked/provider-unavailable-quota-s1-before/requirements",
+    "frozen_trace": "d4/p21/runs/quota-s1/before/private-tool-trace.jsonl",
+    "retained_trace": "d4/p21/blocked/provider-unavailable-quota-s1-before/private-tool-trace.jsonl",
+    "note": "command.json is unchanged; RELOCATION.md records the post-halt move"
+  }
 }

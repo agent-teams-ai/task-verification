@@ -2,12 +2,13 @@
 
 **Status: `D4_P21_WORKSPACE_AUDIT_COMPLETE — NO DESTRUCTIVE ACTION`**
 
-This audit was performed on the live filesystem, not inferred from folder names.
-All OCR/relevant research directories discovered under `D:\Project` are listed.
-No folder, branch, stash, worktree registration, ignored file, remote or commit
-was deleted, moved, pruned, reset, rewritten or force-pushed. The only additions
-were two intentional P21 worktrees under the operator-suggested
-`D:\Project\worktrees\` location.
+This audit was performed on the live filesystem at 2026-12-02T20:17Z, not
+inferred from folder names. It lists the OCR/research checkouts, the case source
+and the quota fixture repositories this work depends on. No folder, branch,
+stash, worktree registration, ignored file, remote or commit was deleted, moved,
+pruned, reset, rewritten or force-pushed. The structural additions were two
+intentional P21 worktrees under `D:\Project\worktrees\` and one temporary clean
+qualification clone at `D:\Project\_d4p1\p21\test-clone`.
 
 ## 1. Inventory
 
@@ -16,28 +17,47 @@ were two intentional P21 worktrees under the operator-suggested
 | `D:\Project\open-code-review` | normal clone | own `.git`; `agent-teams-ai/open-code-review` | `exp/d12-b2-evidence-assisted` / `cdc8ca9` | `origin/...`, 0/0 | clean; `.serena/` untracked | **Canonical implementation** |
 | `D:\Project\open-code-review-d4` | linked worktree | `D:\Project\open-code-review\.git` | `exp/d4-requirements-investigator` / `f504f01` | `origin/...`, 0/0 | clean; `.serena/` | **Necessary worktree: PR #15 exact head** |
 | `D:\Project\open-code-review-d4-p19` | linked worktree | same | `exp/d4-p19-recorder` / `50c1fe0` | `origin/...`, 0/0 | clean | **Necessary worktree: recorder** |
-| `D:\Project\worktrees\ocr-d4-p21` | linked worktree | same | `exp/d4-p21-intent-coverage` / `f0dfe50` | unpublished at audit | clean | **Necessary worktree: P21 treatment** |
+| `D:\Project\worktrees\ocr-d4-p21` | linked worktree | same | `exp/d4-p21-intent-coverage` / `f0dfe50` | `origin/...`, 0/0 | clean | **Necessary worktree: P21 treatment** |
 | `C:\Users\Adak\.local\share\opencode\worktree\2cc14d\d4-p19-recorder` | linked worktree, detached | same | detached / `cdc8ca9` | detached | clean | **Ephemeral session worktree** |
 | `D:\Project\agent-teams-ai-task-verification-m2` | normal clone | own `.git`; `agent-teams-ai/task-verification` | `feat/m2-a-foundation-fixture-oracle` / `996cdcb` | no upstream configured; origin ref same SHA | clean; `.serena/` | **Canonical research** |
 | `D:\Project\agent-teams-ai-task-verification-m2-synthetic` | linked worktree | research common dir | `exp/synthetic-live-pilot-01` / `ff9aa09` | `origin/...`, 0/0 | modified `native/control/ledger.jsonl`; `.serena/`; D3 package untracked | **Necessary worktree with unrelated local state** |
 | `D:\Project\_d4p1\tv` | linked worktree | research common dir | `exp/d4-requirements-investigator` / `1f35cac` | `origin/...`, 0/0 | clean; two stale P21 drafts untracked | **Necessary P20 worktree; drafts need operator decision** |
-| `D:\Project\worktrees\research-d4-p21` | linked worktree | research common dir | `exp/d4-p21-intent-coverage` / `74df2d9` | unpublished at audit | reports/blocker untracked | **Necessary worktree: P21 research** |
+| `D:\Project\worktrees\research-d4-p21` | linked worktree | research common dir | `exp/d4-p21-intent-coverage` / `74df2d9` at audit, `c92cdf5` after report | `origin/...`, 0/0 | clean after report | **Necessary worktree: P21 research** |
 | `C:\Users\Adak\.local\share\opencode\worktree\f2fcf5\d4-p18-diagnostics` | linked worktree, detached | research common dir | detached / `996cdcb` | detached | `.serena/` | **Ephemeral session worktree** |
 | `D:\Project\_d4p1` | not a Git repository | n/a | n/a | n/a | artifacts | **Unverified artifact workspace; preserve** |
+| `D:\Project\_d4p1\p21\test-clone` | normal clone | own `.git`; remote `D:\Project\open-code-review` | `exp/d4-p21-intent-coverage` / `f0dfe50` | `origin/...`, 0/0 | clean | **Temporary qualification clone; not canonical; approval to retire** |
 | `D:\Project\_d4p1\p5-real\repo` | normal clone of case source | remote `D:\Project\review-router` | `p7-heldback` / `06941586` | n/a | clean | **Case repository; preserve** |
 | `D:\Project\agent-teams-ai-task-verification-m2-synthetic;C` | not a Git repository | n/a | n/a | n/a | empty | **Safe-to-retire candidate, approval required** |
+
+### Case and oracle repositories
+
+| Path | Type / common dir | Remote / branch / HEAD | Classification |
+|---|---|---|---|
+| `D:\Project\review-router` | normal clone, own `.git` | `777genius/review-router`, `main` / `e3788de` | **P5/P7 case source; preserve** |
+| `D:\Project\_d4p1\eval-r3\fixtures\S1` | normal clone, detached | no remote, `805d737` | **Quota S1 oracle fixture; preserve** |
+| `D:\Project\_d4p1\eval-r3\fixtures\S2` | normal clone, detached | no remote, `408c735` | **Quota S2 oracle fixture; preserve** |
+| `D:\Project\_d4p1\eval-r3\fixtures\S3` | normal clone, detached | no remote, `0e1a76c` | **Quota S3 fixture; preserve** |
+| `D:\Project\_d4p1\eval-r3\fixtures\S7` | normal clone, detached | no remote, `5521aa7` | **Quota S7 fixture; preserve** |
+
+The fixture repositories are independent normal clones, not linked worktrees of
+the canonical repositories. Their detached heads are intentional oracle inputs,
+not unpushed work.
 
 The machine-readable record is `d4/p21/workspace-inventory.json`.
 
 ## 2. What the inventory establishes
 
-- There is **one** OCR implementation clone and **one** research clone. All other
-  OCR/research directories are registered linked worktrees of those two common
-  Git directories, plus the separate P5 case clone under `_d4p1`.
-- No duplicate full clone of either canonical repository was found.
-- No stashes exist in either repository. No submodules exist.
-- Every tracked branch is level with its remote ref; the only unpublished work at
-  audit time is the two intentional P21 branches.
+- There is **one canonical** OCR implementation clone and **one canonical**
+  research clone. The other OCR/research directories are registered linked
+  worktrees of those two common Git directories. The P5/7 case clone, the five
+  fixture clones and `review-router` are separate case/oracle repositories.
+- One temporary **duplicate full clone** exists at `_d4p1/p21/test-clone`; it was
+  created solely for the clean qualification suite and is not a second canonical
+  checkout.
+- No stashes exist in either canonical repository. No submodules exist.
+- Every tracked branch is level with its remote ref. The P21 branches were
+  unpublished at audit time and are published after the report; the temporary
+  clone tracks the OCR P21 branch.
 - `.serena/` is local tool state and is untracked, not repository content.
 - The synthetic worktree's modified `native/control/ledger.jsonl` is appended
   non-inference `/health` and auth path refusals, unrelated to P21. It is preserved.
@@ -77,6 +97,7 @@ This is a proposal only. Nothing below has been executed.
 | 4 | Relocate older worktrees under `worktrees\` | operator approval; update IDE/session paths | medium |
 | 5 | Retire `_d4p1` artifact workspace | archive P5 repo, S1/S2/S3/S7 fixtures, P21 binaries and oracle material | high; do not do now |
 | 6 | Remove stale P21 drafts in `_d4p1/tv` | operator approval; final P21 reports are published elsewhere | low |
+| 7 | Retire `_d4p1/p21/test-clone` | operator approval after the qualification evidence is accepted; it is a temporary duplicate | low |
 
 Do **not** run `git worktree prune`, `git clean`, `git reset --hard`, branch
 deletion, stash removal, remote changes or commit rewriting as part of this
@@ -91,6 +112,8 @@ that waits for approval.
 - `D:\Project\_d4p1\eval-r3\`: S1/S2/S3/S7 fixtures and frozen oracle material.
 - `D:\Project\_d4p1\p21\bin\`: frozen BEFORE/AFTER binaries (hashes in the manifest;
   removable only after the study is rerun or abandoned).
+- `D:\Project\_d4p1\p21\test-clone`: retained until the full-suite evidence is
+  accepted; it is a temporary clone, not a canonical repository.
 - The two opencode session worktrees until their sessions are confirmed finished.
 - Private tool traces and the credential file; they are deliberately not in Git.
 - The synthetic worktree's modified ledger and untracked D3 package.
@@ -101,7 +124,7 @@ that waits for approval.
 |---|---|---|---|
 | M2 baseline | `task-verification` | `feat/m2-a-foundation-fixture-oracle` (`996cdcb`) | model-free oracle/fixture work |
 | D12 synthetic | `task-verification` | `exp/synthetic-live-pilot-01` (`ff9aa09`) | D12 evidence and live qualification |
-| D4 research | `task-verification` | `exp/d4-requirements-investigator` (`1f35cac`) and `exp/d4-p21-intent-coverage` (`74df2d9`) | P20/P21 experiment records |
+| D4 research | `task-verification` | `exp/d4-requirements-investigator` (`1f35cac`) and `exp/d4-p21-intent-coverage` (`c92cdf5`) | P20/P21 experiment records |
 | D4 implementation | `open-code-review` | `exp/d4-requirements-investigator` (`f504f01`) | PR #15 source |
 | D4 recorder | `open-code-review` | `exp/d4-p19-recorder` (`50c1fe0`) | opt-in research recorder |
 | D4 P21 treatment | `open-code-review` | `exp/d4-p21-intent-coverage` (`f0dfe50`) | prompt-only treatment |
@@ -112,8 +135,9 @@ No D4 result is merged into M2 or PR #15.
 ## 7. Audit limitation
 
 This audit inspected Git identity, worktree registration, branch/ref state,
-dirty/ignored/untracked status and the known artifact workspace. It did not hash
-every file under `_d4p1`, which is not a repository, and it did not inspect
-application state inside the opencode sessions. Those are the reasons the
-`_d4p1` and opencode entries are classified as preserve/verify rather than
-safe-to-retire.
+dirty/ignored/untracked status, the case source, the four quota fixtures and the
+known artifact workspace. It did not hash every file under `_d4p1`, which is not
+a repository, and it did not inspect application state inside the opencode
+sessions. Those are the reasons the `_d4p1` and opencode entries are classified
+as preserve/verify rather than safe-to-retire. The P21 report commit advanced the
+research branch after this snapshot; it changed reports, not repository layout.

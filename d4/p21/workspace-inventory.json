@@ -1,6 +1,6 @@
 {
   "schema": "d4-p21.workspace-inventory/v1",
-  "captured_at": "2026-12-02T20:05:00Z",
+  "captured_at": "2026-12-02T20:17:52Z",
   "repositories": [
     {
       "path": "D:/Project/open-code-review",
@@ -13,7 +13,9 @@
       "upstream": "origin/exp/d12-b2-evidence-assisted",
       "ahead_behind": "0/0",
       "dirty": false,
-      "untracked": [".serena/"],
+      "untracked": [
+        ".serena/"
+      ],
       "stashes": 0,
       "submodules": "none",
       "classification": "CANONICAL"
@@ -29,7 +31,9 @@
       "upstream": "origin/exp/d4-requirements-investigator",
       "ahead_behind": "0/0",
       "dirty": false,
-      "untracked": [".serena/"],
+      "untracked": [
+        ".serena/"
+      ],
       "stashes": 0,
       "classification": "NECESSARY WORKTREE"
     },
@@ -56,8 +60,8 @@
       "remote": "same as canonical",
       "branch": "exp/d4-p21-intent-coverage",
       "head": "f0dfe50459a417365f2f62afba2e7c9252e1b72b",
-      "upstream": "none at audit time",
-      "ahead_behind": "unpublished branch",
+      "upstream": "origin/exp/d4-p21-intent-coverage",
+      "ahead_behind": "0/0",
       "dirty": false,
       "untracked": [],
       "stashes": 0,
@@ -88,7 +92,9 @@
       "upstream": "none configured; origin/feat/m2-a-foundation-fixture-oracle is the same SHA",
       "ahead_behind": "0 relative to origin ref",
       "dirty": false,
-      "untracked": [".serena/"],
+      "untracked": [
+        ".serena/"
+      ],
       "stashes": 0,
       "submodules": "none",
       "classification": "CANONICAL"
@@ -104,8 +110,13 @@
       "upstream": "origin/exp/synthetic-live-pilot-01",
       "ahead_behind": "0/0",
       "dirty": true,
-      "dirty_paths": ["synthetic/runs/d12-direction-b/native/control/ledger.jsonl"],
-      "untracked": [".serena/", "synthetic/next-family/runs/D3-MAINTAINER-DECISION-PACKAGE.md"],
+      "dirty_paths": [
+        "synthetic/runs/d12-direction-b/native/control/ledger.jsonl"
+      ],
+      "untracked": [
+        ".serena/",
+        "synthetic/next-family/runs/D3-MAINTAINER-DECISION-PACKAGE.md"
+      ],
       "stashes": 0,
       "classification": "NECESSARY WORKTREE WITH UNRELATED LOCAL STATE"
     },
@@ -120,7 +131,10 @@
       "upstream": "origin/exp/d4-requirements-investigator",
       "ahead_behind": "0/0",
       "dirty": false,
-      "untracked": ["docs/experiments/d4-p21-requirements-research.md", "docs/experiments/d4-p21-workspace-audit.md"],
+      "untracked": [
+        "docs/experiments/d4-p21-requirements-research.md",
+        "docs/experiments/d4-p21-workspace-audit.md"
+      ],
       "untracked_note": "stale P21 design drafts; preserved, not published from this worktree",
       "stashes": 0,
       "classification": "NECESSARY WORKTREE; UNTRACKED DRAFTS REQUIRE OPERATOR DECISION"
@@ -132,13 +146,16 @@
       "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
       "remote": "same as canonical",
       "branch": "exp/d4-p21-intent-coverage",
-      "head": "74df2d91a82b3eafe0323350a814fe19181ebb45",
-      "upstream": "none at audit time",
-      "ahead_behind": "unpublished branch",
-      "dirty": true,
-      "untracked": ["d4/p21/blocked/", "docs/experiments/d4-p21-requirements-research.md", "docs/experiments/d4-p21-workspace-audit.md"],
+      "head": "c92cdf5812306a3bd749b44ddb7ad40e382659a0",
+      "upstream": "origin/exp/d4-p21-intent-coverage",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "untracked": [],
       "stashes": 0,
-      "classification": "NECESSARY WORKTREE"
+      "classification": "NECESSARY WORKTREE",
+      "head_at_audit": "74df2d91a82b3eafe0323350a814fe19181ebb45",
+      "head_after_report": "c92cdf5812306a3bd749b44ddb7ad40e382659a0",
+      "note": "Audit snapshot was taken before the report commit; report edits do not change workspace structure."
     },
     {
       "path": "C:/Users/Adak/.local/share/opencode/worktree/f2fcf5/d4-p18-diagnostics",
@@ -150,7 +167,9 @@
       "head": "996cdcb002f898a5b73ce8f9ce7931e6299b14e4",
       "ahead_behind": "detached",
       "dirty": false,
-      "untracked": [".serena/"],
+      "untracked": [
+        ".serena/"
+      ],
       "stashes": 0,
       "classification": "EPHEMERAL WORKTREE - DO NOT DELETE WITHOUT SESSION CHECK"
     },
@@ -159,7 +178,13 @@
       "role": "research artifact workspace",
       "type": "not a Git repository",
       "classification": "UNVERIFIED / PRESERVE",
-      "contains": ["P5 real-project case clone", "S1/S2/S3/S7 fixtures", "P20/P21 binaries", "P21 test clone", "bundles and run artifacts"],
+      "contains": [
+        "P5 real-project case clone",
+        "S1/S2/S3/S7 fixtures",
+        "P20/P21 binaries",
+        "P21 test clone",
+        "bundles and run artifacts"
+      ],
       "note": "Do not delete. It contains independent oracle material and candidate repositories."
     },
     {
@@ -178,6 +203,82 @@
       "classification": "SAFE-TO-RETIRE CANDIDATE, SUBJECT TO OPERATOR APPROVAL",
       "verified_contents": 0,
       "risk": "low; no files"
+    },
+    {
+      "path": "D:/Project/_d4p1/p21/test-clone",
+      "role": "temporary clean qualification clone",
+      "type": "normal clone",
+      "git_common_dir": "D:/Project/_d4p1/p21/test-clone/.git",
+      "remote": "D:/Project/open-code-review",
+      "branch": "exp/d4-p21-intent-coverage",
+      "head": "f0dfe50459a417365f2f62afba2e7c9252e1b72b",
+      "upstream": "origin/exp/d4-p21-intent-coverage",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "untracked": [],
+      "classification": "TEMPORARY TEST CLONE - APPROVAL REQUIRED TO RETIRE",
+      "note": "Created this turn solely to run the full Go suite without host worktree ownership interference; not a canonical checkout."
+    },
+    {
+      "path": "D:/Project/review-router",
+      "role": "P5/P7 case source repository",
+      "type": "normal clone",
+      "git_common_dir": "D:/Project/review-router/.git",
+      "remote": "https://github.com/777genius/review-router.git",
+      "branch": "main",
+      "head": "e3788de2ada1f33ca51db37426a5704a78efeb9b",
+      "upstream": "origin/main",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "classification": "CASE REPOSITORY - PRESERVE"
+    },
+    {
+      "path": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+      "role": "quota S1 fixture",
+      "type": "normal clone, detached",
+      "git_common_dir": "D:/Project/_d4p1/eval-r3/fixtures/S1/.git",
+      "remote": null,
+      "branch": null,
+      "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "ahead_behind": "detached",
+      "dirty": false,
+      "classification": "ORACLE FIXTURE - PRESERVE"
+    },
+    {
+      "path": "D:/Project/_d4p1/eval-r3/fixtures/S2",
+      "role": "quota S2 fixture",
+      "type": "normal clone, detached",
+      "git_common_dir": "D:/Project/_d4p1/eval-r3/fixtures/S2/.git",
+      "remote": null,
+      "branch": null,
+      "head": "408c7357dd00f94ce4f6ba1c691e81323bb003fb",
+      "ahead_behind": "detached",
+      "dirty": false,
+      "classification": "ORACLE FIXTURE - PRESERVE"
+    },
+    {
+      "path": "D:/Project/_d4p1/eval-r3/fixtures/S3",
+      "role": "quota S3 fixture",
+      "type": "normal clone, detached",
+      "git_common_dir": "D:/Project/_d4p1/eval-r3/fixtures/S3/.git",
+      "remote": null,
+      "branch": null,
+      "head": "0e1a76cd3d1a3428c1f8f6ec35f1e5486c375746",
+      "ahead_behind": "detached",
+      "dirty": false,
+      "classification": "ORACLE FIXTURE - PRESERVE"
+    },
+    {
+      "path": "D:/Project/_d4p1/eval-r3/fixtures/S7",
+      "role": "quota S7 fixture",
+      "type": "normal clone, detached",
+      "git_common_dir": "D:/Project/_d4p1/eval-r3/fixtures/S7/.git",
+      "remote": null,
+      "branch": null,
+      "head": "5521aa72870380c91031953ae821c34c3b67a19d",
+      "ahead_behind": "detached",
+      "dirty": false,
+      "classification": "ORACLE FIXTURE - PRESERVE"
     }
   ],
   "worktree_graph": {
@@ -202,11 +303,12 @@
   },
   "stashes": 0,
   "submodules": 0,
-  "duplicate_full_clones_of_canonical_repos": 0,
+  "duplicate_full_clones_of_canonical_repos": 1,
   "unpushed_commits": {
     "canonical_branches": 0,
-    "new_p21_branches_at_audit": 2,
-    "note": "P21 OCR and research branches are intentionally unpublished during the audit; both are pushed after the report."
+    "new_p21_branches": 0,
+    "at_audit": 2,
+    "note": "P21 branches were unpublished during the audit and are now pushed; the temporary clone tracks the OCR P21 branch."
   },
   "safe_to_retire_candidates": [
     {
@@ -217,6 +319,11 @@
     {
       "path": "D:/Project/_d4p1",
       "reason": "artifact workspace; only after P5 repo, fixtures, binaries and oracle material are archived",
+      "approval_required": true
+    },
+    {
+      "path": "D:/Project/_d4p1/p21/test-clone",
+      "reason": "temporary clean-clone used only for the full Go qualification suite; duplicate of the OCR P21 branch, not canonical",
       "approval_required": true
     }
   ],
@@ -239,5 +346,6 @@
     "D:/Project/agent-teams-ai - separate orchestration project, not OCR implementation or D4 research",
     "D:/Project/sub2api-standalone - inference gateway source, not a product checkout",
     "D:/Project/DeepTutor-* - unrelated project family"
-  ]
+  ],
+  "duplicate_note": "One temporary clean clone exists at _d4p1/p21/test-clone; it is not a second canonical checkout."
 }

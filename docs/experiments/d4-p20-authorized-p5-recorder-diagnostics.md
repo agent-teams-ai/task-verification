@@ -2,6 +2,11 @@
 
 **Status: `D4_P20_PARTIAL — SUPPLIED_DIAGNOSTIC_ONLY`**
 
+> **P21 correction:** the `P20-F1` claim in the companion
+> `d4/p20/EVIDENCE-VERIFICATION.json` is false and is retracted. The raw
+> owner-only result contains mandatory R1–R4 and intent v1/v2. Read
+> `d4/p20/EVIDENCE-VERIFICATION-CORRECTION.json` before using the evidence.
+
 PR #15 remains Ready for Review, open, unmerged and undeployed at OCR
 `f504f018ab842dc919ae3091650d4a924dc6f84c`. This report records two separately
 frozen P5 diagnostic attempts; it does not claim that autonomous requirement

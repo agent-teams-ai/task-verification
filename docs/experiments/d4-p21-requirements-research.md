@@ -37,8 +37,9 @@ The equal value in each receipt is its `resultSha256` field, which names
 `requirements/result.json`; the receipt bytes hash separately. There is no
 artifact-identity defect. The external summary that treated the receipt and
 result as one hash conflated that field with the receipt hash. The original P20
-records are retained; the verification is published in
-`d4/p20/EVIDENCE-VERIFICATION.json`.
+records are retained, but **read the correction first**: the original
+`d4/p20/EVIDENCE-VERIFICATION.json` contains the retracted `P20-F1` claim, and
+`d4/p20/EVIDENCE-VERIFICATION-CORRECTION.json` supersedes it.
 
 ## 2. P20 verification
 
@@ -50,8 +51,10 @@ authorized source. The admitted violation cites
 `src/review-orchestration/infrastructure/lifecycle-verification-planning.ts` at
 omission head `3439b317…`, blob `a2de6244…`, observation
 `obs-94ea19d469b73694`, and matches the independent P5 oracle. The oracle test was
-not in the 407-path authorized scope. This proves detection given the obligation;
-it does not measure autonomous discovery.
+not in the 407-path authorized scope. Neither private trace contains `oracle`,
+`D4-P20`, `expected violation`, `test/` or `.d4`; the supplied R1 is declared
+evaluator input, not an oracle path leak. This proves detection given the
+obligation; it does not measure autonomous discovery.
 
 ### Owner-only diagnostic
 
@@ -191,8 +194,9 @@ and `d4/p21/FREEZE.sha256`.
 Only `quota-s1` BEFORE reached the transport. It sent a 7,906-byte request; the
 gateway returned 503 before account selection. The proxy withheld the response,
 reported `observedModel: null`, and halted. Native status was `partial`
-(`intent_not_declared`) with no finding. That is a transport failure, not a
-semantic verdict.
+(`intent_not_declared`) with no finding. The native CLI itself records HTTP 402
+`proxy_halted` from the local proxy; the gateway's upstream response was 503.
+Both are transport, not a semantic verdict.
 
 The remaining 11 planned runs were not executed. No case has a valid BEFORE/AFTER
 pair. The provider blocker is recorded in `d4/p21/blocked/provider-blocker.json`;
@@ -206,7 +210,8 @@ the raw blocked attempt is retained under
 | Endpoint | `http://127.0.0.1:8080/v1` |
 | Container | `sub2api`, healthy |
 | Models endpoint | HTTP 200, 25 models, `gpt-6.1-terra` listed |
-| Responses request | HTTP 503 |
+| Gateway responses request | HTTP 503 |
+| Native CLI transport error | HTTP 402 `proxy_halted` after the gateway halt |
 | Sub2API account selection | `no available OpenAI accounts supporting model: gpt-6.1-terra (pool=0)` |
 | Direct minimal probe | HTTP 503, `Service temporarily unavailable` |
 | Successful model responses | 0 |
