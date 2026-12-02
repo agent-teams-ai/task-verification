@@ -27,6 +27,8 @@ handoff is `HANDOFF-direction-b.md`.
 | `sub2api/probe.json` | Authenticated `/v1/models` 403 quota receipt |
 | `sub2api/provider-amendment.json` | Provider/model mapping and configuration gap |
 | `REPORT-d12-b2-native.md` | D12-B2 native implementation, reuse map, verification and status |
+| `REPORT-d12-b3-hardening.md` | D12-B3 evidence hardening, live qualification, outcomes and decision |
+| `REPORT-d12-b3-independent-verification.md` | Fresh read-only re-verification of identities, gateway, hashes and tests |
 
 ## Run
 

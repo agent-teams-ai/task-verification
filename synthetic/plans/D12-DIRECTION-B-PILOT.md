@@ -255,5 +255,6 @@ Candidate A R1/R2 supported with R3 violated, and the missing-source case all
 three inconclusive with a named reason.
 
 Full report: `synthetic/runs/d12-direction-b/REPORT-d12-b3-hardening.md`.
+Fresh verification: `synthetic/runs/d12-direction-b/REPORT-d12-b3-independent-verification.md`.
 Evidence manifest: `synthetic/runs/d12-direction-b/FREEZE-B3.json`. OCR note:
 `docs/research/D12-B3-EVIDENCE-HARDENING.md`.
