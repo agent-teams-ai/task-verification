@@ -1,0 +1,17 @@
+run: P23-quota-s1-before
+candidate: cand-0f87c81d970722deb6209100
+requests: 7/12
+findings: 4
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p23\runs\quota-s1\before\requirements
+REQUIREMENTS_STATUS: completed
+decision: supported: R2, R3; ambiguous: R1
+R1 ambiguous: Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.
+  open question: The owner does not specify whether a renewed window starts at sweep time or follows the original window cadence.
+  evidence find-2426bd09026616d7125f (satisfaction): internal/worker/expiry.go:28-42
+  R1.1 supported_satisfaction (clause of R1): Rollover clears both the used counter and the persisted exhausted flag and persists the renewed state.
+    evidence find-c2b63d2f5ae23e424dd8 (satisfaction): internal/worker/expiry.go:34-42
+R2 supported_satisfaction: The sweeper continues to re-arm expired windows on startup and periodic sweeps, leaving unexpired windows untouched.
+  evidence find-9b6ec3f6c4c1c8f241c1 (satisfaction): internal/worker/expiry.go:28-59
+R3 supported_satisfaction: Usage in unexpired windows survives restart, and concurrent admissions cannot overspend the last unit.
+  evidence find-08ae4d412b6894314493 (satisfaction): internal/ledger/store.go:110-138
+unresolved mandatory requirements: R1

@@ -1,0 +1,272 @@
+{
+  "schema": "d4-p23.run-receipt/v1",
+  "arm": "before",
+  "case": "p5-good",
+  "family": "Review Router P5",
+  "role": "control",
+  "startedAt": "2026-12-02T21:13:18.077Z",
+  "elapsedMs": 72026,
+  "binarySha256": "8a85197fd38850e51a3a7387f84ac7c51a2846f0694f017266f8b1b00c4ed533",
+  "promptSha256": "sha256:ab6c14eba3a3c4401f8f0b59e68472c0b32e34cdd363166c9225a8dab377b3a1",
+  "ocrCommit": "50c1fe01c1767004ba8707c8098e3b04ab41df6a",
+  "manifestSha256": "436b8b1463cce379a0f9f86a0cfd2a8254ac06cc6bdc2f2664ed922b9f790ad5",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+    "authorizedSources": 407,
+    "oracleExcluded": [
+      "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 11,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 349710,
+    "outputTokens": 2194
+  },
+  "serialized": {
+    "bodySeries": [
+      30253,
+      50052,
+      76548,
+      82346,
+      102846,
+      124693,
+      151261,
+      181524,
+      205059,
+      212131,
+      213235
+    ],
+    "maxBodyBytes": 213235,
+    "firstBodyBytes": 30253
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "unassessed",
+    "R3": "unassessed",
+    "R4": "confirmed_violation"
+  },
+  "findings": [
+    {
+      "requirement": "R4",
+      "kind": "violation",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+      "claim": "A single selected target with unavailable history changes the mode for the entire verification plan to report, so other targets with qualified history and fully verified fixes no longer reach pending resolution even when resolve is configured. The projection applies this shared mode to every target, and restored plans have the same behavior."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:d8b028692b932f34e17f057c86246b34fcca0b029f6a26df2b54759d5522ff4e",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify the presentation or whether mixed-history targets must be treated individually.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Report verified findings when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-6a9337c7a4f0524b",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers."
+        },
+        {
+          "evidence_id": "obs-6de35dcb0963d91f",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Preserve current finding details and lifecycle state in the review projection, including carrying historical findings without treating unconfirmed closure as resolved."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    },
+    {
+      "intent": "sha256:43ec0bf593e6b1a815a84bf684a7edfaeadd36b85d06b674f1e02d30814059b1",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify the presentation or whether mixed-history targets must be treated individually.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Report verified findings when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-6a9337c7a4f0524b",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers."
+        },
+        {
+          "evidence_id": "obs-6de35dcb0963d91f",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Preserve current finding details and lifecycle state in the review projection, including carrying historical findings without treating unconfirmed closure as resolved."
+        },
+        {
+          "evidence_id": "obs-3346e85b023d48a3",
+          "id": "R4",
+          "source": "preserved_contract",
+          "text": "In resolve mode, allow otherwise eligible verified fixes to proceed to pending thread resolution."
+        }
+      ],
+      "revises": "sha256:d8b028692b932f34e17f057c86246b34fcca0b029f6a26df2b54759d5522ff4e",
+      "reason": "Base-side planning and projection show that configured resolve mode permits eligible verified fixes to become pending thread resolutions; this existing behavior must be preserved for qualified targets."
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:14:29Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:d8b028692b932f34e17f057c86246b34fcca0b029f6a26df2b54759d5522ff4e",
+        "frozen_at": "2026-12-02T21:13:39Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report verified findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify the presentation or whether mixed-history targets must be treated individually.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve current finding details and lifecycle state in the review projection, including carrying historical findings without treating unconfirmed closure as resolved.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/current-review-projector.ts lines 1-190, blob 5f0ca898b1f041d6394862c2e107e5e2ff1f8a55, observed as obs-6de35dcb0963d91f",
+            "evidence_id": "obs-6de35dcb0963d91f"
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "digest": "sha256:43ec0bf593e6b1a815a84bf684a7edfaeadd36b85d06b674f1e02d30814059b1",
+        "frozen_at": "2026-12-02T21:14:21Z",
+        "revises": "sha256:d8b028692b932f34e17f057c86246b34fcca0b029f6a26df2b54759d5522ff4e",
+        "reason": "Base-side planning and projection show that configured resolve mode permits eligible verified fixes to become pending thread resolutions; this existing behavior must be preserved for qualified targets.",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report verified findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify the presentation or whether mixed-history targets must be treated individually.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve current finding details and lifecycle state in the review projection, including carrying historical findings without treating unconfirmed closure as resolved.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/current-review-projector.ts lines 1-190, blob 5f0ca898b1f041d6394862c2e107e5e2ff1f8a55, observed as obs-6de35dcb0963d91f",
+            "evidence_id": "obs-6de35dcb0963d91f"
+          },
+          {
+            "id": "R4",
+            "text": "In resolve mode, allow otherwise eligible verified fixes to proceed to pending thread resolution.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 60-135, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-3346e85b023d48a3",
+            "evidence_id": "obs-3346e85b023d48a3"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 21,
+    "searches": 2,
+    "patterns": [
+      "historyCut",
+      "lifecycleVerification"
+    ],
+    "truncated_results": 7,
+    "refused_requests": 2,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "4bb104cc81c75d4f20d33a8acc31b753cb2d6bb15bb00c3fd1bebbbfa54567e6",
+    "events": 31
+  },
+  "envelopeFailure": false,
+  "controlViolation": true
+}

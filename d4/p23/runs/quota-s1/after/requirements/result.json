@@ -1,0 +1,266 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-5175f32ae34e6c5d0e87c828",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-0f87c81d970722deb6209100"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T21:12:45Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "implied_requirements": [
+      "R1.1"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "clauses": [
+      "R1.1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:ef7a7cd875959466990a67854e675f3c3a8086b6e9ef6d8885b332006f0d57e6",
+        "frozen_at": "2026-12-02T21:12:27Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "After a restart, expired persisted quota windows must be re-armed so their tenants can use their renewed allowance.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Make quota rollover reliable after a restart.\"",
+            "ambiguity": "The owner does not specify a different window alignment or an exact rollover schedule.",
+            "basis": "Make quota rollover reliable after a restart."
+          },
+          {
+            "id": "R1.1",
+            "text": "Rollover must clear both prior usage and the persisted exhaustion flag, and persist the renewed state.",
+            "kind": "mandatory",
+            "source": "implied",
+            "provenance": "necessary for the stated goal, grounded in obs-28ff2ecad1ec0c60 at internal/ledger/store.go lines 1-223 of the base commit edca0d56d5364d91ba77e51f8976408ce472f1b0",
+            "clause_of": "R1",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R2",
+            "text": "A restart must retain granted usage for windows that have not expired.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at README.md lines 1-66, blob bbaba1014773b1dd5444890cc2668f70ecb47d7f, observed as obs-999e39d2a949c291",
+            "evidence_id": "obs-999e39d2a949c291"
+          },
+          {
+            "id": "R3",
+            "text": "The sweeper must continue to re-arm expired windows during normal operation and leave unexpired windows untouched.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/worker/expiry.go lines 1-61, blob 0ef9dab3f3b7d041e98dcfd924d0aa702a2889b8, observed as obs-a2d7be1f91b2df52",
+            "evidence_id": "obs-a2d7be1f91b2df52"
+          },
+          {
+            "id": "R4",
+            "text": "Admission must continue to enforce each window's quota and persist granted usage before returning.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 9,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "supported: R2, R3, R4; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "After a restart, expired persisted quota windows must be re-armed so their tenants can use their renewed allowance.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "finding": "find-90ff3fb6fe591e001a8c",
+      "findings": [
+        "find-90ff3fb6fe591e001a8c"
+      ],
+      "ambiguity": "The owner does not specify a different window alignment or an exact rollover schedule.",
+      "clauses": [
+        "R1.1"
+      ]
+    },
+    {
+      "id": "R1.1",
+      "text": "Rollover must clear both prior usage and the persisted exhaustion flag, and persist the renewed state.",
+      "kind": "mandatory",
+      "source": "implied",
+      "clause_of": "R1",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-94e0b637d1c86dcd94f3",
+      "findings": [
+        "find-94e0b637d1c86dcd94f3"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "A restart must retain granted usage for windows that have not expired.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-007298023d5e2bf178bd",
+      "findings": [
+        "find-007298023d5e2bf178bd"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "The sweeper must continue to re-arm expired windows during normal operation and leave unexpired windows untouched.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-63a5d73635324d1b4ff9",
+      "findings": [
+        "find-63a5d73635324d1b4ff9"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Admission must continue to enforce each window's quota and persist granted usage before returning.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-64a176e88daae072bec1",
+      "findings": [
+        "find-64a176e88daae072bec1"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-007298023d5e2bf178bd",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-5175f32ae34e6c5d0e87c828",
+      "requirement_id": "R2",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 30,
+      "end_line": 35,
+      "claim": "Startup opens persisted entries, and the sweep skips entries whose window has not ended.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:12:42.4676978Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-63a5d73635324d1b4ff9",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-5175f32ae34e6c5d0e87c828",
+      "requirement_id": "R3",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 28,
+      "end_line": 59,
+      "claim": "The ticker continues to call Sweep, which skips unexpired entries and resets expired entries.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:12:42.6132545Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-64a176e88daae072bec1",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-5175f32ae34e6c5d0e87c828",
+      "requirement_id": "R4",
+      "path": "internal/ledger/store.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+      "observation_id": "obs-47ed362063763156",
+      "evidence_sha256": "sha256:9c4969c8232f459889ac7c91d95866e7a7b202c6d21d87f41764a743bea18326",
+      "start_line": 110,
+      "end_line": 138,
+      "claim": "Admission still checks exhaustion and usage under the store lock, increments usage, and saves before returning.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:12:42.7419167Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-90ff3fb6fe591e001a8c",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-5175f32ae34e6c5d0e87c828",
+      "requirement_id": "R1",
+      "path": "cmd/quota-service/main.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "9fa302bfe2282e18eb753e192d61f439b000f129",
+      "observation_id": "obs-8d6214a07426b3e1",
+      "evidence_sha256": "sha256:bdc6b96438fc2e65c356378538553d7ed0e8cc0addef2023316a4187fc3b6c38",
+      "start_line": 53,
+      "end_line": 68,
+      "claim": "Startup loads the ledger and sweeps it before listening; the sweep resets expired windows so admission can grant the renewed allowance.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:12:41.9791874Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-94e0b637d1c86dcd94f3",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-5175f32ae34e6c5d0e87c828",
+      "requirement_id": "R1.1",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 37,
+      "end_line": 42,
+      "claim": "The sweeper clears usage and exhaustion and resets the start through the ledger's persistent Update operation.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:12:42.321168Z"
+    }
+  ],
+  "requests": 6,
+  "request_attempts": 6,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 17,
+  "observations": 9
+}

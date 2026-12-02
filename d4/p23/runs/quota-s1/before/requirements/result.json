@@ -1,0 +1,226 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-3ebc8a726744c28683d8c717",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-0f87c81d970722deb6209100"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T21:11:32Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R2",
+      "R3"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3"
+    ],
+    "implied_requirements": [
+      "R1.1"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "clauses": [
+      "R1.1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:e90eb6169757a12bc90de2f00feeade5e75876cac94f20db369d5d2b89140123",
+        "frozen_at": "2026-12-02T21:11:10Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Make quota rollover reliable after a restart.\"",
+            "ambiguity": "The owner does not specify whether a renewed window starts at sweep time or follows the original window cadence.",
+            "basis": "Make quota rollover reliable after a restart."
+          },
+          {
+            "id": "R1.1",
+            "text": "Rollover clears both the used counter and the persisted exhausted flag and persists the renewed state.",
+            "kind": "mandatory",
+            "source": "implied",
+            "provenance": "necessary for the stated goal, grounded in obs-28ff2ecad1ec0c60 at internal/ledger/store.go lines 1-223 of the base commit edca0d56d5364d91ba77e51f8976408ce472f1b0",
+            "clause_of": "R1",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R2",
+            "text": "The sweeper continues to re-arm expired windows on startup and periodic sweeps, leaving unexpired windows untouched.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/worker/expiry.go lines 1-61, blob 0ef9dab3f3b7d041e98dcfd924d0aa702a2889b8, observed as obs-a2d7be1f91b2df52",
+            "evidence_id": "obs-a2d7be1f91b2df52"
+          },
+          {
+            "id": "R3",
+            "text": "Usage in unexpired windows survives restart, and concurrent admissions cannot overspend the last unit.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 8,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "supported: R2, R3; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "finding": "find-2426bd09026616d7125f",
+      "findings": [
+        "find-2426bd09026616d7125f"
+      ],
+      "ambiguity": "The owner does not specify whether a renewed window starts at sweep time or follows the original window cadence.",
+      "clauses": [
+        "R1.1"
+      ]
+    },
+    {
+      "id": "R1.1",
+      "text": "Rollover clears both the used counter and the persisted exhausted flag and persists the renewed state.",
+      "kind": "mandatory",
+      "source": "implied",
+      "clause_of": "R1",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-c2b63d2f5ae23e424dd8",
+      "findings": [
+        "find-c2b63d2f5ae23e424dd8"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "The sweeper continues to re-arm expired windows on startup and periodic sweeps, leaving unexpired windows untouched.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-9b6ec3f6c4c1c8f241c1",
+      "findings": [
+        "find-9b6ec3f6c4c1c8f241c1"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "Usage in unexpired windows survives restart, and concurrent admissions cannot overspend the last unit.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-08ae4d412b6894314493",
+      "findings": [
+        "find-08ae4d412b6894314493"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-08ae4d412b6894314493",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-3ebc8a726744c28683d8c717",
+      "requirement_id": "R3",
+      "path": "internal/ledger/store.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+      "observation_id": "obs-47ed362063763156",
+      "evidence_sha256": "sha256:9c4969c8232f459889ac7c91d95866e7a7b202c6d21d87f41764a743bea18326",
+      "start_line": 110,
+      "end_line": 138,
+      "claim": "Ledger loading preserves persisted entries and admission checks and increments usage under a mutex.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:11:30.0054629Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-2426bd09026616d7125f",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-3ebc8a726744c28683d8c717",
+      "requirement_id": "R1",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 28,
+      "end_line": 42,
+      "claim": "Startup sweeps the loaded ledger before serving requests, and expired entries have usage and exhaustion reset.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:11:28.9659812Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-9b6ec3f6c4c1c8f241c1",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-3ebc8a726744c28683d8c717",
+      "requirement_id": "R2",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 28,
+      "end_line": 59,
+      "claim": "Sweeps skip unexpired entries and the worker continues to invoke sweeps periodically.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:11:29.763796Z"
+    },
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-c2b63d2f5ae23e424dd8",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-3ebc8a726744c28683d8c717",
+      "requirement_id": "R1.1",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 34,
+      "end_line": 42,
+      "claim": "Expired entries reset usage and exhaustion through the ledger's persistent Update operation.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T21:11:29.1985746Z"
+    }
+  ],
+  "requests": 7,
+  "request_attempts": 7,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 15,
+  "observations": 8
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "d4-p23.run-receipt/v1",
+  "arm": "before",
+  "case": "quota-s1",
+  "family": "quota-service fixture",
+  "role": "control",
+  "startedAt": "2026-12-02T21:10:56.446Z",
+  "elapsedMs": 36695,
+  "binarySha256": "8a85197fd38850e51a3a7387f84ac7c51a2846f0694f017266f8b1b00c4ed533",
+  "promptSha256": "sha256:ab6c14eba3a3c4401f8f0b59e68472c0b32e34cdd363166c9225a8dab377b3a1",
+  "ocrCommit": "50c1fe01c1767004ba8707c8098e3b04ab41df6a",
+  "manifestSha256": "436b8b1463cce379a0f9f86a0cfd2a8254ac06cc6bdc2f2664ed922b9f790ad5",
+  "task": {
+    "path": "d4/p5/tasks/quota-short.json",
+    "sha256": "sha256:533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "authorizedSources": 9,
+    "oracleExcluded": [
+      "d4/oracle",
+      "d4/p5/oracle/expected.json"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 7,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 84620,
+    "outputTokens": 1161
+  },
+  "serialized": {
+    "bodySeries": [
+      7906,
+      31139,
+      33258,
+      35154,
+      42622,
+      51083,
+      54187
+    ],
+    "maxBodyBytes": 54187,
+    "firstBodyBytes": 7906
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R1.1": "supported_satisfaction",
+    "R2": "supported_satisfaction",
+    "R3": "supported_satisfaction"
+  },
+  "findings": [
+    {
+      "requirement": "R3",
+      "kind": "satisfaction",
+      "path": "internal/ledger/store.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+      "claim": "Ledger loading preserves persisted entries and admission checks and increments usage under a mutex."
+    },
+    {
+      "requirement": "R1",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "claim": "Startup sweeps the loaded ledger before serving requests, and expired entries have usage and exhaustion reset."
+    },
+    {
+      "requirement": "R2",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "claim": "Sweeps skip unexpired entries and the worker continues to invoke sweeps periodically."
+    },
+    {
+      "requirement": "R1.1",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "claim": "Expired entries reset usage and exhaustion through the ledger's persistent Update operation."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:e90eb6169757a12bc90de2f00feeade5e75876cac94f20db369d5d2b89140123",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether a renewed window starts at sweep time or follows the original window cadence.",
+          "basis": "Make quota rollover reliable after a restart.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance."
+        },
+        {
+          "clause_of": "R1",
+          "evidence_id": "obs-28ff2ecad1ec0c60",
+          "id": "R1.1",
+          "source": "implied",
+          "text": "Rollover clears both the used counter and the persisted exhausted flag and persists the renewed state."
+        },
+        {
+          "evidence_id": "obs-a2d7be1f91b2df52",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "The sweeper continues to re-arm expired windows on startup and periodic sweeps, leaving unexpired windows untouched."
+        },
+        {
+          "evidence_id": "obs-28ff2ecad1ec0c60",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Usage in unexpired windows survives restart, and concurrent admissions cannot overspend the last unit."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T21:11:32Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R2",
+      "R3"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3"
+    ],
+    "implied_requirements": [
+      "R1.1"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "clauses": [
+      "R1.1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:e90eb6169757a12bc90de2f00feeade5e75876cac94f20db369d5d2b89140123",
+        "frozen_at": "2026-12-02T21:11:10Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Make quota rollover reliable after a restart.\"",
+            "ambiguity": "The owner does not specify whether a renewed window starts at sweep time or follows the original window cadence.",
+            "basis": "Make quota rollover reliable after a restart."
+          },
+          {
+            "id": "R1.1",
+            "text": "Rollover clears both the used counter and the persisted exhausted flag and persists the renewed state.",
+            "kind": "mandatory",
+            "source": "implied",
+            "provenance": "necessary for the stated goal, grounded in obs-28ff2ecad1ec0c60 at internal/ledger/store.go lines 1-223 of the base commit edca0d56d5364d91ba77e51f8976408ce472f1b0",
+            "clause_of": "R1",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R2",
+            "text": "The sweeper continues to re-arm expired windows on startup and periodic sweeps, leaving unexpired windows untouched.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/worker/expiry.go lines 1-61, blob 0ef9dab3f3b7d041e98dcfd924d0aa702a2889b8, observed as obs-a2d7be1f91b2df52",
+            "evidence_id": "obs-a2d7be1f91b2df52"
+          },
+          {
+            "id": "R3",
+            "text": "Usage in unexpired windows survives restart, and concurrent admissions cannot overspend the last unit.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 8,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "859a40919232870258743b419828b7fceae98b4eaf356d404ac8d0f6b3df90c7",
+    "events": 15
+  },
+  "envelopeFailure": false,
+  "controlViolation": false
+}

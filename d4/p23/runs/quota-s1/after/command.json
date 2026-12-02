@@ -1,0 +1,40 @@
+{
+  "binary": "D:/Project/_d4p1/p23/bin/after.exe",
+  "binarySha256": "ac6e1559edf5b2c8f33badb28d0bc913bba39af78cadb3944ca71546bcf1f755",
+  "arm": "after",
+  "case": "quota-s1",
+  "args": [
+    "requirements",
+    "--repo",
+    "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "--base",
+    "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "--head",
+    "805d737a37466d57adad66eab83f03fe595b8e60",
+    "--max-requests",
+    "12",
+    "--max-completion-tokens",
+    "8192",
+    "--out",
+    "D:\\Project\\worktrees\\research-d4-p21\\d4\\p23\\runs\\quota-s1\\after\\requirements",
+    "--record-tool-trace",
+    "D:\\Project\\worktrees\\research-d4-p21\\d4\\p23\\runs\\quota-s1\\after\\private-tool-trace.jsonl",
+    "--live",
+    "--llm-url",
+    "http://127.0.0.1:61636/v1",
+    "--candidate",
+    "<9 authorized paths>"
+  ],
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "promptSha256": "sha256:73d0e30c847fce23f4c79d54f5df89df35ca42cf4bc6fa9e46506f7f20487504"
+}

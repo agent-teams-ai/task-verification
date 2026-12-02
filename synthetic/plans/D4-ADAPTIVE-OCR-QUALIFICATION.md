@@ -1390,3 +1390,30 @@ experimental; any future investigation of this baseline false violation requires
 new, separately frozen study. Full report:
 `docs/experiments/d4-p22-availability-and-comparison.md`. PR #15 remains Ready for
 Review, open, unmerged and undeployed.
+
+## P23 — baseline false-violation investigation and requirement precision (2026-12-02)
+
+**Status `D4_P23_PARTIAL — ROOT_CAUSE_CONFIRMED; CORRECTION_UNPROVEN`.** P23
+independently settled P22b's disputed R6: the base citation and the observed
+mixed-history report mode were real, but the requirement was not. The good head
+intentionally introduced that global report-only safety behavior to satisfy the
+owner's unavailable-history task, and its excluded owner-authored test explicitly
+requires mixed qualified/unavailable witnesses to report-only mode, including after
+restore. R6 is thus an unsupported preserved-contract inference and an
+evidence-to-claim mismatch—not a citation failure, oracle insufficiency or a known
+hidden-model explanation.
+
+OCR `28f84f6…` adds one general six-line prompt instruction: reconcile a prospective
+base preserved contract with the owner task and an observed intentional head change;
+retain applicable unchanged behavior and uncertainty rather than inventing an
+absolute obligation. It has no product-specific term, second judge/runtime or new
+provider feature. Focused tests, race test and vet passed under pinned Go 1.26.11;
+full Makefile/license/English wrappers remain host/container-limited.
+
+P23's separately frozen study excludes P21's coverage treatment from both arms.
+Quota S1 BEFORE/AFTER controls completed without violations. Fresh P5 good BEFORE
+then reproduced the same false violation under renamed R4 wording (11 requests,
+no cap failure); the frozen stop rule prevented P5 AFTER and all omission runs.
+The P23 correction is therefore unproven. No adoption, transfer, merge or PR #15
+status change follows. Full report:
+`docs/experiments/d4-p23-requirement-precision.md`.

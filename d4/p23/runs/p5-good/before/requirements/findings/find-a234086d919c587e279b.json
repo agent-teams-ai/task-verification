@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-a234086d919c587e279b",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-41733dc38fd7ff713337920d",
+  "requirement_id": "R4",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+  "observation_id": "obs-b33eb86f6d0ce926",
+  "evidence_sha256": "sha256:17364ddcfd9e8a26da3b30bbdb0fbdc06e8ce91391b9d36ce10cbfd2998cddaa",
+  "start_line": 44,
+  "end_line": 56,
+  "claim": "A single selected target with unavailable history changes the mode for the entire verification plan to report, so other targets with qualified history and fully verified fixes no longer reach pending resolution even when resolve is configured. The projection applies this shared mode to every target, and restored plans have the same behavior.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:14:25.8519573Z"
+}

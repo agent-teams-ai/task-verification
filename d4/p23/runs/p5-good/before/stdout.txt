@@ -1,0 +1,14 @@
+run: P23-p5-good-before
+candidate: cand-212f1caba79f227c36d34ebd
+requests: 11/12
+findings: 1
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p23\runs\p5-good\before\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R4; unassessed: R2, R3; ambiguous: R1
+R1 ambiguous: Report verified findings when resolution history is unavailable.
+  open question: The owner does not specify the presentation or whether mixed-history targets must be treated individually.
+R2 unassessed: Keep unknown resolution history distinct from qualified no-prior history and retain known prior or pending resolution effects as blockers.
+R3 unassessed: Preserve current finding details and lifecycle state in the review projection, including carrying historical findings without treating unconfirmed closure as resolved.
+R4 confirmed_violation: In resolve mode, allow otherwise eligible verified fixes to proceed to pending thread resolution.
+  evidence find-a234086d919c587e279b (violation): src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts:44-56
+unresolved mandatory requirements: R1, R2, R3
