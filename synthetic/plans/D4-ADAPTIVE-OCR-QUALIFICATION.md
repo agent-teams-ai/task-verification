@@ -1509,3 +1509,18 @@ outstanding. The candidate is no longer strictly hidden from treatment developer
 Corpus remains seven qualified cases; no independent-project transfer is claimed.
 Report `docs/experiments/d4-p28-intervention-gate-and-corpus-screen.md`. PR #15
 remains Ready for Review, open, unmerged and undeployed.
+
+## P29 — DeepTutor corpus qualification gate (2026-12-02)
+
+**Status `D4_P29_PARTIAL — CORRECT_INCOMPLETE_PAIR_UNPROVEN`.** Issue #2538 is
+an independently authored pre-fix feature proposal with no recorded GitHub body
+edits; its referenced `60fb3bdf…` is an ancestor, not the parent, of fix
+`3166cda2…` (parent `ce4434e7…`). A model-free synthetic parser probe observed
+comment-only heartbeats leave the parent waiting and cause the fix to pause; this
+does not validate complete recovery, safety, or a full correct/incomplete pair.
+The issue author explicitly distinguished the default Python path from the
+experimental TypeScript keepalive reproduction. Full accepted authority, executable
+oracle receipts, source scope and oracle exclusion are not established. No new case,
+OCR change, treatment, inference or transfer claim; corpus remains seven qualified.
+Report `docs/experiments/d4-p29-deeptutor-qualification.md`. PR #15 stays open,
+Ready for Review, unmerged and undeployed.
