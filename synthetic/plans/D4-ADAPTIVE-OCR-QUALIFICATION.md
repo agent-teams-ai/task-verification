@@ -1494,3 +1494,18 @@ non-Review-Router orchestrator candidate lacks pinned task/revisions, an exclude
 independent output oracle, scope and reproduction receipts, so it is not counted.
 Report: `docs/experiments/d4-p27-contract-authority-and-corpus-qualification.md`.
 PR #15 remains open, unmerged and undeployed.
+
+## P28 — admission intervention gate and bounded corpus screen (2026-12-02)
+
+**Status `D4_P28_PARTIAL — INTERVENTION_NOT_JUSTIFIED`.** P21 already asks for
+post-read evidence-grounded output-contract reassessment and a cited revision;
+P23 separately asks for reconciliation of intentionally replaced base behavior.
+No materially distinct evidence-supported intervention was selected, so no P28
+treatment, matched design or model call was made. Three existing project histories
+were screened under `d4/p28/CANDIDATE-SCREEN.md`. DeepTutor issue #2538 and its
+linked local fix supply an authentic task and test lead, not a qualified case:
+pinned comparison, independent oracle executions, exclusions and scope remain
+outstanding. The candidate is no longer strictly hidden from treatment developers.
+Corpus remains seven qualified cases; no independent-project transfer is claimed.
+Report `docs/experiments/d4-p28-intervention-gate-and-corpus-screen.md`. PR #15
+remains Ready for Review, open, unmerged and undeployed.
