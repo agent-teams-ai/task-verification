@@ -1457,3 +1457,20 @@ claim is established. Corpus remains seven qualified cases, with no independent
 non-Review-Router real-project family. Keep P21 experimental, do not combine
 with P23 by default, and keep PR #15 open and unmerged. Report:
 `docs/experiments/d4-p25-intent-coverage-evaluation.md`.
+
+## P26 — evidence-triggered reassessment decision (2026-12-02)
+
+**Status `D4_P26_PARTIAL — CORRECTION_NOT_JUSTIFIED`.** Verified P20/P25 trace
+hashes show P25 owner-only read the target head producer and its fallback/invalid
+return at lines 59–82 in complete observation `obs-fee596e586933ffd`, declared a
+generic artifact obligation, then used intent revision for an unrelated resolve-mode
+obligation. P20 supplied diagnostic assessed that same branch against an explicitly
+supplied value-level obligation and admitted a violation. This supports a semantic
+coverage gap, not knowledge of hidden reasoning. P21's existing reassessment prompt
+failed in one developmental run; source navigation alone and later final
+reconciliation are plausible but not causally distinguished. No P26 treatment,
+source edit or model call was made. Corpus remains seven qualified cases and no
+independently oracled non-Review-Router real-project family is qualified. Next:
+prepare a discriminating model-free diagnostic and independent oracle before a new
+frozen treatment study. Report `docs/experiments/d4-p26-trace-and-intervention-decision.md`.
+PR #15 stays Ready for Review, open, unmerged and undeployed.
