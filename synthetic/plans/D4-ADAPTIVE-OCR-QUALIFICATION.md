@@ -735,3 +735,15 @@ compatible with this plan is the check-evidence block and its validator rules as
 an input to the existing adaptive task's context bundle — not a second
 assessor, a second agent loop, or a parallel source index. That preserves the
 one maintainable, upstream-isolated OCR extension this plan selects.
+
+**D12-B2 implementation (2026-12-02, separate branch).** The representation is
+now implemented behind the experimental command on `exp/d12-b2-evidence-assisted`
+(OCR `452c0a1`, tests and note `8781655`), cut from `f504f018`. It reuses
+`llmloop`, the source providers, the inventory gate, intent provenance, finding
+storage and the verdict representation; no second engine was added. Twelve
+deterministic cases and a versioned native-equivalence regression pass, and the
+400-line owned-file guard holds. Live qualification is still absent: Sub2API
+returns `403 INSUFFICIENT_BALANCE` before model selection, so no model ran. This
+does **not** alter the `AWAITING_ILIYA_DECISION` status above, does not modify
+PR #15, and is not an adoption. See
+`synthetic/runs/d12-direction-b/REPORT-d12-b2-native.md`.

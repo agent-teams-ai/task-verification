@@ -179,3 +179,40 @@ upstream-isolated OCR extension rather than adding a second pipeline.
 
 - 2026-12-02: frozen case, bundles, check evidence, oracle, validator, tests,
   budget and live gate; live blocked by missing credential; no outcome claimed.
+- 2026-12-02: Sub2API supplement recorded; authenticated probe blocked at
+  `403 INSUFFICIENT_BALANCE`; status `MODEL_OR_QUOTA_UNAVAILABLE`.
+- 2026-12-02: D12-B2 native implementation published on a separate OCR branch;
+  status `D12_B2_PARTIAL — IMPLEMENTED; LIVE_ACCESS_BLOCKED`.
+
+## 13. Native implementation (D12-B2)
+
+**Status: `D12_B2_PARTIAL — IMPLEMENTED; LIVE_ACCESS_BLOCKED`.**
+
+The useful part of this pilot — the check-evidence representation and its
+sufficiency rules — is now implemented inside the existing adaptive Requirements
+investigator, not beside it.
+
+| | |
+| --- | --- |
+| OCR branch | `exp/d12-b2-evidence-assisted` |
+| OCR base | `exp/d4-requirements-investigator` @ `f504f018ab842dc919ae3091650d4a924dc6f84c` |
+| Implementation | `452c0a1` |
+| Tests and research note | `8781655` |
+| PR #15 / `main` | unchanged / untouched |
+| Live requests | 0 |
+
+Implemented: revision- and candidate-bound `CheckEvidence`; five execution
+statuses; per-requirement coverage (`exercises` / `partial` / `none` /
+`unknown`); admission that refuses contradictory counts, stale revisions and
+foreign candidates; a check-cited finding kind; satisfaction only from a passed
+exercised check and violation only from a failed exercised check; contradictory
+check claims settling as `insufficient_evidence`; and a bounded mode that reuses
+the same loop with a submission-only tool set and a mechanically assembled diff
+(one request when the model submits in the first round).
+
+Not claimed: any live verdict, accuracy, cost saving or OCR comparison. Sub2API
+still refuses authenticated requests with `403 INSUFFICIENT_BALANCE`.
+
+Full report: `synthetic/runs/d12-direction-b/REPORT-d12-b2-native.md`.
+Recommendation: keep it research-only pending live evaluation and Iliya's
+architecture confirmation.

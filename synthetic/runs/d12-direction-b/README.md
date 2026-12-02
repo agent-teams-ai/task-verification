@@ -26,6 +26,7 @@ handoff is `HANDOFF-direction-b.md`.
 | `HANDOFF-sub2api.md` | Discord-ready quota-blocker handoff |
 | `sub2api/probe.json` | Authenticated `/v1/models` 403 quota receipt |
 | `sub2api/provider-amendment.json` | Provider/model mapping and configuration gap |
+| `REPORT-d12-b2-native.md` | D12-B2 native implementation, reuse map, verification and status |
 
 ## Run
 
@@ -59,7 +60,7 @@ arms against the USD 0.15 ceiling; they are not Sub2API prices.
 
 ## Current status
 
-`DIRECTION_B_PARTIAL — MODEL_OR_QUOTA_UNAVAILABLE`
+`D12_B2_PARTIAL — IMPLEMENTED; LIVE_ACCESS_BLOCKED`
 
 The offline protocol passes 14/14 tests and is byte-reproducible. The subsequent
 local Sub2API attempt found a valid credential but the gateway returned
@@ -67,3 +68,9 @@ local Sub2API attempt found a valid credential but the gateway returned
 There is no live verdict, accuracy, latency or cost result. The hidden evaluator
 was not read, and the D4 architecture decision is unchanged. See
 `REPORT-direction-b-sub2api.md` and `sub2api/provider-amendment.json`.
+
+The evidence representation is now implemented in the native investigator on the
+separate OCR branch `exp/d12-b2-evidence-assisted` (`452c0a1`, tests `8781655`).
+Twelve deterministic cases and the versioned native-equivalence regression pass;
+no model ran, PR #15 is untouched, and the D4 status is still
+`AWAITING_ILIYA_DECISION`. See `REPORT-d12-b2-native.md`.
