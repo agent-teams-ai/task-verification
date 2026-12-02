@@ -225,8 +225,8 @@ probes. No retries were made; no prompt was tuned between runs.
   deterministic tests, not by a fifth live run.
 - The gateway exposes no USD cost; only token counts are authoritative.
 - One model, one small candidate set, one run per arm. No generalization.
-- The clean-checkout `tools/managed/qualification` test builds a managed binary
-  and was run separately; its result is recorded with this stage.
+- The clean-checkout `tools/managed/qualification` test builds a managed binary;
+  it was run separately on the committed tree and passed.
 - No merge, deployment, production integration or adoption claim.
 
 ## 11. Recommendation for Iliya
