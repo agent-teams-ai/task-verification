@@ -1068,3 +1068,28 @@ Full report: `docs/experiments/d4-p16-p5-transfer-and-real-project-status.md`.
 Keep PR #15 Ready for Review, not merge-ready, pending Iliya's decision on whether
 this unresolved P5 result blocks experimental merge and whether a separately frozen
 general correction study is warranted.
+
+## P17 — root-cause isolation and correction gate (2026-12-02)
+
+**Status `D4_P17_PARTIAL — ROOT_CAUSE_ISOLATED; CORRECTION_UNPROVEN`.** PR #15
+remains Ready for Review, open, unmerged and undeployed at `f504f018…`.
+
+P17 rechecked P16's immutable owner-only transfer result and P5 integrity (7/7). The
+completed Sub2API run used 10/24 requests, so budget was not the cause. Its only
+frozen intent omitted any mandatory output fact/value/shape obligation; no revision
+was submitted. The final unrelated R5 violation cannot detect the P5 malformed-value
+oracle defect. This isolates the demonstrated failure to autonomous intent coverage,
+not status settlement or evidence admission.
+
+The record cannot prove whether the exact source branch was never rendered or was
+rendered but not understood: P16 retained final artifacts, proxy ledger and coverage
+counts (six truncations), but not raw tool responses/observation logs. Therefore no
+new prompt/code correction is evidence-justified; changing it now would tune to the
+known Review Router case. P10 remains frozen/unexecuted and has incompatible
+OpenRouter/GLM conditions.
+
+P17 records a required separate Sub2API BEFORE/AFTER design, including raw
+observation retention and a genuine additional independently oracled real-project
+family before any general correction can be accepted. Corpus remains seven qualified
+distinct cases. Full report:
+`docs/experiments/d4-p17-root-cause-and-correction-decision.md`.
