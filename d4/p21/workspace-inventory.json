@@ -1,0 +1,243 @@
+{
+  "schema": "d4-p21.workspace-inventory/v1",
+  "captured_at": "2026-12-02T20:05:00Z",
+  "repositories": [
+    {
+      "path": "D:/Project/open-code-review",
+      "role": "canonical implementation checkout",
+      "type": "normal clone",
+      "git_common_dir": "D:/Project/open-code-review/.git",
+      "remote": "https://github.com/agent-teams-ai/open-code-review.git",
+      "branch": "exp/d12-b2-evidence-assisted",
+      "head": "cdc8ca923f1bb54c00de25c45b951daf8a5b880f",
+      "upstream": "origin/exp/d12-b2-evidence-assisted",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "untracked": [".serena/"],
+      "stashes": 0,
+      "submodules": "none",
+      "classification": "CANONICAL"
+    },
+    {
+      "path": "D:/Project/open-code-review-d4",
+      "role": "PR #15 exact head",
+      "type": "linked worktree",
+      "git_common_dir": "D:/Project/open-code-review/.git",
+      "remote": "same as canonical",
+      "branch": "exp/d4-requirements-investigator",
+      "head": "f504f018ab842dc919ae3091650d4a924dc6f84c",
+      "upstream": "origin/exp/d4-requirements-investigator",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "untracked": [".serena/"],
+      "stashes": 0,
+      "classification": "NECESSARY WORKTREE"
+    },
+    {
+      "path": "D:/Project/open-code-review-d4-p19",
+      "role": "P19 recorder branch",
+      "type": "linked worktree",
+      "git_common_dir": "D:/Project/open-code-review/.git",
+      "remote": "same as canonical",
+      "branch": "exp/d4-p19-recorder",
+      "head": "50c1fe01c1767004ba8707c8098e3b04ab41df6a",
+      "upstream": "origin/exp/d4-p19-recorder",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "untracked": [],
+      "stashes": 0,
+      "classification": "NECESSARY WORKTREE"
+    },
+    {
+      "path": "D:/Project/worktrees/ocr-d4-p21",
+      "role": "P21 prompt treatment",
+      "type": "linked worktree",
+      "git_common_dir": "D:/Project/open-code-review/.git",
+      "remote": "same as canonical",
+      "branch": "exp/d4-p21-intent-coverage",
+      "head": "f0dfe50459a417365f2f62afba2e7c9252e1b72b",
+      "upstream": "none at audit time",
+      "ahead_behind": "unpublished branch",
+      "dirty": false,
+      "untracked": [],
+      "stashes": 0,
+      "classification": "NECESSARY WORKTREE"
+    },
+    {
+      "path": "C:/Users/Adak/.local/share/opencode/worktree/2cc14d/d4-p19-recorder",
+      "role": "opencode session worktree",
+      "type": "linked worktree, detached",
+      "git_common_dir": "D:/Project/open-code-review/.git",
+      "remote": "same as canonical",
+      "branch": null,
+      "head": "cdc8ca923f1bb54c00de25c45b951daf8a5b880f",
+      "ahead_behind": "detached",
+      "dirty": false,
+      "untracked": [],
+      "stashes": 0,
+      "classification": "EPHEMERAL WORKTREE - DO NOT DELETE WITHOUT SESSION CHECK"
+    },
+    {
+      "path": "D:/Project/agent-teams-ai-task-verification-m2",
+      "role": "canonical research checkout",
+      "type": "normal clone",
+      "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
+      "remote": "https://github.com/agent-teams-ai/task-verification.git",
+      "branch": "feat/m2-a-foundation-fixture-oracle",
+      "head": "996cdcb002f898a5b73ce8f9ce7931e6299b14e4",
+      "upstream": "none configured; origin/feat/m2-a-foundation-fixture-oracle is the same SHA",
+      "ahead_behind": "0 relative to origin ref",
+      "dirty": false,
+      "untracked": [".serena/"],
+      "stashes": 0,
+      "submodules": "none",
+      "classification": "CANONICAL"
+    },
+    {
+      "path": "D:/Project/agent-teams-ai-task-verification-m2-synthetic",
+      "role": "synthetic/D12 research worktree",
+      "type": "linked worktree",
+      "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
+      "remote": "same as canonical",
+      "branch": "exp/synthetic-live-pilot-01",
+      "head": "ff9aa09e5370b96500448eeba5163cfaf628016c",
+      "upstream": "origin/exp/synthetic-live-pilot-01",
+      "ahead_behind": "0/0",
+      "dirty": true,
+      "dirty_paths": ["synthetic/runs/d12-direction-b/native/control/ledger.jsonl"],
+      "untracked": [".serena/", "synthetic/next-family/runs/D3-MAINTAINER-DECISION-PACKAGE.md"],
+      "stashes": 0,
+      "classification": "NECESSARY WORKTREE WITH UNRELATED LOCAL STATE"
+    },
+    {
+      "path": "D:/Project/_d4p1/tv",
+      "role": "D4 P20 research worktree",
+      "type": "linked worktree",
+      "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
+      "remote": "same as canonical",
+      "branch": "exp/d4-requirements-investigator",
+      "head": "1f35cac4315609ebee20d0bd29dcb875c5b22790",
+      "upstream": "origin/exp/d4-requirements-investigator",
+      "ahead_behind": "0/0",
+      "dirty": false,
+      "untracked": ["docs/experiments/d4-p21-requirements-research.md", "docs/experiments/d4-p21-workspace-audit.md"],
+      "untracked_note": "stale P21 design drafts; preserved, not published from this worktree",
+      "stashes": 0,
+      "classification": "NECESSARY WORKTREE; UNTRACKED DRAFTS REQUIRE OPERATOR DECISION"
+    },
+    {
+      "path": "D:/Project/worktrees/research-d4-p21",
+      "role": "P21 research and audit",
+      "type": "linked worktree",
+      "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
+      "remote": "same as canonical",
+      "branch": "exp/d4-p21-intent-coverage",
+      "head": "74df2d91a82b3eafe0323350a814fe19181ebb45",
+      "upstream": "none at audit time",
+      "ahead_behind": "unpublished branch",
+      "dirty": true,
+      "untracked": ["d4/p21/blocked/", "docs/experiments/d4-p21-requirements-research.md", "docs/experiments/d4-p21-workspace-audit.md"],
+      "stashes": 0,
+      "classification": "NECESSARY WORKTREE"
+    },
+    {
+      "path": "C:/Users/Adak/.local/share/opencode/worktree/f2fcf5/d4-p18-diagnostics",
+      "role": "opencode session worktree",
+      "type": "linked worktree, detached",
+      "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
+      "remote": "same as canonical",
+      "branch": null,
+      "head": "996cdcb002f898a5b73ce8f9ce7931e6299b14e4",
+      "ahead_behind": "detached",
+      "dirty": false,
+      "untracked": [".serena/"],
+      "stashes": 0,
+      "classification": "EPHEMERAL WORKTREE - DO NOT DELETE WITHOUT SESSION CHECK"
+    },
+    {
+      "path": "D:/Project/_d4p1",
+      "role": "research artifact workspace",
+      "type": "not a Git repository",
+      "classification": "UNVERIFIED / PRESERVE",
+      "contains": ["P5 real-project case clone", "S1/S2/S3/S7 fixtures", "P20/P21 binaries", "P21 test clone", "bundles and run artifacts"],
+      "note": "Do not delete. It contains independent oracle material and candidate repositories."
+    },
+    {
+      "path": "D:/Project/_d4p1/p5-real/repo",
+      "role": "P5/P7 case candidate repository",
+      "type": "normal clone",
+      "remote": "D:/Project/review-router",
+      "branch": "p7-heldback",
+      "head": "06941586b74f097ac3bac38190f7c21ff4d741dd",
+      "classification": "CASE REPOSITORY - PRESERVE; not a canonical product checkout"
+    },
+    {
+      "path": "D:/Project/agent-teams-ai-task-verification-m2-synthetic;C",
+      "role": "empty directory",
+      "type": "not a Git repository",
+      "classification": "SAFE-TO-RETIRE CANDIDATE, SUBJECT TO OPERATOR APPROVAL",
+      "verified_contents": 0,
+      "risk": "low; no files"
+    }
+  ],
+  "worktree_graph": {
+    "open-code-review": {
+      "canonical": "D:/Project/open-code-review",
+      "worktrees": [
+        "D:/Project/open-code-review-d4",
+        "D:/Project/open-code-review-d4-p19",
+        "D:/Project/worktrees/ocr-d4-p21",
+        "C:/Users/Adak/.local/share/opencode/worktree/2cc14d/d4-p19-recorder"
+      ]
+    },
+    "task-verification": {
+      "canonical": "D:/Project/agent-teams-ai-task-verification-m2",
+      "worktrees": [
+        "D:/Project/agent-teams-ai-task-verification-m2-synthetic",
+        "D:/Project/_d4p1/tv",
+        "D:/Project/worktrees/research-d4-p21",
+        "C:/Users/Adak/.local/share/opencode/worktree/f2fcf5/d4-p18-diagnostics"
+      ]
+    }
+  },
+  "stashes": 0,
+  "submodules": 0,
+  "duplicate_full_clones_of_canonical_repos": 0,
+  "unpushed_commits": {
+    "canonical_branches": 0,
+    "new_p21_branches_at_audit": 2,
+    "note": "P21 OCR and research branches are intentionally unpublished during the audit; both are pushed after the report."
+  },
+  "safe_to_retire_candidates": [
+    {
+      "path": "D:/Project/agent-teams-ai-task-verification-m2-synthetic;C",
+      "reason": "empty directory, not a Git repository",
+      "approval_required": true
+    },
+    {
+      "path": "D:/Project/_d4p1",
+      "reason": "artifact workspace; only after P5 repo, fixtures, binaries and oracle material are archived",
+      "approval_required": true
+    }
+  ],
+  "do_not_delete": [
+    "D:/Project/open-code-review",
+    "D:/Project/open-code-review-d4",
+    "D:/Project/open-code-review-d4-p19",
+    "D:/Project/worktrees/ocr-d4-p21",
+    "D:/Project/agent-teams-ai-task-verification-m2",
+    "D:/Project/agent-teams-ai-task-verification-m2-synthetic",
+    "D:/Project/_d4p1/tv",
+    "D:/Project/worktrees/research-d4-p21",
+    "D:/Project/_d4p1/p5-real/repo",
+    "D:/Project/_d4p1/eval-r3",
+    "D:/Project/_d4p1/p21/bin",
+    "C:/Users/Adak/.local/share/opencode/worktree/2cc14d/d4-p19-recorder",
+    "C:/Users/Adak/.local/share/opencode/worktree/f2fcf5/d4-p18-diagnostics"
+  ],
+  "out_of_scope": [
+    "D:/Project/agent-teams-ai - separate orchestration project, not OCR implementation or D4 research",
+    "D:/Project/sub2api-standalone - inference gateway source, not a product checkout",
+    "D:/Project/DeepTutor-* - unrelated project family"
+  ]
+}

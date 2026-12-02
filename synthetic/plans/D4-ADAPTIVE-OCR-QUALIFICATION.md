@@ -1315,3 +1315,47 @@ If evidence insufficient → keep experimental. If correction helps P5 but harms
 9. **Update living plan** with actual results and adoption decision
 
 **No merge, no deployment, no PR #15 modification** in this phase.
+
+## P21 — execution result (2026-12-02)
+
+**Status `D4_P21_PARTIAL — CORRECTION_UNPROVEN`.** P20 evidence was verified and
+published at research `1f35cac`; both P20 freeze files pass `sha256sum -c`. The
+receipt and result hashes are distinct; the equal value is the receipt's
+`resultSha256` field. The earlier `P20-F1` claim (empty derived intent in the
+failed owner result) is **retracted**: the raw result contains mandatory R1–R4
+and intent versions v1 `9b22e054…` and v2 `e6d65846…`. The retraction is recorded
+in `d4/p20/EVIDENCE-VERIFICATION-CORRECTION.json`; the original P20 record is
+unchanged.
+
+One general treatment was implemented at OCR `f0dfe50` on
+`exp/d4-p21-intent-coverage`: a seven-line prompt clause requiring an
+evidence-grounded contract-coverage reassessment through the existing
+`declare_intent` revision. BEFORE is recorder base `50c1fe0`; AFTER is
+`f0dfe50`. Both Windows binaries and the amended bounded proxy are frozen in
+`d4/p21/manifest.json` and `d4/p21/FREEZE.sha256`.
+
+The matched six-case study (quota S1/S2, P5 good/omit, held-back span
+good/omit) was frozen with controls first, 10 admitted requests, the same
+262,144-byte body cap, no retries, and no alternate provider. The first
+`quota-s1` BEFORE request reached Sub2API and returned HTTP 503 before account
+selection: `no available OpenAI accounts supporting model: gpt-6.1-terra
+(pool=0)`. A minimal direct probe also returned 503. The proxy withheld the
+response and halted; native status was `partial`/`intent_not_declared`, not a
+semantic verdict. The proxy charged its 262,720-input/8,192-output reservation;
+no model usage was reported. There was no retry, no alternate model, no
+OpenRouter fallback and no gateway account/balance/database change.
+
+The remaining runs were not executed. The treatment commit passed the full
+clean-clone `go test ./... -count=1` suite (exit 0, no `FAIL`); this is
+model-free engineering qualification, not a semantic result. No P21 mandatory
+recall, precision, detection, false-satisfaction, transfer or latency claim is
+available. The
+treatment remains experimental and is not merge-ready. P21 also completed the
+context diagnosis (181,345 retained tool-response bytes, 11 truncations, body
+growing to 273,167 B at refused request 12) and the workspace audit
+(`docs/experiments/d4-p21-workspace-audit.md`). No new real-project independent
+family exists; the corpus remains seven qualified cases.
+
+Full reports: `docs/experiments/d4-p21-requirements-research.md` and
+`docs/experiments/d4-p21-workspace-audit.md`. PR #15 remains Ready for Review,
+open, unmerged and undeployed at `f504f018…`.

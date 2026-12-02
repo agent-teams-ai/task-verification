@@ -1,0 +1,60 @@
+{
+  "schema": "d4-p21.provider-blocker/v1",
+  "recorded_at": "2026-12-02T19:52:00Z",
+  "status": "PROVIDER_UNAVAILABLE",
+  "attempt": {
+    "case": "quota-s1",
+    "arm": "before",
+    "directory": "d4/p21/blocked/provider-unavailable-quota-s1-before",
+    "requests_attempted": 1,
+    "requests_forwarded_to_gateway": 1,
+    "successful_model_responses": 0,
+    "observed_model": null,
+    "proxy_halt": "proxy_observed_model_missing",
+    "native_status": "partial",
+    "native_stop_cause": "intent_not_declared",
+    "semantic_verdict": null
+  },
+  "gateway": {
+    "endpoint": "http://127.0.0.1:8080/v1",
+    "model": "gpt-6.1-terra",
+    "http_status": 503,
+    "error": "no available OpenAI accounts supporting model: gpt-6.1-terra (pool=0)",
+    "account_selection": "failed before any model invocation",
+    "direct_models_probe": {
+      "http_status": 200,
+      "model_count": 25,
+      "model_present": true,
+      "interpretation": "listing a model does not prove an upstream account can serve it"
+    },
+    "direct_responses_probe": {
+      "http_status": 503,
+      "error": "Service temporarily unavailable"
+    },
+    "container": "sub2api",
+    "container_status": "healthy"
+  },
+  "quota": {
+    "proxy_charged_input_tokens": 262720,
+    "proxy_charged_output_tokens": 8192,
+    "basis": "reserved per-request ceiling, not measured provider usage; usagePresent=false",
+    "authoritative_usd": null,
+    "gateway_accounts_modified": false,
+    "balance_modified": false,
+    "database_modified": false,
+    "provider_routing_modified": false
+  },
+  "boundary": {
+    "openrouter_fallback": false,
+    "alternate_model_used": false,
+    "retry_after_blocker": false,
+    "formal_result_claimed": false,
+    "case_scored": false
+  },
+  "frozen_identity": {
+    "manifest_sha256": "3d56653e5b864c43f43219371d21bf1d52fb9d478ead8f7e2e7b350e1a58a641",
+    "before_binary_sha256": "8a85197fd38850e51a3a7387f84ac7c51a2846f0694f017266f8b1b00c4ed533",
+    "proxy_sha256": "8cb15e377ca7ba76774ad4388be4228632c82b01031f705f8a84d8cbe6fb8698"
+  },
+  "conclusion": "No P21 semantic result exists. The treatment remains unproven. Do not score the 503, the partial native stop or the absence of a finding as detection, false satisfaction or abstention."
+}

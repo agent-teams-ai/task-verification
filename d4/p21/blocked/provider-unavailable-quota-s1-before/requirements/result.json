@@ -1,0 +1,40 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-a813c78c6edab60c15b705c4",
+  "status": "partial",
+  "stop_cause": "intent_not_declared",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-0f87c81d970722deb6209100"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T19:43:16Z",
+    "mandatory": null
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 0,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "no requirement reached a verdict",
+  "requirements": [],
+  "findings": [],
+  "requests": 1,
+  "request_attempts": 1,
+  "max_requests": 10,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 0,
+  "observations": 0,
+  "errors": [
+    "LLM completion error: POST \"http://127.0.0.1:60667/v1/responses\": 402 Payment Required {\"message\":\"proxy_halted\",\"type\":\"proxy_budget\",\"code\":\"proxy_halted\"}"
+  ]
+}

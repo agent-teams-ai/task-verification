@@ -1,0 +1,51 @@
+{
+  "schema": "d4-p20.evidence-verification-correction/v1",
+  "verified_at": "2026-12-02T20:45:00Z",
+  "corrects": {
+    "path": "d4/p20/EVIDENCE-VERIFICATION.json",
+    "sha256": "394f35a0821771e8fdad26852ee7273f1a9618bc2b10a4fecbf64d5e3c9b83cd",
+    "published_at": "1f35cac4315609ebee20d0bd29dcb875c5b22790",
+    "original_retained": true
+  },
+  "retracted_finding": {
+    "id": "P20-F1",
+    "original_statement": "The owner-only result.json has an empty intent record (sha256 null, requirements []) even though the private trace contains two accepted declare_intent revisions.",
+    "status": "false",
+    "reason": "The raw owner-only result is not empty. It contains the full derived intent and both revisions. The original inspection misread the derived-intent structure."
+  },
+  "checked_raw_result": {
+    "path": "d4/p20/runs/P20-P5-owner-only/requirements/result.json",
+    "sha256": "968affd57cfed95923e9ba755303012bdd550c85535478bbc1b1f84e643fc7c9",
+    "size_bytes": 7739,
+    "status": "failed",
+    "stop_cause": "execution_failed",
+    "mandatory": ["R1", "R2", "R3", "R4"],
+    "preserved_contracts": ["R2", "R3", "R4"],
+    "ambiguous_requirements": ["R1"],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:9b22e054a70609e35fabe08c9c18fa3367f8c389f792072f20d397acea310f9a",
+        "requirements": 3
+      },
+      {
+        "version": 2,
+        "digest": "sha256:e6d65846ea108ce868922ec522a9da9d4e7c700409a6669b59cde58522dc1aeb",
+        "revises": "sha256:9b22e054a70609e35fabe08c9c18fa3367f8c389f792072f20d397acea310f9a",
+        "requirements": 4,
+        "added": "R4"
+      }
+    ],
+    "requirements_list_length": 4
+  },
+  "verified_behavior": {
+    "request_12": "refused at 273167 input bytes against the 262144-byte cap",
+    "forwarded_requests": 11,
+    "final_verdict": "none; decision is unassessed/ambiguous after execution_failed",
+    "intent_revision_used": true,
+    "target_output_contract_declared": false
+  },
+  "effect_on_p21": "No result-serialization blocker exists. The failed result retains the interpretation it froze; P21 may cite the result directly and does not need the private trace to establish v1/v2 intent. The correction does not change any P21 semantic score, because P21 never executed a model run.",
+  "do_not_rewrite": "The original P20 report, manifests, receipts, results and traces remain unchanged. This file is an appended correction on the P21 research branch."
+}

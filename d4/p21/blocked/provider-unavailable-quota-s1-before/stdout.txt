@@ -1,0 +1,8 @@
+run: P21-quota-s1-before
+candidate: cand-0f87c81d970722deb6209100
+requests: 1/10
+findings: 0
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p21\runs\quota-s1\before\requirements
+REQUIREMENTS_STATUS: partial
+decision: no requirement reached a verdict
+investigation: partial (intent_not_declared)
