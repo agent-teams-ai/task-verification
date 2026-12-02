@@ -1,6 +1,6 @@
 {
   "schema": "d4-p21.workspace-inventory/v1",
-  "captured_at": "2026-12-02T20:17:52Z",
+  "captured_at": "2026-12-02T20:20:00Z",
   "repositories": [
     {
       "path": "D:/Project/open-code-review",
@@ -146,16 +146,14 @@
       "git_common_dir": "D:/Project/agent-teams-ai-task-verification-m2/.git",
       "remote": "same as canonical",
       "branch": "exp/d4-p21-intent-coverage",
-      "head": "c92cdf5812306a3bd749b44ddb7ad40e382659a0",
+      "head": "fe08c12ad6fda9d9a7da9c65cd2db524e9fd6dca",
       "upstream": "origin/exp/d4-p21-intent-coverage",
       "ahead_behind": "0/0",
       "dirty": false,
       "untracked": [],
       "stashes": 0,
       "classification": "NECESSARY WORKTREE",
-      "head_at_audit": "74df2d91a82b3eafe0323350a814fe19181ebb45",
-      "head_after_report": "c92cdf5812306a3bd749b44ddb7ad40e382659a0",
-      "note": "Audit snapshot was taken before the report commit; report edits do not change workspace structure."
+      "note": "Published before this snapshot; later report-only commits do not change workspace layout."
     },
     {
       "path": "C:/Users/Adak/.local/share/opencode/worktree/f2fcf5/d4-p18-diagnostics",
@@ -307,8 +305,8 @@
   "unpushed_commits": {
     "canonical_branches": 0,
     "new_p21_branches": 0,
-    "at_audit": 2,
-    "note": "P21 branches were unpublished during the audit and are now pushed; the temporary clone tracks the OCR P21 branch."
+    "at_audit": 0,
+    "note": "Both P21 branches were published before this snapshot; later report-only commits do not change the workspace layout."
   },
   "safe_to_retire_candidates": [
     {
@@ -347,5 +345,6 @@
     "D:/Project/sub2api-standalone - inference gateway source, not a product checkout",
     "D:/Project/DeepTutor-* - unrelated project family"
   ],
-  "duplicate_note": "One temporary clean clone exists at _d4p1/p21/test-clone; it is not a second canonical checkout."
+  "duplicate_note": "One temporary clean clone exists at _d4p1/p21/test-clone; it is not a second canonical checkout.",
+  "snapshot_note": "Snapshot at published research commit fe08c12; later report-only commits do not change the recorded workspace layout."
 }

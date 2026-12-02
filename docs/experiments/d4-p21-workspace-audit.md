@@ -2,13 +2,17 @@
 
 **Status: `D4_P21_WORKSPACE_AUDIT_COMPLETE — NO DESTRUCTIVE ACTION`**
 
-This audit was performed on the live filesystem at 2026-12-02T20:17Z, not
-inferred from folder names. It lists the OCR/research checkouts, the case source
-and the quota fixture repositories this work depends on. No folder, branch,
-stash, worktree registration, ignored file, remote or commit was deleted, moved,
-pruned, reset, rewritten or force-pushed. The structural additions were two
-intentional P21 worktrees under `D:\Project\worktrees\` and one temporary clean
-qualification clone at `D:\Project\_d4p1\p21\test-clone`.
+This audit was performed on the live filesystem at 2026-12-02T20:20Z, a snapshot
+at published research commit `fe08c12`, not inferred from folder names. It lists
+the OCR/research checkouts, the case source and the quota fixture repositories
+this work depends on. No repository checkout, worktree registration, branch,
+stash, ignored file, remote or commit was deleted, moved, pruned, reset,
+rewritten or force-pushed. The one relocation was the blocked P21 run output
+from its frozen command path into `d4/p21/blocked/`, documented in that
+directory's `RELOCATION.md`; it was not a repository checkout move. The
+structural additions were two intentional P21 worktrees under
+`D:\Project\worktrees\` and one temporary clean qualification clone at
+`D:\Project\_d4p1\p21\test-clone`.
 
 ## 1. Inventory
 
@@ -22,7 +26,7 @@ qualification clone at `D:\Project\_d4p1\p21\test-clone`.
 | `D:\Project\agent-teams-ai-task-verification-m2` | normal clone | own `.git`; `agent-teams-ai/task-verification` | `feat/m2-a-foundation-fixture-oracle` / `996cdcb` | no upstream configured; origin ref same SHA | clean; `.serena/` | **Canonical research** |
 | `D:\Project\agent-teams-ai-task-verification-m2-synthetic` | linked worktree | research common dir | `exp/synthetic-live-pilot-01` / `ff9aa09` | `origin/...`, 0/0 | modified `native/control/ledger.jsonl`; `.serena/`; D3 package untracked | **Necessary worktree with unrelated local state** |
 | `D:\Project\_d4p1\tv` | linked worktree | research common dir | `exp/d4-requirements-investigator` / `1f35cac` | `origin/...`, 0/0 | clean; two stale P21 drafts untracked | **Necessary P20 worktree; drafts need operator decision** |
-| `D:\Project\worktrees\research-d4-p21` | linked worktree | research common dir | `exp/d4-p21-intent-coverage` / `74df2d9` at audit, `c92cdf5` after report | `origin/...`, 0/0 | clean after report | **Necessary worktree: P21 research** |
+| `D:\Project\worktrees\research-d4-p21` | linked worktree | research common dir | `exp/d4-p21-intent-coverage` / `fe08c12` | `origin/...`, 0/0 | clean | **Necessary worktree: P21 research** |
 | `C:\Users\Adak\.local\share\opencode\worktree\f2fcf5\d4-p18-diagnostics` | linked worktree, detached | research common dir | detached / `996cdcb` | detached | `.serena/` | **Ephemeral session worktree** |
 | `D:\Project\_d4p1` | not a Git repository | n/a | n/a | n/a | artifacts | **Unverified artifact workspace; preserve** |
 | `D:\Project\_d4p1\p21\test-clone` | normal clone | own `.git`; remote `D:\Project\open-code-review` | `exp/d4-p21-intent-coverage` / `f0dfe50` | `origin/...`, 0/0 | clean | **Temporary qualification clone; not canonical; approval to retire** |
@@ -55,9 +59,11 @@ The machine-readable record is `d4/p21/workspace-inventory.json`.
   created solely for the clean qualification suite and is not a second canonical
   checkout.
 - No stashes exist in either canonical repository. No submodules exist.
-- Every tracked branch is level with its remote ref. The P21 branches were
-  unpublished at audit time and are published after the report; the temporary
-  clone tracks the OCR P21 branch.
+- Every tracked branch is level with its remote ref. Both P21 branches were
+  published before this snapshot; later report-only commits do not change the
+  workspace layout. The temporary clone tracks the OCR P21 branch.
+- There are **four** quota fixture clones (S1, S2, S3, S7), not five; they are
+  separately listed below.
 - `.serena/` is local tool state and is untracked, not repository content.
 - The synthetic worktree's modified `native/control/ledger.jsonl` is appended
   non-inference `/health` and auth path refusals, unrelated to P21. It is preserved.
@@ -124,7 +130,7 @@ that waits for approval.
 |---|---|---|---|
 | M2 baseline | `task-verification` | `feat/m2-a-foundation-fixture-oracle` (`996cdcb`) | model-free oracle/fixture work |
 | D12 synthetic | `task-verification` | `exp/synthetic-live-pilot-01` (`ff9aa09`) | D12 evidence and live qualification |
-| D4 research | `task-verification` | `exp/d4-requirements-investigator` (`1f35cac`) and `exp/d4-p21-intent-coverage` (`c92cdf5`) | P20/P21 experiment records |
+| D4 research | `task-verification` | `exp/d4-requirements-investigator` (`1f35cac`) and `exp/d4-p21-intent-coverage` (`fe08c12`) | P20/P21 experiment records |
 | D4 implementation | `open-code-review` | `exp/d4-requirements-investigator` (`f504f01`) | PR #15 source |
 | D4 recorder | `open-code-review` | `exp/d4-p19-recorder` (`50c1fe0`) | opt-in research recorder |
 | D4 P21 treatment | `open-code-review` | `exp/d4-p21-intent-coverage` (`f0dfe50`) | prompt-only treatment |
@@ -139,5 +145,5 @@ dirty/ignored/untracked status, the case source, the four quota fixtures and the
 known artifact workspace. It did not hash every file under `_d4p1`, which is not
 a repository, and it did not inspect application state inside the opencode
 sessions. Those are the reasons the `_d4p1` and opencode entries are classified
-as preserve/verify rather than safe-to-retire. The P21 report commit advanced the
-research branch after this snapshot; it changed reports, not repository layout.
+as preserve/verify rather than safe-to-retire. The snapshot is pinned to research commit
+`fe08c12`; later report-only commits changed reports, not repository layout.
