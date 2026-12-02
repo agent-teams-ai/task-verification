@@ -1114,3 +1114,19 @@ Sub2API diagnostic requires a narrow maintainer exception and an independently
 attested, frozen study; P10 remains immutable OpenRouter/GLM research.
 
 Full report: `docs/experiments/d4-p19-recorder-and-diagnostic-readiness.md`.
+
+## P20 — recorder integration and live-policy gate (2026-12-02)
+
+**Status `D4_P20_PARTIAL — OFFLINE_QUALIFIED; LIVE_POLICY_UNRESOLVED`.** PR #15
+remains Ready for Review at `f504f018…`, open, unmerged and undeployed. No live
+model request was made. The root `AGENTS.md` model-free rule and managed-fork live
+experiment requirement do not authorize standalone P5 diagnostics, and no newer
+maintainer exception exists. P20 therefore records `LIVE_POLICY_UNRESOLVED`.
+
+Recorder branch `b8abd39…` is isolated in Draft OCR PR #17 for maintained Linux CI;
+it does not change PR #15. Its workflow uses Ubuntu with make/native/race/fixture
+qualification but has no manual trigger. At publication, PR #17 has no hosted run.
+Local Docker cannot supply the required non-local Go image without a pull; Windows
+Git 2.35.3 and missing make remain documented limitations. Supplied-requirement and
+owner-only P5 manifests were revalidated and remain unexecuted. Full report:
+`docs/experiments/d4-p20-policy-gate-and-recorder-integration.md`.
