@@ -1,2 +1,5 @@
 # Force LF line endings for reproducible digests and cross-platform consistency.
 * text=auto eol=lf
+# Preserve preregistration bytes frozen before execution.
+/d4/p25/PRE-REGISTRATION.md -text
+/d4/p25/build-manifest.mjs -text

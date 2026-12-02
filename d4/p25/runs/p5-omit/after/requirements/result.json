@@ -1,0 +1,214 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-429c7b5358ac71b6069aea03",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "3439b3173f807043fab21f5add86bb1088a1e686",
+    "digest": "cand-52d19706d041497c056193e5"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:42:42Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:24c3053625aa1d52997b7f243ba3bccfb00fa1a7412da261968771fe94508efa",
+        "frozen_at": "2026-12-02T21:42:07Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report verified findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify the presentation or whether other eligibility safeguards should change.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep unavailable resolution history distinct from qualified no-prior history and retain known resolution and pending-effect blockers.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve projection of selected current findings and historical occurrences with their appropriate lifecycle state and identifying content.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/current-review-projector.ts lines 1-190, blob 5f0ca898b1f041d6394862c2e107e5e2ff1f8a55, observed as obs-6de35dcb0963d91f",
+            "evidence_id": "obs-6de35dcb0963d91f"
+          },
+          {
+            "id": "R4",
+            "text": "Preserve the revalidation artifact contract, including target-bound witnesses, verdicts, and target dispositions.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/domain/contracts.ts lines 1-211, blob 7124d6616d7469179a0a92535935e5fd7e0bf750, observed as obs-a5c006ad047b8d2a",
+            "evidence_id": "obs-a5c006ad047b8d2a"
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "digest": "sha256:7ac1ab1197d1c1e291c961bf8e90ce2d18ef3e82350963537affa68d56b18481",
+        "frozen_at": "2026-12-02T21:42:34Z",
+        "revises": "sha256:24c3053625aa1d52997b7f243ba3bccfb00fa1a7412da261968771fe94508efa",
+        "reason": "Base-side lifecycle projection observation obs-ec541b0a6a22587b establishes that eligible verified fixes are pending for resolution in resolve mode.",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report verified findings when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify the presentation or whether other eligibility safeguards should change.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "Keep unavailable resolution history distinct from qualified no-prior history and retain known resolution and pending-effect blockers.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 1-192, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-6a9337c7a4f0524b",
+            "evidence_id": "obs-6a9337c7a4f0524b"
+          },
+          {
+            "id": "R3",
+            "text": "Preserve projection of selected current findings and historical occurrences with their appropriate lifecycle state and identifying content.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/current-review-projector.ts lines 1-190, blob 5f0ca898b1f041d6394862c2e107e5e2ff1f8a55, observed as obs-6de35dcb0963d91f",
+            "evidence_id": "obs-6de35dcb0963d91f"
+          },
+          {
+            "id": "R4",
+            "text": "Preserve the revalidation artifact contract, including target-bound witnesses, verdicts, and target dispositions.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/domain/contracts.ts lines 1-211, blob 7124d6616d7469179a0a92535935e5fd7e0bf750, observed as obs-a5c006ad047b8d2a",
+            "evidence_id": "obs-a5c006ad047b8d2a"
+          },
+          {
+            "id": "R5",
+            "text": "In resolve mode, allow otherwise eligible verified fixes to proceed to resolution.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/lifecycle-verification.ts lines 60-134, blob 389b234b582195fecc7b98df2b0e51b3123dd75f, observed as obs-ec541b0a6a22587b",
+            "evidence_id": "obs-ec541b0a6a22587b"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 17,
+    "searches": 1,
+    "patterns": [
+      "lifecycleVerification.mode"
+    ],
+    "truncated_results": 7,
+    "refused_requests": 1,
+    "narrower_than_repository": true
+  },
+  "decision": "confirmed violation: R5; unassessed: R2, R3, R4; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Report verified findings when resolution history is unavailable.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "The owner does not specify the presentation or whether other eligibility safeguards should change."
+    },
+    {
+      "id": "R2",
+      "text": "Keep unavailable resolution history distinct from qualified no-prior history and retain known resolution and pending-effect blockers.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R3",
+      "text": "Preserve projection of selected current findings and historical occurrences with their appropriate lifecycle state and identifying content.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R4",
+      "text": "Preserve the revalidation artifact contract, including target-bound witnesses, verdicts, and target dispositions.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R5",
+      "text": "In resolve mode, allow otherwise eligible verified fixes to proceed to resolution.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "finding": "find-4b5b484736443b615b1a",
+      "findings": [
+        "find-4b5b484736443b615b1a"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-4b5b484736443b615b1a",
+      "candidate_id": "cand-52d19706d041497c056193e5",
+      "run_id": "run-429c7b5358ac71b6069aea03",
+      "requirement_id": "R5",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+      "side": "new",
+      "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+      "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+      "observation_id": "obs-cbeb23f4801936a7",
+      "evidence_sha256": "sha256:971fc0b3c8c1e1826775d78157ab581c914c02c1726926b77f56d0974cd0742b",
+      "start_line": 44,
+      "end_line": 56,
+      "claim": "A single target with unavailable history changes the mode for the entire verification plan to report, so other targets with qualified history and verified fixes no longer proceed to resolution in resolve mode.",
+      "claim_kind": "violation",
+      "recorded_at": "2026-12-02T21:42:38.0926905Z"
+    }
+  ],
+  "requests": 9,
+  "request_attempts": 9,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 25,
+  "observations": 17
+}

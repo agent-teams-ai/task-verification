@@ -1,0 +1,40 @@
+{
+  "binary": "D:/Project/_d4p1/p21/bin/after.exe",
+  "binarySha256": "6e7baab09e6d6726eac330b27a9e241871623c491341db64e4631df207ad96d8",
+  "arm": "after",
+  "case": "p5-omit",
+  "args": [
+    "requirements",
+    "--repo",
+    "D:/Project/_d4p1/p5-real/repo",
+    "--base",
+    "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "--head",
+    "3439b3173f807043fab21f5add86bb1088a1e686",
+    "--max-requests",
+    "12",
+    "--max-completion-tokens",
+    "8192",
+    "--out",
+    "D:\\Project\\worktrees\\research-d4-p21\\d4\\p25\\runs\\p5-omit\\after\\requirements",
+    "--record-tool-trace",
+    "D:\\Project\\worktrees\\research-d4-p21\\d4\\p25\\runs\\p5-omit\\after\\private-tool-trace.jsonl",
+    "--live",
+    "--llm-url",
+    "http://127.0.0.1:49605/v1",
+    "--candidate",
+    "<407 authorized paths>"
+  ],
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "promptSha256": "sha256:fabb38a559756ca0cd2344989726780048b25af8c6f2965ca9fb2989f1eb44b5"
+}

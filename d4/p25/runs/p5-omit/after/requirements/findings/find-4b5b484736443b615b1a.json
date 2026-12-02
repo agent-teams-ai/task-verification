@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-4b5b484736443b615b1a",
+  "candidate_id": "cand-52d19706d041497c056193e5",
+  "run_id": "run-429c7b5358ac71b6069aea03",
+  "requirement_id": "R5",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+  "side": "new",
+  "commit": "3439b3173f807043fab21f5add86bb1088a1e686",
+  "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+  "observation_id": "obs-cbeb23f4801936a7",
+  "evidence_sha256": "sha256:971fc0b3c8c1e1826775d78157ab581c914c02c1726926b77f56d0974cd0742b",
+  "start_line": 44,
+  "end_line": 56,
+  "claim": "A single target with unavailable history changes the mode for the entire verification plan to report, so other targets with qualified history and verified fixes no longer proceed to resolution in resolve mode.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:42:38.0926905Z"
+}

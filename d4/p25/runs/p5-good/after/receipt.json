@@ -1,0 +1,270 @@
+{
+  "schema": "d4-p25.run-receipt/v1",
+  "arm": "after",
+  "case": "p5-good",
+  "family": "Review Router P5",
+  "role": "control",
+  "startedAt": "2026-12-02T21:42:58.317Z",
+  "elapsedMs": 57210,
+  "binarySha256": "6e7baab09e6d6726eac330b27a9e241871623c491341db64e4631df207ad96d8",
+  "promptSha256": "sha256:fabb38a559756ca0cd2344989726780048b25af8c6f2965ca9fb2989f1eb44b5",
+  "ocrCommit": "f0dfe50459a417365f2f62afba2e7c9252e1b72b",
+  "manifestSha256": "74ec3750d1c0290acd8c670dab2bb3d850824474aae29de57a64c39a901d1112",
+  "task": {
+    "path": "d4/p5/tasks/review-router-short.json",
+    "sha256": "sha256:2f823a5d16ea85cddf493b94564c48730f87f337e411f48c269639783afd3387"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/p5-real/repo",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+    "authorizedSources": 407,
+    "oracleExcluded": [
+      "__tests__/unit/review-orchestration/lifecycle-verification-invocation.test.ts"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 10,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 254236,
+    "outputTokens": 1932
+  },
+  "serialized": {
+    "bodySeries": [
+      30796,
+      33711,
+      60187,
+      86616,
+      88441,
+      117085,
+      135218,
+      141255,
+      143774,
+      144863
+    ],
+    "maxBodyBytes": 144863,
+    "firstBodyBytes": 30796
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R2": "insufficient_evidence",
+    "R3": "unassessed",
+    "R4": "confirmed_violation"
+  },
+  "findings": [
+    {
+      "requirement": "R4",
+      "kind": "violation",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "e0f770182ea3780654541c9e53d90d4396529626",
+      "claim": "A single unavailable-history witness changes the mode for the entire lifecycle plan to report, so in a mixed batch even independently qualified, verified fixes no longer resolve despite resolve configuration. The same downgrade is restored from all frozen targets. Keep the report-only decision scoped to the unqualified target."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:88476e645049d434f38ada241a7ed0ed2abd7ad6681f9880830a7c3d5ca872c5",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether missing history should permit resolution mutations.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-4aac51b9da81c6d1",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts."
+        },
+        {
+          "evidence_id": "obs-c6540898d99631c2",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    },
+    {
+      "intent": "sha256:11f44b9e0f8aba69a80433db0411a1fd9f7c6cfb8804d7228eb843931bb835be",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether missing history should permit resolution mutations.",
+          "basis": "Report verified findings even when there is no resolution history.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable."
+        },
+        {
+          "evidence_id": "obs-4aac51b9da81c6d1",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts."
+        },
+        {
+          "evidence_id": "obs-c6540898d99631c2",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence."
+        },
+        {
+          "evidence_id": "obs-7e1957040116b655",
+          "id": "R4",
+          "source": "preserved_contract",
+          "text": "When resolve mode is configured, eligible verified fixes with qualified resolution history remain eligible for resolution."
+        }
+      ],
+      "revises": "sha256:88476e645049d434f38ada241a7ed0ed2abd7ad6681f9880830a7c3d5ca872c5",
+      "reason": "Base observation obs-7e1957040116b655 establishes that resolve mode is retained for eligible lifecycle verifications when configured; mixed-history planning can affect this existing behavior."
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:43:55Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:88476e645049d434f38ada241a7ed0ed2abd7ad6681f9880830a7c3d5ca872c5",
+        "frozen_at": "2026-12-02T21:43:19Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should permit resolution mutations.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R3",
+            "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 1-213, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-c6540898d99631c2",
+            "evidence_id": "obs-c6540898d99631c2"
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "digest": "sha256:11f44b9e0f8aba69a80433db0411a1fd9f7c6cfb8804d7228eb843931bb835be",
+        "frozen_at": "2026-12-02T21:43:46Z",
+        "revises": "sha256:88476e645049d434f38ada241a7ed0ed2abd7ad6681f9880830a7c3d5ca872c5",
+        "reason": "Base observation obs-7e1957040116b655 establishes that resolve mode is retained for eligible lifecycle verifications when configured; mixed-history planning can affect this existing behavior.",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should permit resolution mutations.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R3",
+            "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 1-213, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-c6540898d99631c2",
+            "evidence_id": "obs-c6540898d99631c2"
+          },
+          {
+            "id": "R4",
+            "text": "When resolve mode is configured, eligible verified fixes with qualified resolution history remain eligible for resolution.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 215-250, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-7e1957040116b655",
+            "evidence_id": "obs-7e1957040116b655"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 13,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolution_history"
+    ],
+    "truncated_results": 6,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "1323373b779eec4e5a2358b954623a55f3de0193fe637ca99d6dd25800ac912f",
+    "events": 22
+  },
+  "envelopeFailure": false,
+  "controlViolation": true
+}

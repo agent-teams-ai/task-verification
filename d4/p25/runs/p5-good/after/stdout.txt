@@ -1,0 +1,15 @@
+run: P25-p5-good-after
+candidate: cand-212f1caba79f227c36d34ebd
+requests: 10/12
+findings: 1
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p25\runs\p5-good\after\requirements
+REQUIREMENTS_STATUS: completed
+decision: confirmed violation: R4; insufficient evidence: R2; unassessed: R3; ambiguous: R1
+R1 ambiguous: Report findings whose lifecycle verification succeeds when resolution history is unavailable.
+  open question: The owner does not specify whether missing history should permit resolution mutations.
+R2 insufficient_evidence: The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts.
+  why unresolved: Reviewed the existing presentation logic, but did not establish the complete publication path with runtime evidence.
+R3 unassessed: Revalidation preserves eligibility checks for trusted targets and immutable source evidence.
+R4 confirmed_violation: When resolve mode is configured, eligible verified fixes with qualified resolution history remain eligible for resolution.
+  evidence find-b13dc0586378a57d3d0c (violation): src/review-orchestration/infrastructure/lifecycle-verification-planning.ts:255-261
+unresolved mandatory requirements: R1, R2, R3

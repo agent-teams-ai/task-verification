@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-b13dc0586378a57d3d0c",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-cd7ab619f974e3b27a37241e",
+  "requirement_id": "R4",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "e0f770182ea3780654541c9e53d90d4396529626",
+  "observation_id": "obs-7b0435a25ae1ad10",
+  "evidence_sha256": "sha256:b3d8e281e23b9df8b579f02742217343102209ba3726905c617bcf2329809023",
+  "start_line": 255,
+  "end_line": 261,
+  "claim": "A single unavailable-history witness changes the mode for the entire lifecycle plan to report, so in a mixed batch even independently qualified, verified fixes no longer resolve despite resolve configuration. The same downgrade is restored from all frozen targets. Keep the report-only decision scoped to the unqualified target.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T21:43:51.3848052Z"
+}

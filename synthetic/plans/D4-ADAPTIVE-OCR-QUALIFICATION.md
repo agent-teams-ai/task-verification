@@ -1440,3 +1440,20 @@ No independently oracled non-Review-Router real-project transfer case exists. Ke
 the P23 correction experimental; do not merge it into PR #15. Full report:
 `docs/experiments/d4-p24-corrective-evaluation.md`. PR #15 remains Ready for
 Review, open, unmerged and undeployed.
+
+## P25 — isolated P21 intent-coverage evaluation (2026-12-02)
+
+**Status `D4_P25_PARTIAL — DISCOVERY_UNCHANGED`.** P25 froze P21's seven-line
+prompt in isolation against the P19 recorder baseline; P23 was not included.
+Historical P24 P5 omission and P23 P5 good BEFORE runs were explicitly reused
+under identical model, candidate, scope, recorder and 12-request envelope; time
+and run labels differ. The exact model availability probe succeeded. P5 omission
+AFTER completed in 9 requests but missed the malformed-output contract (0/1
+recall and detection), instead adding the known unsupported resolve-mode
+obligation. P5 good AFTER completed in 10 requests with the same false violation;
+the frozen control stop prevented quota and span AFTER runs. The historical
+BEFORE controls also exhibited that issue; no precision increase or statistical
+claim is established. Corpus remains seven qualified cases, with no independent
+non-Review-Router real-project family. Keep P21 experimental, do not combine
+with P23 by default, and keep PR #15 open and unmerged. Report:
+`docs/experiments/d4-p25-intent-coverage-evaluation.md`.

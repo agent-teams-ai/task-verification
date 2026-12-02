@@ -1,0 +1,190 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-cd7ab619f974e3b27a37241e",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/p5-real/repo",
+    "origin": "D:/Project/review-router",
+    "base": "f69e348a02984e3a1c3c7ac401a04c737065445b",
+    "head": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+    "digest": "cand-212f1caba79f227c36d34ebd"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:83ff8764fd7abe44c2887f9d6ff71a0aa887c532a926f6000c59a99ac5a04021",
+    "frozen_at": "2026-12-02T21:43:55Z",
+    "mandatory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:88476e645049d434f38ada241a7ed0ed2abd7ad6681f9880830a7c3d5ca872c5",
+        "frozen_at": "2026-12-02T21:43:19Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should permit resolution mutations.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R3",
+            "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 1-213, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-c6540898d99631c2",
+            "evidence_id": "obs-c6540898d99631c2"
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "digest": "sha256:11f44b9e0f8aba69a80433db0411a1fd9f7c6cfb8804d7228eb843931bb835be",
+        "frozen_at": "2026-12-02T21:43:46Z",
+        "revises": "sha256:88476e645049d434f38ada241a7ed0ed2abd7ad6681f9880830a7c3d5ca872c5",
+        "reason": "Base observation obs-7e1957040116b655 establishes that resolve mode is retained for eligible lifecycle verifications when configured; mixed-history planning can affect this existing behavior.",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Report verified findings even when there is no resolution history.\"",
+            "ambiguity": "The owner does not specify whether missing history should permit resolution mutations.",
+            "basis": "Report verified findings even when there is no resolution history."
+          },
+          {
+            "id": "R2",
+            "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-projection/domain/review-presentation.ts lines 1-166, blob 2a90495c3939b43f8abe2e8ca117a956f07408a7, observed as obs-4aac51b9da81c6d1",
+            "evidence_id": "obs-4aac51b9da81c6d1"
+          },
+          {
+            "id": "R3",
+            "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/finding-revalidation/application/plan-revalidation.ts lines 1-213, blob fabd8d2c4cc0d226b91da6e51db0c17a0f58b4ca, observed as obs-c6540898d99631c2",
+            "evidence_id": "obs-c6540898d99631c2"
+          },
+          {
+            "id": "R4",
+            "text": "When resolve mode is configured, eligible verified fixes with qualified resolution history remain eligible for resolution.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit f69e348a02984e3a1c3c7ac401a04c737065445b at src/review-orchestration/infrastructure/lifecycle-verification-planning.ts lines 215-250, blob e4919807c09abca422198a7eb844b7d30e4a4929, observed as obs-7e1957040116b655",
+            "evidence_id": "obs-7e1957040116b655"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 913,
+    "authorized_files": 407,
+    "excluded_files": 506,
+    "reads": 13,
+    "searches": 2,
+    "patterns": [
+      "resolutionHistory",
+      "resolution_history"
+    ],
+    "truncated_results": 6,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "confirmed violation: R4; insufficient evidence: R2; unassessed: R3; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Report findings whose lifecycle verification succeeds when resolution history is unavailable.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "The owner does not specify whether missing history should permit resolution mutations."
+    },
+    {
+      "id": "R2",
+      "text": "The review presentation counts confirmed open findings and verified fixes in the verification summary and reflects confirmed open findings in severity and open counts.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "insufficient_evidence",
+      "resolved": false,
+      "reason": "Reviewed the existing presentation logic, but did not establish the complete publication path with runtime evidence."
+    },
+    {
+      "id": "R3",
+      "text": "Revalidation preserves eligibility checks for trusted targets and immutable source evidence.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R4",
+      "text": "When resolve mode is configured, eligible verified fixes with qualified resolution history remain eligible for resolution.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "confirmed_violation",
+      "resolved": false,
+      "finding": "find-b13dc0586378a57d3d0c",
+      "findings": [
+        "find-b13dc0586378a57d3d0c"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-b13dc0586378a57d3d0c",
+      "candidate_id": "cand-212f1caba79f227c36d34ebd",
+      "run_id": "run-cd7ab619f974e3b27a37241e",
+      "requirement_id": "R4",
+      "path": "src/review-orchestration/infrastructure/lifecycle-verification-planning.ts",
+      "side": "new",
+      "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+      "revision": "e0f770182ea3780654541c9e53d90d4396529626",
+      "observation_id": "obs-7b0435a25ae1ad10",
+      "evidence_sha256": "sha256:b3d8e281e23b9df8b579f02742217343102209ba3726905c617bcf2329809023",
+      "start_line": 255,
+      "end_line": 261,
+      "claim": "A single unavailable-history witness changes the mode for the entire lifecycle plan to report, so in a mixed batch even independently qualified, verified fixes no longer resolve despite resolve configuration. The same downgrade is restored from all frozen targets. Keep the report-only decision scoped to the unqualified target.",
+      "claim_kind": "violation",
+      "recorded_at": "2026-12-02T21:43:51.3848052Z"
+    }
+  ],
+  "requests": 10,
+  "request_attempts": 10,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 22,
+  "observations": 13
+}
