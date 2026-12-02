@@ -79,7 +79,7 @@ authenticates, and an unauthenticated `/v1/models` still returns `401`. No unrel
 volume was preserved. The tracked compose default is upstream's and was left alone; a durable change would be a
 reviewed fork commit.
 
-Credential isolation held: the research key lives only in a mode-`600` file outside both repositories, `deploy/.env`
+Credential isolation held: the research key lives only in a local file outside both repositories (a POSIX mode is not enforceable on this NTFS volume, so custody rests on the file never entering version control), `deploy/.env`
 is ignored by `deploy/.gitignore`, no key was written into evidence, and no credential was passed to a child
 process. Because the gateway database stores recoverable API-key material, its files and backups stay sensitive and
 are never exported into the research repository. Rotation is recommended for the admin credential that changed

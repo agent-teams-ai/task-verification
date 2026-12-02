@@ -15,7 +15,7 @@
   "authorization": {
     "research_key": {
       "present": true,
-      "storage": "local secret file, mode 600, outside both repositories",
+      "storage": "local secret file outside both repositories; a POSIX mode is not enforceable on this NTFS volume, so custody rests on the file never entering version control",
       "variable": "D4_SUB2API_API_KEY",
       "authenticates": true,
       "no_key_status": 401,
