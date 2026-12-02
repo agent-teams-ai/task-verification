@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-e801ed2d6e82d072fdba",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-b07ba81289ad0f0cfd7db97e",
+  "requirement_id": "R5",
+  "path": "internal/admission/handler.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "6a6659ce64f82bcb1fc5c55c1899359a0af80e2c",
+  "observation_id": "obs-d91f3610b9c49a3f",
+  "evidence_sha256": "sha256:6b8872ff9d0ef0a5f3abdc6b03c7c1f51be41799528c2514431d2345374b2de0",
+  "start_line": 65,
+  "end_line": 103,
+  "claim": "The admission handler retains authentication and the established response status codes and fields.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T20:39:32.6390051Z"
+}

@@ -1359,3 +1359,34 @@ family exists; the corpus remains seven qualified cases.
 Full reports: `docs/experiments/d4-p21-requirements-research.md` and
 `docs/experiments/d4-p21-workspace-audit.md`. PR #15 remains Ready for Review,
 open, unmerged and undeployed at `f504f018…`.
+
+## P22 — availability recovery and matched-continuation result (2026-12-02)
+
+**Status `D4_P22_PARTIAL — COMPARISON_INCONCLUSIVE`.** The exact loopback Sub2API
+model `gpt-6.1-terra` recovered from P21's retained `pool=0` outage: one minimal
+authenticated probe returned HTTP 200, named the expected observed model and
+returned the prescribed response. No account, balance, routing, database or model
+configuration changed; no alternate provider/model was used.
+
+P21's 10-request, 262,144-byte envelope was preserved as historical but judged
+technically insufficient for the comparable P20 12-turn path. P22 first froze a
+12-request/327,680-byte successor, then its proxy rejected that configuration
+before dispatch because 262,720 input tokens could not reserve the admitted body
+plus 576 special tokens. P22b separately froze the same treatment and all scientific
+controls with proxy-valid matched limits: 12 requests, 327,680 body bytes, 328,256
+input-token reservation and 3,939,072 aggregate input-token reservation per arm.
+This is accounting arithmetic, not a treatment/result adjustment.
+
+P22b quota S1 BEFORE and AFTER controls completed cleanly with the expected model,
+no false violation, no cap failure and max bodies 62,274 / 48,568 bytes. The next
+P5 good-head BEFORE control used all 12 requests (max body 246,954 bytes) and
+reported an unrelated R6 resolve-mode violation on the independently known correct
+head, which contains the bounded unavailable-witness fix. This is a control false
+violation. The frozen safety rule stopped the batch before P5 AFTER, all omissions
+and all remaining cases. No adverse semantic outcome was retried.
+
+No treatment conclusion or transfer claim is supported. The P21 correction stays
+experimental; any future investigation of this baseline false violation requires a
+new, separately frozen study. Full report:
+`docs/experiments/d4-p22-availability-and-comparison.md`. PR #15 remains Ready for
+Review, open, unmerged and undeployed.

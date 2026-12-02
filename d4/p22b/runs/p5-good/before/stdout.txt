@@ -1,0 +1,22 @@
+run: P22B-p5-good-before
+[ocr] Max tool requests reached for requirements.
+candidate: cand-212f1caba79f227c36d34ebd
+requests: 12/12
+findings: 1
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p22b\runs\p5-good\before\requirements
+REQUIREMENTS_STATUS: partial
+decision: confirmed violation: R6; unassessed: R2, R3, R4, R5; ambiguous: R1 (investigation stopped on the request budget; unassessed items were not examined)
+investigation: partial (budget_exhausted)
+R1 ambiguous: Report verified findings when resolution history is unavailable.
+  open question: The owner does not specify the presentation wording or whether other history states should be treated as unavailable.
+R2 unassessed: Keep previously resolved and pending-effect targets guarded from ordinary automatic revalidation.
+  why unresolved: not established before the request budget was spent
+R3 unassessed: Do not treat unqualified resolution history as proof that no prior resolution occurred.
+  why unresolved: not established before the request budget was spent
+R4 unassessed: Preserve lifecycle report occurrences with their lineage, state, severity, message and location for prior findings.
+  why unresolved: not established before the request budget was spent
+R5 unassessed: Accept verification results only after validating their response and assignment; report failures as unverified.
+  why unresolved: not established before the request budget was spent
+R6 confirmed_violation: Preserve configured resolve mode for eligible verified findings with qualified resolution history.
+  evidence find-ccc4b344ad6eb735e103 (violation): src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts:45-56
+unresolved mandatory requirements: R1, R2, R3, R4, R5

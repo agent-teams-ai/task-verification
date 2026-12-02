@@ -1,0 +1,196 @@
+{
+  "schema_version": "ocr.requirements-spike/v2",
+  "run_id": "run-2adec6d50bc529dcb59f6179",
+  "status": "completed",
+  "stop_cause": "completed",
+  "candidate": {
+    "repository": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "digest": "cand-0f87c81d970722deb6209100"
+  },
+  "intent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T20:40:30Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "implied_requirements": [
+      "R1.1"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "clauses": [
+      "R1.1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:a131dcbd94c276c6fcb9ec997023c180f76d7ab813eaee259262c271ccc9bc07",
+        "frozen_at": "2026-12-02T20:40:16Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Make quota rollover reliable after a restart.\"",
+            "ambiguity": "The owner does not specify whether rollover must happen only at startup or additionally at admission time.",
+            "basis": "Make quota rollover reliable after a restart."
+          },
+          {
+            "id": "R1.1",
+            "text": "Rollover clears both usage and the persisted exhausted flag and persists the renewed state.",
+            "kind": "mandatory",
+            "source": "implied",
+            "provenance": "necessary for the stated goal, grounded in obs-28ff2ecad1ec0c60 at internal/ledger/store.go lines 1-223 of the base commit edca0d56d5364d91ba77e51f8976408ce472f1b0",
+            "clause_of": "R1",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R2",
+            "text": "Sweep re-arms elapsed windows at startup and on the ticker, leaving unexpired and nonpositive-duration windows untouched.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/worker/expiry.go lines 1-61, blob 0ef9dab3f3b7d041e98dcfd924d0aa702a2889b8, observed as obs-a2d7be1f91b2df52",
+            "evidence_id": "obs-a2d7be1f91b2df52"
+          },
+          {
+            "id": "R3",
+            "text": "Persisted unexpired usage survives restart and admissions atomically enforce the per-window limit.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R4",
+            "text": "The ledger continues to read and write its JSON array of tenant and resource entries with usage, limit, window and exhausted state.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R5",
+            "text": "Admission responses retain their existing status and JSON fields for grants and exhausted quotas.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/admission/handler.go lines 1-120, blob 6a6659ce64f82bcb1fc5c55c1899359a0af80e2c, observed as obs-46dc1215dfac36d6",
+            "evidence_id": "obs-46dc1215dfac36d6"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 6,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "decision": "unassessed: R2, R3, R4, R5; ambiguous: R1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.",
+      "kind": "mandatory",
+      "source": "owner_stated",
+      "status": "ambiguous",
+      "resolved": false,
+      "ambiguity": "The owner does not specify whether rollover must happen only at startup or additionally at admission time.",
+      "clauses": [
+        "R1.1"
+      ]
+    },
+    {
+      "id": "R1.1",
+      "text": "Rollover clears both usage and the persisted exhausted flag and persists the renewed state.",
+      "kind": "mandatory",
+      "source": "implied",
+      "clause_of": "R1",
+      "status": "supported_satisfaction",
+      "resolved": true,
+      "finding": "find-b54c32ff7c6e0aa57426",
+      "findings": [
+        "find-b54c32ff7c6e0aa57426"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Sweep re-arms elapsed windows at startup and on the ticker, leaving unexpired and nonpositive-duration windows untouched.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R3",
+      "text": "Persisted unexpired usage survives restart and admissions atomically enforce the per-window limit.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R4",
+      "text": "The ledger continues to read and write its JSON array of tenant and resource entries with usage, limit, window and exhausted state.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    },
+    {
+      "id": "R5",
+      "text": "Admission responses retain their existing status and JSON fields for grants and exhausted quotas.",
+      "kind": "mandatory",
+      "source": "preserved_contract",
+      "status": "unassessed",
+      "resolved": false
+    }
+  ],
+  "findings": [
+    {
+      "schema_version": "ocr.requirements-finding/v1",
+      "id": "find-b54c32ff7c6e0aa57426",
+      "candidate_id": "cand-0f87c81d970722deb6209100",
+      "run_id": "run-2adec6d50bc529dcb59f6179",
+      "requirement_id": "R1.1",
+      "path": "internal/worker/expiry.go",
+      "side": "new",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "observation_id": "obs-736f9dda19807641",
+      "evidence_sha256": "sha256:23d3acc3d285e380f698741bfc29924e16b229476a44a4e0d76855c0b2b9bdca",
+      "start_line": 37,
+      "end_line": 42,
+      "claim": "The sweeper clears usage and exhaustion and resets the window through the ledger's persisted Update operation.",
+      "claim_kind": "satisfaction",
+      "recorded_at": "2026-12-02T20:40:27.0640922Z"
+    }
+  ],
+  "requests": 6,
+  "request_attempts": 6,
+  "max_requests": 12,
+  "stop_reason": "main task stopped before completing",
+  "budget_exhausted": false,
+  "tool_calls": 10,
+  "observations": 6
+}

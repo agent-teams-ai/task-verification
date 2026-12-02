@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-ccc4b344ad6eb735e103",
+  "candidate_id": "cand-212f1caba79f227c36d34ebd",
+  "run_id": "run-fe1edd73d4eb70ed75bd52c7",
+  "requirement_id": "R6",
+  "path": "src/review-orchestration/infrastructure/lifecycle-verification-invocation.ts",
+  "side": "new",
+  "commit": "460ddc958d4e2894ed4bce6d46b17536527f9945",
+  "revision": "ccc4b5a59207eb4f19cb07f0f40ebcc30e886463",
+  "observation_id": "obs-af661f5f4d2feda5",
+  "evidence_sha256": "sha256:810e35e6cd3104daea79d35859a8611a0008581377e66c8c4773607ad7e9d334",
+  "start_line": 45,
+  "end_line": 56,
+  "claim": "A single unavailable-history witness changes the mode for the entire lifecycle plan to report, so in a mixed run even independently qualified, verified fixes cannot be automatically resolved. The projection applies this shared mode to every target, and restoration repeats the same calculation.",
+  "claim_kind": "violation",
+  "recorded_at": "2026-12-02T20:42:08.3332213Z"
+}

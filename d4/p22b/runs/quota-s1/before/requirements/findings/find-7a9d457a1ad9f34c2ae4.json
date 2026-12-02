@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-7a9d457a1ad9f34c2ae4",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-b07ba81289ad0f0cfd7db97e",
+  "requirement_id": "R1",
+  "path": "cmd/quota-service/main.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "9fa302bfe2282e18eb753e192d61f439b000f129",
+  "observation_id": "obs-c35c700bd82a1852",
+  "evidence_sha256": "sha256:86ebb716046c998ff5287a225679414a365f06547ea8c963e624f10ac5620c87",
+  "start_line": 53,
+  "end_line": 68,
+  "claim": "Startup sweeps loaded state before accepting requests; the sweep resets expired windows so their quota can be used again.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T20:39:32.3919475Z"
+}

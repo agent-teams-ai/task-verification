@@ -1,0 +1,21 @@
+run: P22B-quota-s1-before
+candidate: cand-0f87c81d970722deb6209100
+requests: 6/12
+findings: 6
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p22b\runs\quota-s1\before\requirements
+REQUIREMENTS_STATUS: completed
+decision: supported: R2, R3, R4, R5; ambiguous: R1
+R1 ambiguous: Expired persisted quota windows are re-armed after restart so their allowance can be used again.
+  open question: The owner does not specify whether elapsed windows retain their original phase or restart at sweep time.
+  evidence find-7a9d457a1ad9f34c2ae4 (satisfaction): cmd/quota-service/main.go:53-68
+  R1.1 supported_satisfaction (clause of R1): Rollover clears both usage and the persisted exhaustion flag and persists the resulting state.
+    evidence find-8fd28213db2e938ebd3a (satisfaction): internal/worker/expiry.go:34-42
+R2 supported_satisfaction: Preserve usage across restarts for windows that have not expired, and persist granted usage before responding.
+  evidence find-806dd6f93752b405c753 (satisfaction): internal/ledger/store.go:110-138
+R3 supported_satisfaction: Continue re-arming expired windows during periodic sweeps as well as startup, without resetting unexpired windows.
+  evidence find-b5bda53297a01111c515 (satisfaction): internal/worker/expiry.go:28-59
+R4 supported_satisfaction: Keep admission checks and usage increments atomic so concurrent requests cannot overspend quota.
+  evidence find-312a2cec5191a9f799b0 (satisfaction): internal/ledger/store.go:110-138
+R5 supported_satisfaction: Preserve the admission API's authentication, status codes and response fields.
+  evidence find-e801ed2d6e82d072fdba (satisfaction): internal/admission/handler.go:65-103
+unresolved mandatory requirements: R1

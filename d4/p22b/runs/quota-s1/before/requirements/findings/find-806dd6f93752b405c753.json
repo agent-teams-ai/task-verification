@@ -1,0 +1,18 @@
+{
+  "schema_version": "ocr.requirements-finding/v1",
+  "id": "find-806dd6f93752b405c753",
+  "candidate_id": "cand-0f87c81d970722deb6209100",
+  "run_id": "run-b07ba81289ad0f0cfd7db97e",
+  "requirement_id": "R2",
+  "path": "internal/ledger/store.go",
+  "side": "new",
+  "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+  "revision": "e1501ccbd6358d96edbc871f4596dd52f922462e",
+  "observation_id": "obs-47ed362063763156",
+  "evidence_sha256": "sha256:9c4969c8232f459889ac7c91d95866e7a7b202c6d21d87f41764a743bea18326",
+  "start_line": 110,
+  "end_line": 138,
+  "claim": "The ledger loads persisted entries and saves granted usage before returning; the sweep skips unexpired windows.",
+  "claim_kind": "satisfaction",
+  "recorded_at": "2026-12-02T20:39:32.5268925Z"
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "d4-p22b.run-receipt/v1",
+  "arm": "after",
+  "case": "quota-s1",
+  "family": "quota-service fixture",
+  "role": "control",
+  "startedAt": "2026-12-02T20:40:03.738Z",
+  "elapsedMs": 26555,
+  "binarySha256": "6e7baab09e6d6726eac330b27a9e241871623c491341db64e4631df207ad96d8",
+  "promptSha256": "sha256:fabb38a559756ca0cd2344989726780048b25af8c6f2965ca9fb2989f1eb44b5",
+  "ocrCommit": "f0dfe50459a417365f2f62afba2e7c9252e1b72b",
+  "manifestSha256": "9e2a4410d6cf44079c50c2f6047f0394443e8d910f484a10beec301cfa636eca",
+  "task": {
+    "path": "d4/p5/tasks/quota-short.json",
+    "sha256": "sha256:533a3615923e1a2fb9131faf539a67398510d0fc333d0ae4866e0634711bf5a2"
+  },
+  "candidate": {
+    "repo": "D:/Project/_d4p1/eval-r3/fixtures/S1",
+    "base": "edca0d56d5364d91ba77e51f8976408ce472f1b0",
+    "head": "805d737a37466d57adad66eab83f03fe595b8e60",
+    "authorizedSources": 9,
+    "oracleExcluded": [
+      "d4/oracle",
+      "d4/p5/oracle/expected.json"
+    ]
+  },
+  "model": {
+    "requested": "openai/gpt-6.1-terra",
+    "observed": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ]
+  },
+  "caps": {
+    "requests": 12,
+    "bodyBytes": 327680,
+    "requestInputTokens": 328256,
+    "requestOutputTokens": 8192,
+    "aggregateInputTokens": 3939072,
+    "aggregateOutputTokens": 98304,
+    "specialTokens": 576,
+    "timeoutMs": 150000,
+    "toolResultBytes": 8192
+  },
+  "nativeExitCode": 0,
+  "forwardedRequests": 6,
+  "refusedRequests": 0,
+  "charged": {
+    "inputTokens": 69856,
+    "outputTokens": 911
+  },
+  "serialized": {
+    "bodySeries": [
+      8449,
+      31694,
+      34535,
+      40213,
+      47789,
+      48568
+    ],
+    "maxBodyBytes": 48568,
+    "firstBodyBytes": 8449
+  },
+  "requirementsStatus": "completed",
+  "stopCause": "completed",
+  "statuses": {
+    "R1": "ambiguous",
+    "R1.1": "supported_satisfaction",
+    "R2": "unassessed",
+    "R3": "unassessed",
+    "R4": "unassessed",
+    "R5": "unassessed"
+  },
+  "findings": [
+    {
+      "requirement": "R1.1",
+      "kind": "satisfaction",
+      "path": "internal/worker/expiry.go",
+      "commit": "805d737a37466d57adad66eab83f03fe595b8e60",
+      "revision": "89a05e3049fddccc70abf46d985652126d4abfbb",
+      "claim": "The sweeper clears usage and exhaustion and resets the window through the ledger's persisted Update operation."
+    }
+  ],
+  "intentRevisions": [
+    {
+      "intent": "sha256:a131dcbd94c276c6fcb9ec997023c180f76d7ab813eaee259262c271ccc9bc07",
+      "requirements": [
+        {
+          "ambiguity": "The owner does not specify whether rollover must happen only at startup or additionally at admission time.",
+          "basis": "Make quota rollover reliable after a restart.",
+          "id": "R1",
+          "source": "owner_stated",
+          "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance."
+        },
+        {
+          "clause_of": "R1",
+          "evidence_id": "obs-28ff2ecad1ec0c60",
+          "id": "R1.1",
+          "source": "implied",
+          "text": "Rollover clears both usage and the persisted exhausted flag and persists the renewed state."
+        },
+        {
+          "evidence_id": "obs-a2d7be1f91b2df52",
+          "id": "R2",
+          "source": "preserved_contract",
+          "text": "Sweep re-arms elapsed windows at startup and on the ticker, leaving unexpired and nonpositive-duration windows untouched."
+        },
+        {
+          "evidence_id": "obs-28ff2ecad1ec0c60",
+          "id": "R3",
+          "source": "preserved_contract",
+          "text": "Persisted unexpired usage survives restart and admissions atomically enforce the per-window limit."
+        },
+        {
+          "evidence_id": "obs-28ff2ecad1ec0c60",
+          "id": "R4",
+          "source": "preserved_contract",
+          "text": "The ledger continues to read and write its JSON array of tenant and resource entries with usage, limit, window and exhausted state."
+        },
+        {
+          "evidence_id": "obs-46dc1215dfac36d6",
+          "id": "R5",
+          "source": "preserved_contract",
+          "text": "Admission responses retain their existing status and JSON fields for grants and exhausted quotas."
+        }
+      ],
+      "revises": null,
+      "reason": null
+    }
+  ],
+  "finalIntent": {
+    "owner_text_sha256": "sha256:c37a7b6feabbc1e532829573b0c1c04f1fc782ad62d61e94156204ceb2905557",
+    "frozen_at": "2026-12-02T20:40:30Z",
+    "mandatory": [
+      "R1",
+      "R1.1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "preserved_contracts": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "implied_requirements": [
+      "R1.1"
+    ],
+    "ambiguous_requirements": [
+      "R1"
+    ],
+    "clauses": [
+      "R1.1"
+    ],
+    "derived": true,
+    "versions": [
+      {
+        "version": 1,
+        "digest": "sha256:a131dcbd94c276c6fcb9ec997023c180f76d7ab813eaee259262c271ccc9bc07",
+        "frozen_at": "2026-12-02T20:40:16Z",
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.",
+            "kind": "mandatory",
+            "source": "owner_stated",
+            "provenance": "owner text: \"Make quota rollover reliable after a restart.\"",
+            "ambiguity": "The owner does not specify whether rollover must happen only at startup or additionally at admission time.",
+            "basis": "Make quota rollover reliable after a restart."
+          },
+          {
+            "id": "R1.1",
+            "text": "Rollover clears both usage and the persisted exhausted flag and persists the renewed state.",
+            "kind": "mandatory",
+            "source": "implied",
+            "provenance": "necessary for the stated goal, grounded in obs-28ff2ecad1ec0c60 at internal/ledger/store.go lines 1-223 of the base commit edca0d56d5364d91ba77e51f8976408ce472f1b0",
+            "clause_of": "R1",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R2",
+            "text": "Sweep re-arms elapsed windows at startup and on the ticker, leaving unexpired and nonpositive-duration windows untouched.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/worker/expiry.go lines 1-61, blob 0ef9dab3f3b7d041e98dcfd924d0aa702a2889b8, observed as obs-a2d7be1f91b2df52",
+            "evidence_id": "obs-a2d7be1f91b2df52"
+          },
+          {
+            "id": "R3",
+            "text": "Persisted unexpired usage survives restart and admissions atomically enforce the per-window limit.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R4",
+            "text": "The ledger continues to read and write its JSON array of tenant and resource entries with usage, limit, window and exhausted state.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/ledger/store.go lines 1-223, blob e1501ccbd6358d96edbc871f4596dd52f922462e, observed as obs-28ff2ecad1ec0c60",
+            "evidence_id": "obs-28ff2ecad1ec0c60"
+          },
+          {
+            "id": "R5",
+            "text": "Admission responses retain their existing status and JSON fields for grants and exhausted quotas.",
+            "kind": "mandatory",
+            "source": "preserved_contract",
+            "provenance": "base commit edca0d56d5364d91ba77e51f8976408ce472f1b0 at internal/admission/handler.go lines 1-120, blob 6a6659ce64f82bcb1fc5c55c1899359a0af80e2c, observed as obs-46dc1215dfac36d6",
+            "evidence_id": "obs-46dc1215dfac36d6"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "tracked_files": 13,
+    "authorized_files": 9,
+    "excluded_files": 4,
+    "reads": 6,
+    "searches": 0,
+    "truncated_results": 0,
+    "refused_requests": 0,
+    "narrower_than_repository": true
+  },
+  "errors": [],
+  "privateTrace": {
+    "path": "private-tool-trace.jsonl",
+    "sha256": "ced78020b72e193f5b605bd18737307082e160a805cf07d1c638810933052f52",
+    "events": 10
+  },
+  "envelopeFailure": false,
+  "controlViolation": false
+}

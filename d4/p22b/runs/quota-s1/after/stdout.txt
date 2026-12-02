@@ -1,0 +1,16 @@
+run: P22B-quota-s1-after
+candidate: cand-0f87c81d970722deb6209100
+requests: 6/12
+findings: 1
+artifacts: D:\Project\worktrees\research-d4-p21\d4\p22b\runs\quota-s1\after\requirements
+REQUIREMENTS_STATUS: completed
+decision: unassessed: R2, R3, R4, R5; ambiguous: R1
+R1 ambiguous: Expired persisted quota windows are re-armed after restart so tenants can use their renewed allowance.
+  open question: The owner does not specify whether rollover must happen only at startup or additionally at admission time.
+  R1.1 supported_satisfaction (clause of R1): Rollover clears both usage and the persisted exhausted flag and persists the renewed state.
+    evidence find-b54c32ff7c6e0aa57426 (satisfaction): internal/worker/expiry.go:37-42
+R2 unassessed: Sweep re-arms elapsed windows at startup and on the ticker, leaving unexpired and nonpositive-duration windows untouched.
+R3 unassessed: Persisted unexpired usage survives restart and admissions atomically enforce the per-window limit.
+R4 unassessed: The ledger continues to read and write its JSON array of tenant and resource entries with usage, limit, window and exhausted state.
+R5 unassessed: Admission responses retain their existing status and JSON fields for grants and exhausted quotas.
+unresolved mandatory requirements: R1, R2, R3, R4, R5
