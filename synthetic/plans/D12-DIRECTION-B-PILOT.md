@@ -145,6 +145,17 @@ the blocked live run would test.
   comparison. If GO, integrate the check-evidence representation into the
   adaptive OCR task, not as a parallel verifier.
 
+### 9.1 Sub2API attempt (2026-12-02)
+
+The active local Sub2API endpoint was found at `http://127.0.0.1:8080/v1`
+(Docker `sub2api`, `weishaw/sub2api:0.2.26`), with the existing OpenCode
+provider selecting `gpt-6.1-terra`. The credential authenticates, but the
+account-balance gate returns `403 INSUFFICIENT_BALANCE` on `GET /v1/models`
+before model selection. No inference was dispatched. The attempt status is
+**`DIRECTION_B_PARTIAL — MODEL_OR_QUOTA_UNAVAILABLE`**; see
+`synthetic/runs/d12-direction-b/REPORT-direction-b-sub2api.md`. The frozen
+pilot, D4 decision and OCR PR remain unchanged.
+
 ## 10. Relationship to D4 and Iliya's preference
 
 D4's adaptive task is one native OCR mechanism, up to five requests per case,

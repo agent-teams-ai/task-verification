@@ -1,0 +1,57 @@
+{
+  "schema": "d12-direction-b.sub2api-probe/v1",
+  "checkedAt": "2026-12-02T09:39:03.782Z",
+  "endpoint": {
+    "provider": "Sub2API",
+    "baseUrl": "http://127.0.0.1:8080/v1",
+    "host": "same Windows host as the research harness (loopback)",
+    "container": "sub2api",
+    "image": "weishaw/sub2api:latest",
+    "version": "0.2.26",
+    "revision": "9494105c7e350937a61bd78b3f913a5a10867f58",
+    "imageDigest": "sha256:2fae951d1050f0e0d4d62c1691af9ff919439201f3fec0b5ab7f4aefee83a8fa",
+    "startedAt": "2026-12-02T08:40:54.079987506Z"
+  },
+  "model": {
+    "frozenModel": "openai/gpt-6.1-terra",
+    "selectedModel": "gpt-6.1-terra",
+    "selectionSource": "OpenCode provider Sub2API model list",
+    "availability": "unverified; the authenticated model-list request was blocked before model selection"
+  },
+  "credential": {
+    "source": "OpenCode provider Sub2API apiKey",
+    "present": true,
+    "printed": false,
+    "committed": false,
+    "sharedWithAssessmentProcess": false
+  },
+  "unauthenticatedProbe": {
+    "method": "GET",
+    "path": "/v1/models",
+    "status": 401,
+    "body": {
+      "code": "API_KEY_REQUIRED",
+      "message": "API key is required in Authorization header (Bearer scheme), x-api-key header, or x-goog-api-key header"
+    }
+  },
+  "authenticatedRequests": [
+    {
+      "kind": "models",
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 403,
+      "elapsedMs": 1184,
+      "body": {
+        "code": "INSUFFICIENT_BALANCE",
+        "message": "Insufficient account balance"
+      },
+      "inference": false
+    }
+  ],
+  "authenticatedRequestCount": 1,
+  "inferenceRequests": 0,
+  "tokens": null,
+  "gatewayCreditConsumption": null,
+  "settledCost": null,
+  "conclusion": "The existing OpenCode Sub2API credential authenticates, but the account balance is below the gateway's auth threshold. The gateway refuses the model-list request with 403 INSUFFICIENT_BALANCE before model selection; no inference request was dispatched and no pilot outcome exists."
+}

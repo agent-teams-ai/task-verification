@@ -22,6 +22,10 @@ handoff is `HANDOFF-direction-b.md`.
 | `preflight-before.json` / `preflight-after.json` | Dry-run exact body measurements |
 | `blocked-before.json` / `blocked-after.json` | Live-gate attempts; 0 requests, USD 0.00 |
 | `tests/evidence.test.mjs` | 14 deterministic missing-evidence tests |
+| `REPORT-direction-b-sub2api.md` | Versioned Sub2API live-attempt supplement |
+| `HANDOFF-sub2api.md` | Discord-ready quota-blocker handoff |
+| `sub2api/probe.json` | Authenticated `/v1/models` 403 quota receipt |
+| `sub2api/provider-amendment.json` | Provider/model mapping and configuration gap |
 
 ## Run
 
@@ -39,24 +43,27 @@ node synthetic/runs/d12-direction-b/assess.mjs --arm before --dry-run
 node synthetic/runs/d12-direction-b/assess.mjs --arm after --dry-run
 ```
 
-Live runs require an authorized credential in the shell. Do not paste a key into
-chat or commit it. Set `OPENROUTER_API_KEY` and `OPENROUTER_BASE_URL` in the
-environment, then:
+The live commands below are the **historical OpenRouter path** and are unchanged.
+They are not the Sub2API route; the Sub2API attempt is documented in
+`REPORT-direction-b-sub2api.md`. OpenRouter live runs require its credential in
+the shell. Do not paste a key into chat or commit it. Set
+`OPENROUTER_API_KEY` and `OPENROUTER_BASE_URL` in the environment, then:
 
 ```bash
 node synthetic/runs/d12-direction-b/assess.mjs --arm before --live
 node synthetic/runs/d12-direction-b/assess.mjs --arm after --live
 ```
 
-Each command reserves USD 0.06104, sends one request, writes the raw reply before
-parsing and does not retry. The two-arm reservation is USD 0.12208 against the
-USD 0.15 ceiling.
+These OpenRouter figures are USD 0.06104 per request and USD 0.12208 for both
+arms against the USD 0.15 ceiling; they are not Sub2API prices.
 
 ## Current status
 
-`DIRECTION_B_PARTIAL — OFFLINE_QUALIFIED; LIVE_BLOCKED`
+`DIRECTION_B_PARTIAL — MODEL_OR_QUOTA_UNAVAILABLE`
 
-The offline protocol passes 14/14 tests and is byte-reproducible. No live
-request was made because no authorized provider credential is available; there
-is no live verdict, accuracy, latency or cost result. The hidden evaluator was
-not read, and the D4 architecture decision is unchanged.
+The offline protocol passes 14/14 tests and is byte-reproducible. The subsequent
+local Sub2API attempt found a valid credential but the gateway returned
+`403 INSUFFICIENT_BALANCE` before model selection; no inference was dispatched.
+There is no live verdict, accuracy, latency or cost result. The hidden evaluator
+was not read, and the D4 architecture decision is unchanged. See
+`REPORT-direction-b-sub2api.md` and `sub2api/provider-amendment.json`.
