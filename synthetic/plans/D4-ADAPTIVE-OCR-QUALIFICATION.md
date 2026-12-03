@@ -1567,3 +1567,18 @@ seven qualified. Pause this candidate and repetitive corpus search absent genuin
 new independent evidence. No OCR changes or inference; PR #15 remains open,
 Ready for Review, unmerged and undeployed. Report
 `docs/experiments/d4-p32-updater-revision-neutral.md`.
+
+## P33 — research closure and maintainer handoff (2026-12-03)
+
+**Status `D4_P33_COMPLETE — RESEARCH_CLOSED; MAINTAINER_DECISION_READY`.**
+`GENERAL_RELIABILITY_NOT_QUALIFIED` remains authoritative. Corpus validates at
+seven qualified pairs across one Review Router real-project family and one quota
+fixture family. P32 DeepTutor updater is `NARROW_BEHAVIOR_OBSERVED —
+CORPUS_NOT_QUALIFIED`; its observations are transcriptions, not raw immutable
+receipts. P21/P23 remain separate and unqualified. PR #15 is open, Ready for
+Review at `f504f018…`, managed verify successful, review decision empty and merge
+state BLOCKED (specific rule unverified). P19 recorder is not in the PR. Preferred
+disposition: maintain the PR unmerged as research and pause semantic experiments;
+objective reopening criteria and handoff are in
+`docs/experiments/d4-p33-closure-and-maintainer-handoff.md`. No merge, close,
+deployment, provider call or new treatment was performed.
