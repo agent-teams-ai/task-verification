@@ -1,5 +1,11 @@
 # D4 — Adaptive OCR Requirements Investigation: living plan
 
+**Current operational disposition (P34, 2026-12-03): PAUSED.** Research closure
+P33 stands; `GENERAL_RELIABILITY_NOT_QUALIFIED`. Historical ACTIVE, approval and
+budget text below is retained as history, not an instruction to resume. Preferred
+PR #15 disposition is unmerged research; explicit maintainer disposition remains
+pending in the inspected records. No automatic next phase.
+
 **Status: ACTIVE — P3–P5 measured; P6 engineering delivered (scoped 400-line guard, behaviour-preserving split, initial corpus, external mechanism review, four lines of prompt guidance); P7 validated and expanded the corpus, reproduced the P5 false completion with independent executable checks and froze the BEFORE/AFTER comparison, but every paid AFTER run is still refused by the provider workspace budget (USD 10.031942044 / 10.00, no reset). The P6 prompt improvement therefore remains unqualified, and no new mechanism is justified. Human reader value remains unmeasured and is not a blocker. P8 fixed the provenance identity defect P7 found, re-executed the corpus oracles and left the frozen comparison untouched; no paid request was possible because no authorized credential was available in this session to re-read the provider workspace budget. P9 completed the execution preflight — both arms build, prompt identity is provable by fingerprint, the reservation is refitted from 118 real ledger requests, and three undefined parts of the frozen batch were found — but it could not dispatch because no approved credential was reachable, so the workspace state is unknown rather than assumed.**  
 **Owner direction updated: 2026-11-29.** Working-plan maintainer: Hassan. Decision/report reader: Iliya.
 
@@ -1582,3 +1588,62 @@ disposition: maintain the PR unmerged as research and pause semantic experiments
 objective reopening criteria and handoff are in
 `docs/experiments/d4-p33-closure-and-maintainer-handoff.md`. No merge, close,
 deployment, provider call or new treatment was performed.
+
+## P34 — historical reconciliation and one-time handoff (2026-12-03)
+
+**Status `D4_P34_COMPLETE — HANDOFF_READY; MAINTAINER_DECISION_PENDING`.**
+Verified P33 research checkpoint `359f08f7ff873bcda5664691eb1be38c63609e7d`
+matches the remote. PR #15 remains OPEN, non-draft at
+`f504f018ab842dc919ae3091650d4a924dc6f84c`; managed verify SUCCESS, cubic NEUTRAL,
+reviewDecision empty, mergeable MERGEABLE but mergeStateStatus BLOCKED. The exact
+blocking rule is not inferred. Latest inspected PR comments contain research
+reports, not a newer explicit Iliya disposition. Publication is not approval.
+Corpus validator again reports seven qualified pairs, four Review Router cases,
+three quota fixtures, three correct controls and four incomplete candidates.
+
+### P0.1 reconciliation (historical text above remains unchanged)
+
+| Original proposal | Current classification |
+| --- | --- |
+| Native single adaptive `internal/requirementstask` session | **Implemented**; no second engine needed. |
+| Fake-provider/real-Git engineering qualification | **Implemented** and historically tested; not semantic accuracy evidence. |
+| Source authorization, candidate revision binding, evidence provenance | **Implemented**; P8 corrected commit/blob identity. Guarantees remain scoped, not semantic authority judgments. |
+| Typed requirements/results, persisted findings, partial results | **Implemented**; non-verdict and partial interpretations remain **still applicable**. |
+| Autonomous intent declaration and append-only revision | **Implemented** later; autonomous mandatory recall and precision remain **unresolved**. |
+| Request/token/body caps | **Implemented**; original numerical envelopes **superseded** by separately frozen experiments; observed envelope failures retained. |
+| Ordinary OCR compatibility | **Historically tested** within recorded scope; remains **still applicable** for future integration, not universal compatibility. |
+| Standalone Sub2API research transport | **Implemented** in later research tooling, **supersedes** the old access assumptions; not a product integration or fresh spending authorization. |
+| Original USD 0.90 adaptive and USD 0.46 comparator requests | **Historical-only / superseded** by later delegated bounded research and frozen budgets; not outstanding approval questions or reusable allowances. |
+| Initial file/line estimates and tiny P1 scope | **Historical-only** estimates, not the current implementation footprint. |
+| P0.1 Option B fixed two-pass fallback | **Historical-only**, not selected or newly authorized; distinct from D12 CheckEvidence. |
+| Direction B / D12 check-evidence experiments | **Tested and unsupported for adoption**: historical B4 reported 3/3 correct before/after, zero accuracy gain and greater context/time. PR #15 has no CheckEvidence ingestion/check-only satisfaction path. Keep D12 separate from P21/P23. |
+| General reliability and independent project transfer | **Unresolved / not qualified**; engineering success does not resolve them. |
+
+D12 basis: `docs/experiments/d4-p14-maintainer-review-package.md` and
+`docs/experiments/d4-p13-requirements-investigator-completion.md`; historical
+results were inspected, not rerun. P21 remains a developmental target-recall null;
+P23 remains a limited known-control precision signal, with a partial control run
+and no independent transfer. DeepTutor remains narrow model-free observation,
+not a qualified case. P33's evidence hierarchy and limitations remain authoritative.
+
+### Prepared English handoff — not sent externally
+
+Iliya — D4 research is closed pending new evidence. PR #15 remains open and Ready
+for Review at `f504f018…`, with managed CI green but no recorded approval. Native
+Requirements integration, authorization and provenance have scoped engineering
+evidence; autonomous reliability does not: owner-only P5 repeatedly missed a
+mandatory output contract and a correct control received a false violation. P21
+did not recover the target; P23 improved one known control without general
+qualification. DeepTutor showed a narrow synthetic difference but did not qualify
+an independent case; all four real-project corpus cases remain Review Router.
+I recommend retaining PR #15 unmerged as research and pausing semantic experiments.
+This preserves the work and future requalification, at some maintenance cost,
+without promising reliability. Please confirm this PR disposition, or specify an
+alternative; no routine experiment approvals are requested.
+
+Reopen only for a qualified independent family, a materially distinct mechanism
+supported by new evidence, independently verified recall improvement without
+unacceptable precision/legitimate-defect regressions, or explicit maintainer scope
+direction. Any one may justify a narrow investigation, never automatic merge or
+deployment. P19, P21, P23 and D12 remain separate; no source, prompt, provider,
+inference, PR state or deployment change occurred. No P35 is initiated.
