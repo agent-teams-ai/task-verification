@@ -1,0 +1,24 @@
+{
+  "schema": "d4-p32.observations/v1",
+  "runtime": "Python 3.12.0, packaging 26.3, Windows",
+  "commands": "python -B D:/Project/worktrees/research-d4-p21/d4/p32/oracle.py C:/Users/Adak/AppData/Local/Temp/opencode/d4-p31 with PYTHONPATH set to the git-archive extraction of each commit",
+  "base": {
+    "commit": "f7aed0744c36c5afef16a4261c31ebee1208cac2",
+    "exit": 0,
+    "category": "PRODUCT_BEHAVIOR_OBSERVED",
+    "installed": {"server": true, "web": true},
+    "failed_restart": {"specs": ["deeptutor==1.7.2"], "result": 0, "status": "restarting", "error": null, "launches": 1},
+    "live_restart": {"specs": ["deeptutor==1.7.2"], "result": 0, "status": "restarting"},
+    "core_only": {"specs": ["deeptutor==1.7.2"], "result": 0, "status": "restarting"}
+  },
+  "head": {
+    "commit": "56073ebb759714a68ac53b857fc1ed98d849a1d4",
+    "exit": 0,
+    "category": "PRODUCT_BEHAVIOR_OBSERVED",
+    "installed": {"server": true, "web": true},
+    "failed_restart": {"specs": ["deeptutor==1.7.2", "deeptutor-server==1.7.2", "deeptutor-web==1.7.2"], "result": 1, "status": "failed", "error": "Restarted launcher exited with status 23", "launches": 1},
+    "live_restart": {"specs": ["deeptutor==1.7.2", "deeptutor-server==1.7.2", "deeptutor-web==1.7.2"], "result": 0, "status": "restarting"},
+    "core_only": {"specs": ["deeptutor==1.7.2"], "result": 0, "status": "restarting"}
+  },
+  "limitations": "Manually transcribed from tool output, not raw captured receipts. No injected infrastructure-failure control, full readiness/success test, source scope, oracle exclusions or frozen dependency environment."
+}

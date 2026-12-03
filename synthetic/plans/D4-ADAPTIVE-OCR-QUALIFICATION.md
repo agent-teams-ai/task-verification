@@ -1553,3 +1553,17 @@ independent real-project transfer. Preferred path B: acquire or separately freez
 a revision-neutral independently grounded probe before evaluating this candidate.
 Report `docs/experiments/d4-p31-updater-and-research-decision.md`. No OCR changes,
 inference, merge or deployment; PR #15 remains Ready for Review and open.
+
+## P32 — revision-neutral updater behavior (2026-12-03)
+
+**Status `D4_P32_PARTIAL — NARROW_BEHAVIOR_QUALIFIED; CORPUS_BLOCKED`.** A
+separate frozen synthetic probe reached the same worker on BASE `f7aed074…` and
+PR head `56073ebb…`: with installed server/web and an already-exited child,
+BASE scheduled core only and stayed restarting; head scheduled the installed
+modules and marked failed. A live-launcher negative control was not a completed
+successful restart. Raw frozen receipts, harness fault injection, authorized scope
+and oracle exclusions were not completed; no case is registered and corpus stays
+seven qualified. Pause this candidate and repetitive corpus search absent genuinely
+new independent evidence. No OCR changes or inference; PR #15 remains open,
+Ready for Review, unmerged and undeployed. Report
+`docs/experiments/d4-p32-updater-revision-neutral.md`.
