@@ -1538,3 +1538,18 @@ completed; no case is added, and all four real-project cases remain Review Route
 No OCR change or model call. Report
 `docs/experiments/d4-p30-authority-gate-and-candidate-pivot.md`. PR #15 remains
 Ready for Review, open, unmerged and undeployed.
+
+## P31 — updater oracle and D4 decision (2026-12-03)
+
+**Status `D4_P31_PARTIAL — ORACLE_OR_REVISION_UNPROVEN`.** A frozen synthetic
+1.7.x updater probe passed on PR #2357 head `56073ebb…` but could not execute its
+baseline behavioral assertions: base `f7aed074…` lacks the registry function the
+probe mocks. This is a harness incompatibility, not a baseline defect verdict; no
+oracle edit or retry. The original 1.6.x migration is outside the PR's fix scope.
+No source scope/exclusion freeze or new corpus case; seven qualified remain.
+D4 decision `GENERAL_RELIABILITY_NOT_QUALIFIED`: retain engineering qualification
+as research evidence, with known autonomous-recall and precision failures and no
+independent real-project transfer. Preferred path B: acquire or separately freeze
+a revision-neutral independently grounded probe before evaluating this candidate.
+Report `docs/experiments/d4-p31-updater-and-research-decision.md`. No OCR changes,
+inference, merge or deployment; PR #15 remains Ready for Review and open.
