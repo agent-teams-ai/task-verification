@@ -1647,3 +1647,27 @@ unacceptable precision/legitimate-defect regressions, or explicit maintainer sco
 direction. Any one may justify a narrow investigation, never automatic merge or
 deployment. P19, P21, P23 and D12 remain separate; no source, prompt, provider,
 inference, PR state or deployment change occurred. No P35 is initiated.
+
+## TV-P1 — practical direction (2026-12-05)
+
+**D4 autonomous semantic research remains PAUSED.** Iliya accepted its closure and
+retaining OCR PR #15 open and unmerged, and directed a separate practical proposal:
+explicit owner requirements, verifiably owner-approved plan revisions where available,
+and a prospective genuine Agent Teams task. This is not authorization for production,
+automatic enforcement, P21/P23 adoption or a new inference experiment.
+
+The maintained practical proposal and roadmap is
+[`docs/experiments/tv-p1-practical-mvp-proposal.md`](../../docs/experiments/tv-p1-practical-mvp-proposal.md).
+Choose the existing native supplied-requirements task with a small deterministic
+external authority/identity preflight, not another engine. The approval event must be
+independently authenticated and bound to the exact owner criteria and plan digest;
+no such Agent Teams interface was established in TV-P1. No genuine upcoming approved
+task was selected. Pilot execution is blocked until authority, candidate, source
+scope, independently frozen evaluation, named reader and an enforceable freshly
+calculated budget are established. The first proposed slice is an offline preflight
+spike against an actual approval event, not an integration or model run.
+
+Roadmap: D4 completed with general reliability unqualified; TV-P1 proposal only;
+then a bounded genuine-task baseline-plus-advisory pilot if GO conditions hold;
+autonomous discovery, D12, P21/P23, mandatory CI and production are deferred. Merge
+and deployment remain separate maintainer decisions. Preserve all earlier evidence.

@@ -18,3 +18,13 @@ Dated plans and, once they exist, dated results. A plan is not an execution: the
 - D4-P2b results: [quota-service fixture and independent oracle](d4-p2b-quota-fixture.md). Model-free; the fixture, frozen task, candidate identities and receipts live under [`d4/`](../../d4/README.md) and are evaluated by `d4/scripts/evaluate.sh`.
 
 [Documentation map](../README.md)
+
+## Current practical direction (2026-12-05)
+
+[D4 closure](d4-p33-closure-and-maintainer-handoff.md) preserves the unqualified
+autonomous-discovery result. [TV-P1 practical MVP proposal](tv-p1-practical-mvp-proposal.md)
+proposes supplied requirements and a verifiable approval preflight for one prospective
+Agent Teams task; it is not implemented or executed. The authoritative living
+[qualification plan and roadmap](../../synthetic/plans/D4-ADAPTIVE-OCR-QUALIFICATION.md)
+retains D4 paused and links the current decision. No independent task or owner-plan
+approval interface is yet qualified.
