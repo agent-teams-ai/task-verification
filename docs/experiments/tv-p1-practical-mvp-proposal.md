@@ -159,3 +159,8 @@ no authenticated Agent Teams approval source or pilot task exists. See
 verifier are qualified under a local process trust assumption; no genuine pilot task,
 external owner authentication, plan approval or live inference exists. See
 [tv-p4-operator-runner-receipts.md](tv-p4-operator-runner-receipts.md).
+
+**TV-P5 update:** No genuine prospective task was eligible. The reusable selection,
+freeze, baseline and live G1–G10 gate protocol is in
+[tv-p5-prospective-pilot-gate.md](tv-p5-prospective-pilot-gate.md); no provider or
+financial readiness was checked and no inference ran.

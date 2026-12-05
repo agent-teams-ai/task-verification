@@ -1701,3 +1701,12 @@ Operator/process only, with plan mode rejected and no authenticated Agent Teams 
 identity. Fresh private offline receipt verifies source/candidate/scope/R1 plumbing;
 no semantic or live-provider claim. See
 `docs/experiments/tv-p4-operator-runner-receipts.md`.
+
+## TV-P5 — prospective pilot gate (2026-12-05)
+
+**`TV_P5_PARTIAL — GENUINE_TASK_NOT_AVAILABLE`.** No existing authentic source
+met prospective owner-only pilot prerequisites. A ready-to-use freeze, fair baseline,
+metrics and G1–G10 gate protocol is published at
+`docs/experiments/tv-p5-prospective-pilot-gate.md`. TV-P4 runner is ready only under
+trusted local Operator assumptions; provider/pricing/quota/budget/authorization were
+not checked and no inference was dispatched. D4 stays PAUSED.
