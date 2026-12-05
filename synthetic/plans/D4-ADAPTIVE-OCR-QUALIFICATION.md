@@ -1680,3 +1680,14 @@ owner authentication, Git/source-scope enforcement or native CLI integration was
 qualified. The caller-supplied callback is not itself a trust source. Plan inputs
 are rejected; no approved-plan mode is claimed. D4 remains paused. See
 `docs/experiments/tv-p2-authority-preflight.md`.
+
+## TV-P3 — trusted Operator invocation and offline E2E (2026-12-05)
+
+**`TV_P3_COMPLETE — OPERATOR_BOUND_OWNER_ONLY_E2E_QUALIFIED`.** A real-Git,
+operator-selected local authority artifact now binds immutable owner criteria,
+base/head and scope into a supplied-requirements input; adversarial structural tests
+and one actual native `--offline-fake` CLI invocation passed. This assumes a trusted
+local Operator/process and does **not** establish authenticated Agent Teams owner
+identity, approved plan provenance, general CLI race security or semantic accuracy.
+Plan input remains rejected. No genuine pilot task was selected; report
+`docs/experiments/tv-p3-trusted-invocation-e2e.md`.

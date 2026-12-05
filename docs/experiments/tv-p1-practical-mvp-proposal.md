@@ -149,3 +149,8 @@ initial issue or PR under repository contribution guidance.
 authenticated owner identity, trusted source scope and native CLI binding remain
 unverified. Plan approval mode is deferred, not authenticated. See
 [tv-p2-authority-preflight.md](tv-p2-authority-preflight.md).
+
+**TV-P3 update:** Real-Git trusted-Operator owner-only preflight and native offline
+E2E are qualified under a local execution trust assumption. Mode B remains deferred;
+no authenticated Agent Teams approval source or pilot task exists. See
+[tv-p3-trusted-invocation-e2e.md](tv-p3-trusted-invocation-e2e.md).
