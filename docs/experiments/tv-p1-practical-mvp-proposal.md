@@ -144,3 +144,8 @@ supplied-mode CLI; no event currently demonstrated, so authority is an explicit 
 blocker, not an assumed feature. No product files, model calls, deployment or PR state
 changed. AI-generated content requires human review and AI/tool disclosure in any
 initial issue or PR under repository contribution guidance.
+
+**TV-P2 update:** A research-only structural preflight prototype exists; actual
+authenticated owner identity, trusted source scope and native CLI binding remain
+unverified. Plan approval mode is deferred, not authenticated. See
+[tv-p2-authority-preflight.md](tv-p2-authority-preflight.md).

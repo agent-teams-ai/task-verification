@@ -1671,3 +1671,12 @@ Roadmap: D4 completed with general reliability unqualified; TV-P1 proposal only;
 then a bounded genuine-task baseline-plus-advisory pilot if GO conditions hold;
 autonomous discovery, D12, P21/P23, mandatory CI and production are deferred. Merge
 and deployment remain separate maintainer decisions. Preserve all earlier evidence.
+
+## TV-P2 — authority preflight prototype (2026-12-05)
+
+**`TV_P2_PARTIAL — OWNER_IDENTITY_OR_SOURCE_UNVERIFIED`.** A research-only
+structural owner-input preflight and six fake-trust tests were added; no genuine
+owner authentication, Git/source-scope enforcement or native CLI integration was
+qualified. The caller-supplied callback is not itself a trust source. Plan inputs
+are rejected; no approved-plan mode is claimed. D4 remains paused. See
+`docs/experiments/tv-p2-authority-preflight.md`.
