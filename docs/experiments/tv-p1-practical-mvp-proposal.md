@@ -154,3 +154,8 @@ unverified. Plan approval mode is deferred, not authenticated. See
 E2E are qualified under a local execution trust assumption. Mode B remains deferred;
 no authenticated Agent Teams approval source or pilot task exists. See
 [tv-p3-trusted-invocation-e2e.md](tv-p3-trusted-invocation-e2e.md).
+
+**TV-P4 update:** a manually invoked Operator-bound offline runner and receipt
+verifier are qualified under a local process trust assumption; no genuine pilot task,
+external owner authentication, plan approval or live inference exists. See
+[tv-p4-operator-runner-receipts.md](tv-p4-operator-runner-receipts.md).

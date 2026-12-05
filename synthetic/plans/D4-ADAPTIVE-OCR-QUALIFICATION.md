@@ -1691,3 +1691,13 @@ local Operator/process and does **not** establish authenticated Agent Teams owne
 identity, approved plan provenance, general CLI race security or semantic accuracy.
 Plan input remains rejected. No genuine pilot task was selected; report
 `docs/experiments/tv-p3-trusted-invocation-e2e.md`.
+
+## TV-P4 — Operator-bound runner and receipts (2026-12-05)
+
+**`TV_P4_COMPLETE — OPERATOR_RUNNER_AND_RECEIPTS_OFFLINE_QUALIFIED`.** The
+research-local manual runner binds TV-P3 authority to actual offline native OCR,
+retains a SHA-256 receipt bundle and detects tested tampering. It remains trusted
+Operator/process only, with plan mode rejected and no authenticated Agent Teams owner
+identity. Fresh private offline receipt verifies source/candidate/scope/R1 plumbing;
+no semantic or live-provider claim. See
+`docs/experiments/tv-p4-operator-runner-receipts.md`.
