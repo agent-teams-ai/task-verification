@@ -1,0 +1,12 @@
+Evaluation tools migrated from agent-teams-ai/open-code-review.
+
+Based on alibaba/open-code-review, licensed under Apache-2.0.
+Original upstream copyright and source history remain at the source repository.
+Copyright 2026 alibaba/open-code-review Contributors.
+Contributors retain their respective copyright. Original per-file Apache-2.0
+headers are preserved; the root LICENSE supplies the license text.
+
+The source repository's NOTICE also describes managed integration imports from
+777genius/review-router. Those application imports are not part of this migration.
+No source history or managed integration implementation is copied here.
+See docs/experiments/tv-r81/source-mapping.md for exact working-tree provenance.
