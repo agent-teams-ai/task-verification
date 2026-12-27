@@ -16,9 +16,21 @@ Descriptions of future work in the documents are proposals for review, not commi
 
 ## Current milestone
 
-Milestone 1 is a planning and documentation milestone only: the [Stage A/B experiment plan](docs/experiments/2026-11-12-stage-a-b-experiment-plan.md). The 2026-11-14 owner-review revision specifies up to 36 scheduled reviewer attempts (12 managed OCR sessions and 24 single `/llm` calls if conditional Stage B proceeds), plus three model-free admission controls and a deterministic evidence baseline. This explicitly revises the earlier unexecuted 39-run proposal. **None of these live review slots has been executed.** There is no verification kernel, harness or transport qualification in this repository.
+Start with this map when resuming verification work. Check the current PR
+state and latest evidence before acting.
 
-The next milestone is a **model-free experimental substrate**: fixture, reviewed oracle, sealed truth, scorer, ledger, deterministic controls and bounded SDK/OCR compatibility checks. Live route/model/budget choices are gates for later live execution, not prerequisites for completing that substrate. The profiles compare experimental approaches; they do not adopt a production architecture.
+| Work | Where to continue |
+| --- | --- |
+| Public repository scope and source reconciliation | See [PR #6](https://github.com/agent-teams-ai/task-verification/pull/6) for the public continuation record and source mismatch. |
+| Evaluation tools and model-free tests | See [PR #7](https://github.com/agent-teams-ai/task-verification/pull/7) for the evaluation-source migration candidate, its evidence, and outstanding Linux qualification. Check the current main revision before using the candidate. |
+| Earlier experimental substrate | [Draft PR #2](https://github.com/agent-teams-ai/task-verification/pull/2) records the earlier M2 proposal. |
+| Research behind the selected direction | The [November research checkpoint](https://github.com/agent-teams-ai/engineering-research/blob/main/docs/studies/task-verification-handoff-2026-11-22.md) records D3 closeout, evidence and the owner-selected direction at that date. |
+
+The [November Stage A/B experiment plan](docs/experiments/2026-11-12-stage-a-b-experiment-plan.md)
+preserves the original planning scope and proposed run budget. Consult the
+current owner records before resuming any experiment. These links establish
+the research reading order. Paid runs, product adoption and transport
+qualification each require their own evidence and authorization.
 
 ## Reading
 

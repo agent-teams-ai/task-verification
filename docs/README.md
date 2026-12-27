@@ -8,6 +8,9 @@ summary: Navigation map for the experimental Task Verification research reposito
 
 # Documentation
 
+Use the [current milestone and work routes](../README.md#current-milestone)
+to choose the owner record before resuming an experiment.
+
 This repository holds experimental research documents. Markdown is the authority; there is no generated portal. Each document states its own status, and none of them is a production contract.
 
 ## Collections
