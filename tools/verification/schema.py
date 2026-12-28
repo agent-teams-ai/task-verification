@@ -3,10 +3,14 @@
 """Result/finding contract, backend result validation and report rendering."""
 
 import json
+import os
 from pathlib import Path
+import stat
+from tempfile import TemporaryDirectory
 
 from backend import BACKEND_RESULT_KEYS, CONFIDENCES, EVIDENCE_REQUIRED_STATUSES, STATUSES, USAGE_KEYS
 from citations import CitationError
+from errors import Rejected
 from redaction import redact_value
 
 
@@ -17,6 +21,13 @@ MAX_LIST_ITEMS = 100
 MAX_TEXT = 4000
 MAX_INFERENCE = 20000
 MAX_EVIDENCE = 64
+OUTPUT_FILES = {
+    "result": "result.json",
+    "report": "report.md",
+    "navigation_log": "navigation-log.jsonl",
+    "evidence_index": "evidence-index.json",
+    "provenance": "provenance.json",
+}
 
 
 def finding_id(criterion_id):
@@ -84,8 +95,8 @@ def normalize_backend_result(raw, criterion, citation_validator):
     if not isinstance(raw, dict):
         errors.append("backend result is not an object")
     else:
-        if set(raw) - BACKEND_RESULT_KEYS:
-            errors.append("backend result has unexpected fields")
+        if set(raw) - BACKEND_RESULT_KEYS or "recommended_action" not in raw:
+            errors.append("backend result has missing or unexpected fields")
         usage = _parse_usage(raw.get("usage"), errors)
         status = raw.get("status")
         if status not in STATUSES:
@@ -112,7 +123,8 @@ def normalize_backend_result(raw, criterion, citation_validator):
             errors.append("reason must be null or bounded non-empty text")
         if status in EVIDENCE_REQUIRED_STATUSES and confidence == "none":
             errors.append("confident statuses require non-none confidence")
-        if status in ("satisfied", "violated", "partial", "insufficient_evidence") and not inference.strip():
+        if (status in (*EVIDENCE_REQUIRED_STATUSES, "insufficient_evidence")
+                and isinstance(inference, str) and not inference.strip()):
             errors.append("inference is required for an assessed status")
         if status in ("not_assessed", "error") and not reason:
             errors.append("not_assessed/error require a precise reason")
@@ -283,9 +295,24 @@ def render_report(result):
     return "\n".join(lines)
 
 
-def write_outputs(result, output_dir):
-    output = Path(output_dir)
-    output.mkdir(parents=True, exist_ok=True)
+def output_destinations(output):
+    """Reject every unsafe existing member before any report file is created."""
+    destinations = {key: output / name for key, name in OUTPUT_FILES.items()}
+    for path in destinations.values():
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            continue
+        except OSError:
+            raise Rejected("invalid_output", "output file cannot be inspected") from None
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise Rejected("invalid_output", "output file must be a regular, unlinked destination")
+    return destinations
+
+
+def write_outputs(result, output):
+    outputs = output_destinations(output)
     safe_result = redact_value(result)
     result_text = json.dumps(safe_result, ensure_ascii=True, sort_keys=True, indent=2) + "\n"
     report_text = render_report(safe_result)
@@ -309,13 +336,6 @@ def write_outputs(result, output_dir):
         ensure_ascii=True, sort_keys=True, indent=2,
     ) + "\n"
     provenance_text = json.dumps(safe_result["provenance"], ensure_ascii=True, sort_keys=True, indent=2) + "\n"
-    outputs = {
-        "result": output / "result.json",
-        "report": output / "report.md",
-        "navigation_log": output / "navigation-log.jsonl",
-        "evidence_index": output / "evidence-index.json",
-        "provenance": output / "provenance.json",
-    }
     texts = {
         "result": result_text,
         "report": report_text,
@@ -323,6 +343,12 @@ def write_outputs(result, output_dir):
         "evidence_index": evidence_text,
         "provenance": provenance_text,
     }
-    for key, path in outputs.items():
-        path.write_text(texts[key], encoding="utf-8", newline="\n")
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".task-verify-", dir=output) as staging:
+        for key, path in outputs.items():
+            with (Path(staging) / path.name).open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(texts[key])
+        for path in outputs.values():
+            # Replace the directory entry; never open a destination for writing.
+            os.replace(Path(staging) / path.name, path)
     return outputs

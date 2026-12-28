@@ -376,11 +376,22 @@ def _read_and_hash(path, expected_size):
     return digest.hexdigest()
 
 
+def _directory_identity(path, info):
+    # Windows lstat may omit the file index. Call stat only after rejecting
+    # reparse points and verifying that the entry is a directory.
+    if os.name == "nt" and not info.st_ino:
+        info = path.stat()
+    return (info.st_dev, info.st_ino) if info.st_ino else None
+
+
 class Snapshot:
     """One validated immutable-by-contract snapshot; all access is read-only."""
 
-    def __init__(self, root, files, manifest, directories=()):
+    def __init__(self, root, files, manifest, directories, input_root, root_identity):
         self.root = root
+        self._input_root = input_root
+        self.lexical_root = Path(os.path.abspath(input_root))
+        self._root_identity = root_identity
         self.files = files
         self.directories = tuple(sorted(directories))
         self.manifest_sha256 = manifest.manifest_sha256
@@ -393,7 +404,7 @@ class Snapshot:
             raise Rejected("multiple_snapshots", "exactly one snapshot root is required")
         if snapshot_root is None or str(snapshot_root) == "":
             raise Rejected("missing_snapshot", "exactly one snapshot root is required")
-        root = Path(snapshot_root)
+        root = Path(snapshot_root).absolute()
         try:
             root_stat = root.lstat()
         except FileNotFoundError:
@@ -404,7 +415,11 @@ class Snapshot:
             raise Rejected("symlink_rejected", "snapshot root must not be a symlink or reparse point")
         if not stat.S_ISDIR(root_stat.st_mode):
             raise Rejected("invalid_snapshot", "snapshot root must be a directory")
-        root_real = root.resolve(strict=True)
+        try:
+            root_identity = _directory_identity(root, root_stat)
+            root_real = root.resolve(strict=True)
+        except (OSError, RuntimeError):
+            raise Rejected("invalid_snapshot", "snapshot root cannot be resolved") from None
         manifest_map = {entry.path: entry for entry in manifest.entries}
         actual = {}
         actual_dirs = set()
@@ -461,14 +476,23 @@ class Snapshot:
                 expected_dirs.add("/".join(parts[:index]))
         if actual_dirs != expected_dirs:
             raise Rejected("invalid_snapshot", "snapshot contains empty or non-manifest directories")
-        return cls(root_real, files, manifest, actual_dirs)
+        return cls(root_real, files, manifest, actual_dirs, root, root_identity)
+
+    def _verify_root(self):
+        try:
+            for path in dict.fromkeys((self._input_root, self.root)):
+                info = path.lstat()
+                if (_is_link_or_reparse(info, path) or not stat.S_ISDIR(info.st_mode)
+                        or (self._root_identity is not None
+                            and _directory_identity(path, info) != self._root_identity)
+                        or path.resolve(strict=True) != self.root):
+                    raise Rejected("snapshot_changed", "snapshot root was replaced")
+        except (OSError, RuntimeError):
+            raise Rejected("snapshot_changed", "snapshot root is no longer available") from None
 
     def verify_unchanged(self):
         """Re-hash the snapshot and require the same entries, bytes and hashes."""
-        try:
-            self.root.lstat()
-        except OSError:
-            raise Rejected("snapshot_changed", "snapshot root is no longer available") from None
+        self._verify_root()
         actual = {}
         actual_dirs = set()
         stack = [(self.root, "", 0)]
@@ -503,12 +527,14 @@ class Snapshot:
                 actual[rel] = digest
         if set(actual) != set(self.files) or actual_dirs != set(self.directories):
             raise Rejected("snapshot_changed", "snapshot file or directory set changed")
+        self._verify_root()
         return True
 
     def contained_path(self, rel):
         """Resolve a validated relative path and refuse any escape from the root."""
         if rel not in self.files:
             raise Rejected("unavailable_file", f"file is not in the snapshot manifest: {rel}")
+        self._verify_root()
         candidate = self.root.joinpath(*PurePosixPath(rel).parts)
         try:
             resolved = candidate.resolve(strict=True)

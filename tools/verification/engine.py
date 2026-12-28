@@ -23,6 +23,7 @@ from schema import (
     ENGINE_NAME,
     ENGINE_VERSION,
     normalize_backend_result,
+    output_destinations,
     placeholder_result,
     write_outputs,
 )
@@ -64,18 +65,18 @@ def _validate_output_dir(output_dir, snapshot):
     if output_dir is None or str(output_dir) == "":
         raise Rejected("missing_output", "an output directory outside the snapshot is required")
     output = Path(output_dir)
-    if output.exists() and output.is_file():
-        raise Rejected("invalid_output", "output path is an existing file")
     snapshot_root = snapshot.root
     try:
+        lexical_output = Path(os.path.abspath(output))
         resolved_output = output.resolve(strict=False)
-        common = os.path.commonpath([str(snapshot_root), str(resolved_output)])
-    except (OSError, ValueError):
+    except (OSError, RuntimeError, ValueError):
         raise Rejected("invalid_output", "output path cannot be resolved") from None
-    if common == str(snapshot_root):
+    if any(path.is_relative_to(root) for path in (lexical_output, resolved_output)
+           for root in (snapshot_root, snapshot.lexical_root)):
         raise Rejected("output_inside_snapshot", "output directory must be outside the snapshot root")
-    if output.exists() and not output.is_dir():
+    if resolved_output.exists() and not resolved_output.is_dir():
         raise Rejected("invalid_output", "output path must be a directory")
+    output_destinations(resolved_output)
     return resolved_output
 
 
@@ -158,20 +159,21 @@ def run_assessment(
     steps = 0
     exit_status = "completed"
     criteria_list = list(criteria.criteria)
+
+    def record_stop(stop, start):
+        event_criterion = criteria_list[min(start, len(criteria_list) - 1)]
+        limit_events.append({"event": stop, "criterion_id": event_criterion.id})
+        results.extend(_remaining_not_assessed(
+            criteria_list, start, "not_assessed", stop,
+            f"Assessment did not run: {stop}.",
+            "No assessment performed after the run stopped.",
+        ))
+        return stop
+
     for index, criterion in enumerate(criteria_list):
         stop = control.check()
         if stop:
-            exit_status = stop
-            limit_events.append({"event": stop, "criterion_id": criterion.id})
-            basis = (
-                "Assessment did not run because the run wall-clock deadline was exceeded."
-                if stop == "deadline_exceeded"
-                else "Assessment did not run because the run was cancelled."
-            )
-            results.extend(_remaining_not_assessed(
-                criteria_list, index, "not_assessed", stop, basis,
-                "No assessment performed after the run stopped.",
-            ))
+            exit_status = record_stop(stop, index)
             break
         if steps >= limits.max_assessment_steps:
             exit_status = "budget_exhausted"
@@ -226,6 +228,10 @@ def run_assessment(
         try:
             raw = backend.assess_criterion(request)
         except BackendUnavailable as exc:
+            stop = control.check()
+            if stop:
+                exit_status = record_stop(stop, index)
+                break
             reason = redact_text(str(exc.reason)) or "assessment_backend_unavailable"
             results.extend(_remaining_not_assessed(
                 criteria_list, index, "not_assessed", reason,
@@ -234,6 +240,7 @@ def run_assessment(
             ))
             break
         except Exception as exc:  # backend contract failure stays per-criterion
+            stop = control.check()
             message = redact_text(str(exc))[:500]
             results.append(placeholder_result(
                 criterion, "error", "backend_exception",
@@ -242,11 +249,17 @@ def run_assessment(
                 [type(exc).__name__, message],
             ))
             errors.append({"criterion_id": criterion.id, "error": "backend_exception"})
+            if stop:
+                exit_status = record_stop(stop, index + 1)
+                break
             continue
+        stop = control.check()
         result, usage = normalize_backend_result(raw, criterion, validator)
         for key in usage:
             usage_totals[key] += usage[key]
         results.append(result)
+        if result["reason"] in ("invalid_backend_result", "invalid_citation"):
+            errors.append({"criterion_id": criterion.id, "error": result["reason"]})
         budget_reason = None
         if (usage_totals["requests"] > limits.max_requests
                 or usage_totals["attempts"] > limits.max_requests):
@@ -269,8 +282,17 @@ def run_assessment(
                 "Assessment did not run because a future provider budget was exhausted.",
                 "No assessment performed after the provider budget limit.",
             ))
+        stop = stop or control.check()
+        if stop:
+            exit_status = record_stop(stop, len(results))
+            break
+        if budget_reason:
             break
     snapshot.verify_unchanged()
+    output = _validate_output_dir(output_dir, snapshot)
+    stop = control.check()
+    if stop and exit_status not in ("cancelled", "deadline_exceeded"):
+        exit_status = record_stop(stop, len(results))
     end_time = clock()
     end_utc = utcnow()
     duration_ms = max(0, int(round((end_time - start_time) * 1000)))

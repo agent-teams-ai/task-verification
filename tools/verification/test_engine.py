@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,7 @@ from fixtures import (
     write_manifest,
     snapshot_entries,
 )
+from schema import OUTPUT_FILES
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -74,6 +76,199 @@ class EngineContractTests(unittest.TestCase):
             *extra,
         ]
         return subprocess.run(command, cwd=REPO_ROOT, capture_output=True, text=True, timeout=30, check=False)
+
+    def create_symlink(self, target, link, *, directory=False):
+        try:
+            os.symlink(target, link, target_is_directory=directory)
+        except OSError as exc:
+            if os.name == "nt" and getattr(exc, "winerror", None) == 1314:
+                self.skipTest("Windows symlink creation requires Developer Mode or SeCreateSymbolicLinkPrivilege")
+            raise
+
+    def assert_output_rejected(self, output, code):
+        before = tree_state(self.ws.snapshot)
+        backend = FakeBackend(self.valid_handler)
+        with self.assertRaises(Rejected) as caught:
+            self.run_engine(backend, output_dir=output)
+        self.assertEqual(caught.exception.code, code)
+        self.assertEqual(backend.calls, [])
+        self.assertEqual(tree_state(self.ws.snapshot), before)
+
+    def test_r1_output_root_direct_and_traversal_rejected(self):
+        root = self.ws.snapshot
+        for output in (root, root / "out", self.ws.root / ".." / self.ws.root.name / root.name / "out"):
+            with self.subTest(output=output):
+                self.assert_output_rejected(output, "output_inside_snapshot")
+        self.assertFalse((root / "out").exists())
+
+    def test_r1_output_parent_symlink_rejected(self):
+        alias = self.ws.root / "alias"
+        self.create_symlink(self.ws.snapshot, alias, directory=True)
+        self.assert_output_rejected(alias / "out", "output_inside_snapshot")
+        self.assertFalse((self.ws.snapshot / "out").exists())
+
+    def test_r1_all_output_member_symlinks_rejected_before_publication(self):
+        for name in OUTPUT_FILES.values():
+            with self.subTest(name=name):
+                output = self.ws.root / ("out-" + name)
+                output.mkdir()
+                self.create_symlink(self.ws.snapshot / "README.md", output / name)
+                self.assert_output_rejected(output, "invalid_output")
+                self.assertEqual(list(output.iterdir()), [output / name])
+
+    def test_r1_output_hard_link_rejected(self):
+        self.ws.output.mkdir()
+        os.link(self.ws.snapshot / "README.md", self.ws.output / "provenance.json")
+        self.assert_output_rejected(self.ws.output, "invalid_output")
+        self.assertEqual(list(self.ws.output.iterdir()), [self.ws.output / "provenance.json"])
+
+    def test_r1_external_output_can_replace_regular_reports(self):
+        before = tree_state(self.ws.snapshot)
+        alias = self.ws.root / "alias"
+        self.ws.output.mkdir()
+        self.create_symlink(self.ws.output, alias, directory=True)
+        for _ in range(2):
+            result = self.run_engine(FakeBackend(self.valid_handler), output_dir=alias)
+            self.assertEqual(result["provenance"]["exit_status"], "completed")
+        self.assertEqual({path.name for path in self.ws.output.iterdir()}, set(OUTPUT_FILES.values()))
+        self.assertEqual(tree_state(self.ws.snapshot), before)
+
+    def test_r1_output_alias_added_during_assessment_rejected(self):
+        before = tree_state(self.ws.snapshot)
+
+        def late_alias(request):
+            if request.criterion.id == "SYN-2":
+                self.ws.output.mkdir()
+                os.link(self.ws.snapshot / "README.md", self.ws.output / "report.md")
+            return self.valid_handler(request)
+
+        with self.assertRaises(Rejected) as caught:
+            self.run_engine(FakeBackend(late_alias))
+        self.assertEqual(caught.exception.code, "invalid_output")
+        self.assertEqual(tree_state(self.ws.snapshot), before)
+        self.assertFalse((self.ws.output / "result.json").exists())
+
+    def test_r1_final_call_preserves_cooperative_stop_and_valid_rows(self):
+        for count in (1, 2):
+            criteria = write_criteria(self.ws.criteria, DEFAULT_CRITERIA[:count])
+            for terminal in ("cancelled", "deadline_exceeded", "completed"):
+                with self.subTest(count=count, terminal=terminal):
+                    event = threading.Event()
+                    now = [0.0]
+                    final_id = f"SYN-{count}"
+
+                    def handler(request):
+                        if request.criterion.id == final_id:
+                            if terminal == "cancelled":
+                                event.set()
+                            elif terminal == "deadline_exceeded":
+                                now[0] = 100.0
+                        return self.valid_handler(request)
+
+                    result = self.run_engine(FakeBackend(handler), clock=lambda: now[0],
+                                             cancel_event=event, criteria_path=criteria)
+                    self.assertEqual(result["provenance"]["exit_status"], terminal)
+                    self.assertEqual([row["status"] for row in result["results"]], ["satisfied"] * count)
+                    self.assertEqual(result["execution"]["steps_executed"], count)
+                    self.assertEqual(result["execution"]["limit_events"], [] if terminal == "completed" else [
+                        {"event": terminal, "criterion_id": final_id},
+                    ])
+                    self.assertEqual(json.loads((self.ws.output / "result.json").read_bytes()), result)
+
+    def test_r1_final_call_exception_and_unavailable_preserve_stop(self):
+        for exc, status in ((RuntimeError("fixture"), "error"),
+                            (BackendUnavailable(), "not_assessed")):
+            with self.subTest(status=status):
+                event = threading.Event()
+
+                def handler(request):
+                    if request.criterion.id == "SYN-2":
+                        event.set()
+                        raise exc
+                    return self.valid_handler(request)
+
+                result = self.run_engine(FakeBackend(handler), cancel_event=event)
+                self.assertEqual(result["provenance"]["exit_status"], "cancelled")
+                self.assertEqual([row["status"] for row in result["results"]], ["satisfied", status])
+                self.assertIn({"event": "cancelled", "criterion_id": "SYN-2"},
+                              result["execution"]["limit_events"])
+
+    def test_r1_malformed_backend_rows_preserve_independent_results(self):
+        write_criteria(self.ws.criteria, DEFAULT_CRITERIA + [{"id": "SYN-3", "requirement": "Check another rule."}])
+        for case in ("null inference", "missing inference", "numeric inference", "invalid JSON",
+                     "unknown status", "missing field", "invalid evidence", "missing citation field",
+                     "duplicate batch", "unknown ID", "wrong ID type", "missing result"):
+            with self.subTest(case=case):
+                def handler(request):
+                    row = self.valid_handler(request)
+                    if request.criterion.id != "SYN-2":
+                        return row
+                    if case == "invalid JSON":
+                        return "{"
+                    if case == "missing result":
+                        return None
+                    if case == "duplicate batch":
+                        return [row, row]
+                    if case == "missing inference":
+                        del row["inference"]
+                    elif case == "missing field":
+                        del row["recommended_action"]
+                    elif case == "missing citation field":
+                        del row["evidence"][0]["path"]
+                    else:
+                        field, value = {
+                            "null inference": ("inference", None), "numeric inference": ("inference", 42),
+                            "unknown status": ("status", "maybe"), "invalid evidence": ("evidence", {}),
+                            "unknown ID": ("criterion_id", "SYN-999"), "wrong ID type": ("criterion_id", None),
+                        }[case]
+                        row[field] = value
+                    return row
+
+                backend = FakeBackend(handler)
+                result = self.run_engine(backend)
+                self.assertEqual(backend.calls, ["SYN-1", "SYN-2", "SYN-3"])
+                self.assertEqual([row["status"] for row in result["results"]], ["satisfied", "error", "satisfied"])
+                reason = "invalid_citation" if case == "missing citation field" else "invalid_backend_result"
+                self.assertEqual(result["results"][1]["reason"], reason)
+                self.assertEqual(result["execution"]["errors"], [{"criterion_id": "SYN-2", "error": reason}])
+                first = (self.ws.output / "result.json").read_bytes()
+                self.assertEqual(self.run_engine(FakeBackend(handler)), result)
+                self.assertEqual((self.ws.output / "result.json").read_bytes(), first)
+
+    def test_r1_snapshot_root_replacement_symlink_to_identical_source_rejected(self):
+        original = self.ws.root / "original"
+        link = self.ws.root / "replacement-link"
+        before = tree_state(self.ws.snapshot)
+        self.create_symlink(original, link, directory=True)
+
+        def replace_root(request):
+            self.ws.snapshot.rename(original)
+            link.rename(self.ws.snapshot)
+            return backend_row("insufficient_evidence")
+
+        with self.assertRaises(Rejected) as caught:
+            self.run_engine(FakeBackend(replace_root))
+        self.assertEqual(caught.exception.code, "snapshot_changed")
+        self.assertFalse(self.ws.output.exists())
+        self.assertEqual(tree_state(original), before)
+
+    def test_r1_snapshot_root_replacement_directory_with_identical_bytes_rejected(self):
+        original = self.ws.root / "original"
+        replacement = self.ws.root / "replacement"
+        before = tree_state(self.ws.snapshot)
+        shutil.copytree(self.ws.snapshot, replacement)
+
+        def replace_root(request):
+            self.ws.snapshot.rename(original)
+            replacement.rename(self.ws.snapshot)
+            return backend_row("insufficient_evidence")
+
+        with self.assertRaises(Rejected) as caught:
+            self.run_engine(FakeBackend(replace_root))
+        self.assertEqual(caught.exception.code, "snapshot_changed")
+        self.assertFalse(self.ws.output.exists())
+        self.assertEqual(tree_state(original), before)
+        self.assertEqual(tree_state(self.ws.snapshot), before)
 
     def test_valid_single_snapshot_and_provenance_hashes(self):
         backend = FakeBackend(self.valid_handler)

@@ -86,6 +86,23 @@ The `Task Verification engine contract (synthetic)` step ran 54 tests in
 0.847s with `OK`; the existing evaluation and frozen-checker steps also passed.
 This report-only follow-up does not change the tested Python/workflow closure.
 
+## R1 — Maintainer review fixes
+
+PR #10 remains on its original branch. The engine now preflights all five report
+destinations and publishes exclusively created staging files by replacing the
+destination entries. It retains valid rows from a final backend call while
+reporting cancellation or deadline expiry, rejects malformed backend rows at the
+criterion level, and checks the snapshot root's type and identity before the
+final scan. The backend contract still accepts one mapping per criterion;
+batch-shaped responses and unexpected criterion IDs are protocol errors.
+
+Eleven focused synthetic regressions bring the offline verification suite to 65
+tests; the existing evaluation suite remains at 81. Hosted Linux evidence for
+the exact remediation head is recorded in the PR review handoff. File publication
+is atomic per file, not transactional across the whole report. Filesystem checks
+assume a trusted, quiescent workspace; cancellation remains cooperative. No
+provider inference or paid operation occurred.
+
 ## Remaining boundary
 
 This outcome is **core implemented, provider unqualified**: semantic quality

@@ -44,9 +44,8 @@ class CitationValidator:
     def validate(self, citation):
         if not isinstance(citation, dict):
             raise CitationError("citation_not_object", "evidence citation must be an object")
-        extra = sorted(set(citation) - CITATION_KEYS)
-        if extra:
-            raise CitationError("citation_invalid_field", f"unexpected citation field: {extra[0]}")
+        if set(citation) - CITATION_KEYS:
+            raise CitationError("citation_invalid_field", "unexpected citation field")
         path = citation.get("path")
         if not isinstance(path, str) or not path:
             raise CitationError("citation_invalid_path", "citation path must be non-empty text")
