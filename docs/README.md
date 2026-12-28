@@ -17,6 +17,7 @@ This repository holds experimental research documents. Markdown is the authority
 
 | Collection | Contents |
 | --- | --- |
+| [Architecture](architecture/task-verification-engine.md) | Engine boundaries, input contracts, limits and explicit non-claims |
 | [Experiments](experiments/README.md) | Dated experiment plans and, once executed, their results |
 
 ## Reading rules
