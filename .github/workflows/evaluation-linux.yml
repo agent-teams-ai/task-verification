@@ -1,0 +1,36 @@
+name: Linux synthetic evaluation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Record tested source and environment
+        run: |
+          git rev-parse HEAD
+          cat /etc/os-release
+          python -I -B -c "import platform, sys; print(platform.platform()); print(sys.version)"
+      - name: Collector
+        run: python -E -s -B -m unittest discover -v -s tools/evaluation -p test_collector.py
+      - name: Stream Capture
+        run: python -E -s -B -m unittest discover -v -s tools/evaluation -p test_stream_capture.py
+      - name: Stream Supervisor
+        run: python -E -s -B -m unittest discover -v -s tools/evaluation -p test_stream_supervisor.py
+      - name: Combined evaluation suite
+        run: python -E -s -B -m unittest discover -v -s tools/evaluation -p 'test_*.py'
+      - name: Frozen configuration (not runtime qualification)
+        run: python -I -B tools/evaluation/check_contract.py

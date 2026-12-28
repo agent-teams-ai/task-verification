@@ -15,6 +15,15 @@ python -E -s -B -m unittest discover -v -s tools/evaluation -p 'test_*.py'
 python -I -B tools/evaluation/check_contract.py
 ```
 
+The canonical full evaluation command is
+`python -E -s -B -m unittest discover -v -s tools/evaluation -p 'test_*.py'`.
+It returns nonzero on discovery errors or test failures; no wrapper or extra
+dependencies are needed. The [Linux workflow](../../.github/workflows/evaluation-linux.yml)
+uses Python 3.12 on `ubuntu-latest` for PRs and pushes to `main`. It deliberately
+runs the focused suites and then the combined suite to provide the separate and
+aggregate receipts requested by TV-R82. Future routine development can use just
+the combined command locally.
+
 The combined command executes all 81 migrated tests; the configuration checker
 is additional and explicitly does **not** prove runtime enforcement. Tests use
 temporary synthetic files, injected failures and a fixed sibling pipe producer.
