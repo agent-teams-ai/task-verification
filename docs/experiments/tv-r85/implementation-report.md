@@ -1,6 +1,8 @@
 # TV-R85 independent engine core implementation
 
 **Date:** 2026-12-28 (UTC). **Branch:** `feat/tv-r85-arm-b-engine-core`.
+**Review PR:** [#10](https://github.com/agent-teams-ai/task-verification/pull/10).
+**Implementation commit:** `127d7297812b1e4e456b292b697de558bc44ff77`.
 **Outcome:** `TV_R85_ARM_B_CORE_IMPLEMENTED_PROVIDER_UNQUALIFIED`.
 
 ## Preflight
@@ -72,9 +74,17 @@ no-match/truncation/unavailable file, valid and invalid citations,
 insufficient evidence, unavailable backend, synthetic backend schema,
 deadline/cancellation, budget exhaustion, determinism/provenance hashes,
 snapshot unchanged, raw-log/evidence outputs and secret redaction. Tests use
-only synthetic temporary fixtures. Hosted Linux execution for the added
-workflow step is not claimed as observed here; the workflow runs the same
-verification command on normal PR updates.
+only synthetic temporary fixtures.
+
+## Hosted Linux receipt
+
+Pull-request workflow run
+[52316092492](https://github.com/agent-teams-ai/task-verification/actions/runs/52316092492),
+job [161798610049](https://github.com/agent-teams-ai/task-verification/actions/runs/52316092492/job/161798610049),
+passed on implementation commit `127d7297812b1e4e456b292b697de558bc44ff77`.
+The `Task Verification engine contract (synthetic)` step ran 54 tests in
+0.847s with `OK`; the existing evaluation and frozen-checker steps also passed.
+This report-only follow-up does not change the tested Python/workflow closure.
 
 ## Remaining boundary
 
