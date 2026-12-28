@@ -23,6 +23,7 @@ state and latest evidence before acting.
 | --- | --- |
 | Public repository scope and source reconciliation | See [PR #6](https://github.com/agent-teams-ai/task-verification/pull/6) for the public continuation record and source mismatch. |
 | Evaluation tools and model-free tests | See [PR #7](https://github.com/agent-teams-ai/task-verification/pull/7) for the evaluation-source migration candidate, its evidence, and outstanding Linux qualification. Check the current main revision before using the candidate. |
+| Task Verification engine core (TV-R85) | [`tools/verification/`](tools/verification/README.md) implements the independent read-only engine core and contract tests; the [architecture boundary](docs/architecture/task-verification-engine.md) and [TV-R85 report](docs/experiments/tv-r85/implementation-report.md) record usage, limits and the unqualified provider boundary. No real inference, provider adapter or TV-R83 execution is authorized by this core. |
 | Earlier experimental substrate | [Draft PR #2](https://github.com/agent-teams-ai/task-verification/pull/2) records the earlier M2 proposal. |
 | Research behind the selected direction | The [November research checkpoint](https://github.com/agent-teams-ai/engineering-research/blob/main/docs/studies/task-verification-handoff-2026-11-22.md) records D3 closeout, evidence and the owner-selected direction at that date. |
 
@@ -35,6 +36,7 @@ qualification each require their own evidence and authorization.
 ## Reading
 
 - [Documentation map](docs/README.md)
+- [Task Verification engine architecture and boundaries](docs/architecture/task-verification-engine.md)
 - [Experiment plans](docs/experiments/README.md)
 - [Stage A/B experiment plan, 2026-11-12](docs/experiments/2026-11-12-stage-a-b-experiment-plan.md)
 

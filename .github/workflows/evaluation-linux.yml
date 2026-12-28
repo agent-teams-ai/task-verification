@@ -34,3 +34,5 @@ jobs:
         run: python -E -s -B -m unittest discover -v -s tools/evaluation -p 'test_*.py'
       - name: Frozen configuration (not runtime qualification)
         run: python -I -B tools/evaluation/check_contract.py
+      - name: Task Verification engine contract (synthetic)
+        run: python -E -s -B -m unittest discover -v -s tools/verification -p 'test_*.py'
