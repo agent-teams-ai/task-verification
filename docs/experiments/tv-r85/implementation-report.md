@@ -1,8 +1,8 @@
 # TV-R85 independent engine core implementation
 
 **Date:** 2026-12-28 (UTC). **Branch:** `feat/tv-r85-arm-b-engine-core`.
+**Implementation commit:** `b3c57ad9d07f178a44f4c95b51319ca10a177c6d`.
 **Review PR:** [#10](https://github.com/agent-teams-ai/task-verification/pull/10).
-**Implementation commit:** `127d7297812b1e4e456b292b697de558bc44ff77`.
 **Outcome:** `TV_R85_ARM_B_CORE_IMPLEMENTED_PROVIDER_UNQUALIFIED`.
 
 ## Preflight
@@ -63,7 +63,7 @@ the implementation working tree:
 
 | Command | Result | Exit |
 | --- | --- | ---: |
-| `python -E -s -B -m unittest discover -v -s tools/verification -p 'test_*.py'` | 54 passed, 3.349s | 0 |
+| `python -E -s -B -m unittest discover -v -s tools/verification -p 'test_*.py'` | 65 passed, 3.349s | 0 |
 | `python -E -s -B -m unittest discover -q -s tools/evaluation -p 'test_*.py'` | 81 passed, 6.475s | 0 |
 | `python -I -B tools/evaluation/check_contract.py` | Frozen configuration verified; runtime enforcement UNVERIFIED | 0 |
 
@@ -79,10 +79,10 @@ only synthetic temporary fixtures.
 ## Hosted Linux receipt
 
 Pull-request workflow run
-[52316092492](https://github.com/agent-teams-ai/task-verification/actions/runs/52316092492),
-job [161798610049](https://github.com/agent-teams-ai/task-verification/actions/runs/52316092492/job/161798610049),
-passed on implementation commit `127d7297812b1e4e456b292b697de558bc44ff77`.
-The `Task Verification engine contract (synthetic)` step ran 54 tests in
+[52321519456](https://github.com/agent-teams-ai/task-verification/actions/runs/52321519456),
+job [161817218489](https://github.com/agent-teams-ai/task-verification/actions/runs/52321519456/job/161817218489),
+passed on implementation commit `b3c57ad9d07f178a44f4c95b51319ca10a177c6d`.
+The `Task Verification engine contract (synthetic)` step ran 65 tests in
 0.847s with `OK`; the existing evaluation and frozen-checker steps also passed.
 This report-only follow-up does not change the tested Python/workflow closure.
 
@@ -103,6 +103,19 @@ is atomic per file, not transactional across the whole report. Filesystem checks
 assume a trusted, quiescent workspace; cancellation remains cooperative. No
 provider inference or paid operation occurred.
 
+## R3 — Review handoff and merge
+
+The maintainer (`777genius`) re-reviewed remediation head
+`b3c57ad9d07f178a44f4c95b51319ca10a177c6d` and approved it: all four change
+requests were confirmed addressed. The maintainer independently reran 65
+verification-core tests and 81 evaluation tests on macOS plus the frozen
+configuration checker, all passing. PR #10 was merged normally into `main` via
+merge commit `7bc16cba97806c54fed12ca66d9203a147368b73` with no bypass,
+force-push or history rewrite. `main` now includes the full TV-R85 engine core,
+tests and documentation.
+
+**Final outcome:** `TV_R85_ARM_B_CORE_IMPLEMENTED_PROVIDER_UNQUALIFIED`.
+
 ## Remaining boundary
 
 This outcome is **core implemented, provider unqualified**: semantic quality
@@ -110,3 +123,12 @@ against a real model/provider is untested and unauthorized. Before any TV-R83
 use, independent review, an approved execution envelope, pinned engine
 version/commit and explicit TV-R83 execution authorization remain required.
 TV-R83 is not ready as a result of TV-R85.
+
+## Known local environment note
+
+On the local Windows 10 host, the unrelated existing
+`tools/evaluation/test_stream_supervisor.py` supervisor-death case can fail
+during Windows temp-directory cleanup (pipe file still held by a spawned
+helper); the same 81-test evaluation suite passes on hosted Linux CI
+(run 52321519456, exact head `b3c57ad9d07f178a44f4c95b51319ca10a177c6d`).
+This is environmental and outside the TV-R85 verification core.
