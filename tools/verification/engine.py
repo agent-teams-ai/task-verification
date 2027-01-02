@@ -109,6 +109,15 @@ def _normalise_identity(backend):
     }
 
 
+def _aggregate_usage_completeness(rank, unknown_keys):
+    """Aggregate per-call completeness without treating unknown as zero."""
+    if not unknown_keys:
+        return ("complete", "partial", "unknown")[min(rank, 2)]
+    if len(unknown_keys) >= len(USAGE_KEYS):
+        return "unknown"
+    return "partial"
+
+
 def _remaining_not_assessed(criteria, start, status, reason, basis, limitation):
     rows = []
     for criterion in criteria[start:]:
@@ -155,10 +164,34 @@ def run_assessment(
     results = []
     errors = []
     limit_events = []
+    # Known integer sums plus an explicit unknown-set. A counter in
+    # usage_unknown is represented as null in the output and never treated as 0
+    # for budget decisions (TV-R86A-R9).
     usage_totals = {key: 0 for key in sorted(USAGE_KEYS)}
+    usage_unknown = set()
+    completeness_rank = 0  # 0=complete, 1=partial, 2=unknown (worst observed)
+    completeness_rank_by_value = {"complete": 0, "partial": 1, "unknown": 2}
     steps = 0
     exit_status = "completed"
     criteria_list = list(criteria.criteria)
+
+    cost_unverifiable_recorded = False
+
+    def unknown_budget_reason():
+        """Fail closed when a positive request/token budget cannot be proven.
+
+        Cost is deliberately separate: the bridge never supplies authoritative
+        ``cost_micros`` (cost status stays NOT_AVAILABLE), so an unknown cost
+        cannot be compared numerically. It is reported once as
+        ``cost_budget_unverifiable_not_available`` and cost caps must instead be
+        enforced by the upstream gateway/account quota. Request, attempt and
+        token unknowns still stop the run rather than being treated as zero.
+        """
+        if limits.max_requests > 0 and ({"requests", "attempts"} & usage_unknown):
+            return "usage_unknown_request_budget_unverifiable"
+        if limits.max_tokens > 0 and ({"input_tokens", "output_tokens"} & usage_unknown):
+            return "usage_unknown_token_budget_unverifiable"
+        return None
 
     def record_stop(stop, start):
         event_criterion = criteria_list[min(start, len(criteria_list) - 1)]
@@ -189,15 +222,17 @@ def run_assessment(
             ))
             break
         if not isinstance(backend, UnavailableBackend):
-            pre_budget_reason = None
-            if (usage_totals["requests"] >= limits.max_requests
-                    or usage_totals["attempts"] >= limits.max_requests):
-                pre_budget_reason = "request_budget_exhausted"
-            elif (usage_totals["input_tokens"] + usage_totals["output_tokens"]
-                    >= limits.max_tokens):
-                pre_budget_reason = "token_budget_exhausted"
-            elif usage_totals["cost_micros"] >= limits.max_cost_micros:
-                pre_budget_reason = "cost_budget_exhausted"
+            pre_budget_reason = unknown_budget_reason()
+            if pre_budget_reason is None:
+                if (usage_totals["requests"] >= limits.max_requests
+                        or usage_totals["attempts"] >= limits.max_requests):
+                    pre_budget_reason = "request_budget_exhausted"
+                elif (usage_totals["input_tokens"] + usage_totals["output_tokens"]
+                        >= limits.max_tokens):
+                    pre_budget_reason = "token_budget_exhausted"
+                elif ("cost_micros" not in usage_unknown
+                        and usage_totals["cost_micros"] >= limits.max_cost_micros):
+                    pre_budget_reason = "cost_budget_exhausted"
             if pre_budget_reason:
                 exit_status = "budget_exhausted"
                 limit_events.append({
@@ -254,20 +289,39 @@ def run_assessment(
                 break
             continue
         stop = control.check()
-        result, usage = normalize_backend_result(raw, criterion, validator)
+        result, usage, usage_completeness = normalize_backend_result(raw, criterion, validator)
+        completeness_rank = max(
+            completeness_rank,
+            completeness_rank_by_value.get(usage_completeness, 2),
+        )
         for key in usage:
-            usage_totals[key] += usage[key]
+            value = usage[key]
+            if value is None:
+                usage_unknown.add(key)
+            else:
+                usage_totals[key] += value
+        if ("cost_micros" in usage_unknown and limits.max_cost_micros > 0
+                and not cost_unverifiable_recorded):
+            cost_unverifiable_recorded = True
+            limit_events.append({
+                "event": "cost_budget_unverifiable_not_available",
+                "criterion_id": criterion.id,
+                "max_cost_micros": limits.max_cost_micros,
+                "note": "Authoritative cost is NOT_AVAILABLE; enforce spend upstream.",
+            })
         results.append(result)
         if result["reason"] in ("invalid_backend_result", "invalid_citation"):
             errors.append({"criterion_id": criterion.id, "error": result["reason"]})
-        budget_reason = None
-        if (usage_totals["requests"] > limits.max_requests
-                or usage_totals["attempts"] > limits.max_requests):
-            budget_reason = "request_budget_exhausted"
-        elif usage_totals["input_tokens"] + usage_totals["output_tokens"] > limits.max_tokens:
-            budget_reason = "token_budget_exhausted"
-        elif usage_totals["cost_micros"] > limits.max_cost_micros:
-            budget_reason = "cost_budget_exhausted"
+        budget_reason = unknown_budget_reason()
+        if budget_reason is None:
+            if (usage_totals["requests"] > limits.max_requests
+                    or usage_totals["attempts"] > limits.max_requests):
+                budget_reason = "request_budget_exhausted"
+            elif usage_totals["input_tokens"] + usage_totals["output_tokens"] > limits.max_tokens:
+                budget_reason = "token_budget_exhausted"
+            elif ("cost_micros" not in usage_unknown
+                    and usage_totals["cost_micros"] > limits.max_cost_micros):
+                budget_reason = "cost_budget_exhausted"
         if budget_reason:
             exit_status = "budget_exhausted"
             limit_events.append({
@@ -342,11 +396,17 @@ def run_assessment(
                 "provider": identity.get("provider"),
                 "model": identity.get("model"),
             },
-            "usage": usage_totals,
+            "usage": {
+                key: (None if key in usage_unknown else usage_totals[key])
+                for key in sorted(USAGE_KEYS)
+            },
+            "usage_completeness": _aggregate_usage_completeness(
+                completeness_rank, usage_unknown
+            ),
             "cost": {
                 "status": "NOT_AVAILABLE",
                 "micros": None,
-                "basis": "No real provider adapter or cost telemetry is configured in TV-R85.",
+                "basis": "No authoritative provider billing is available; estimated cost is never converted to cost_micros.",
             },
             "retries": {"policy": "no_implicit_retries", "count": 0},
             "errors": errors,

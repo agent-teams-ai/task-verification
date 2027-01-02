@@ -116,3 +116,11 @@ class RunControl:
         if self.expired():
             return "deadline_exceeded"
         return None
+
+    def remaining_seconds(self):
+        """Non-negative monotonic seconds left before the deadline.
+
+        TV-R86A-R9 bridge backends use this to derive a per-invocation deadline
+        that never exceeds the engine-owned run deadline.
+        """
+        return max(0.0, self._deadline - self._clock())
