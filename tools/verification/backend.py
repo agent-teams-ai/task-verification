@@ -24,7 +24,12 @@ BACKEND_RESULT_KEYS = {
     "limitations",
     "reason",
     "usage",
+    # TV-R86A-R9: explicit unknown/partial usage marker. Missing usage must
+    # never be normalised to zero counters (see schema._parse_usage).
+    "usage_completeness",
 }
+
+USAGE_COMPLETENESS_VALUES = ("complete", "partial", "unknown")
 USAGE_KEYS = {"requests", "attempts", "input_tokens", "output_tokens", "cost_micros"}
 IDENTITY_KEYS = {"name", "version", "kind", "synthetic", "provider", "model"}
 

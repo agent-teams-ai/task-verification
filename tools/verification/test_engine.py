@@ -226,8 +226,27 @@ class EngineContractTests(unittest.TestCase):
 
                 backend = FakeBackend(handler)
                 result = self.run_engine(backend)
-                self.assertEqual(backend.calls, ["SYN-1", "SYN-2", "SYN-3"])
-                self.assertEqual([row["status"] for row in result["results"]], ["satisfied", "error", "satisfied"])
+                # TV-R86A-R9: protocol-level garbage carries no usage, so its
+                # usage is unknown. Under the fixture's positive request budget
+                # the engine fails closed and does not invoke SYN-3. Result
+                # validation cases keep explicit zero usage and all three run.
+                protocol_garbage = case in ("invalid JSON", "missing result", "duplicate batch")
+                if protocol_garbage:
+                    self.assertEqual(backend.calls, ["SYN-1", "SYN-2"])
+                    self.assertEqual(
+                        [row["status"] for row in result["results"]],
+                        ["satisfied", "error", "not_assessed"],
+                    )
+                    self.assertEqual(
+                        result["results"][2]["reason"],
+                        "usage_unknown_request_budget_unverifiable",
+                    )
+                else:
+                    self.assertEqual(backend.calls, ["SYN-1", "SYN-2", "SYN-3"])
+                    self.assertEqual(
+                        [row["status"] for row in result["results"]],
+                        ["satisfied", "error", "satisfied"],
+                    )
                 reason = "invalid_citation" if case == "missing citation field" else "invalid_backend_result"
                 self.assertEqual(result["results"][1]["reason"], reason)
                 self.assertEqual(result["execution"]["errors"], [{"criterion_id": "SYN-2", "error": reason}])
@@ -439,7 +458,16 @@ class EngineContractTests(unittest.TestCase):
 
     def test_invalid_backend_result_and_exception_become_error(self):
         def malformed(request):
-            return {"status": "maybe"}
+            # Explicit confirmed-zero usage keeps this a schema-validation test
+            # rather than the R9 unknown-usage budget stop.
+            return {
+                "status": "maybe",
+                "usage": {
+                    "requests": 0, "attempts": 0, "input_tokens": 0,
+                    "output_tokens": 0, "cost_micros": 0,
+                },
+                "usage_completeness": "complete",
+            }
 
         result = self.run_engine(FakeBackend(malformed))
         self.assertEqual({row["status"] for row in result["results"]}, {"error"})

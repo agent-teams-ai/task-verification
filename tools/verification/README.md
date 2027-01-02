@@ -22,6 +22,28 @@ OCR source, oracle labels or provider credentials. The fake backend's output is
 marked `synthetic: true` and is not semantic verification. On Linux CI the same
 command runs as an additional step in `.github/workflows/evaluation-linux.yml`.
 
+## TV-R86A-R9 thin-bridge backend (offline contract)
+
+The optional `BridgeAssessmentBackend` (`bridge_backend.py`) talks to the
+Agent Teams app-owned thin bridge over a private newline-JSON stdio channel
+using the TV-R86A-R8 wire contract. It adds no Sub2API/HTTP client, credential
+store or retry framework. `bridge_broker.py` is the host-owned Navigator Tool
+Broker: only `list_files`, `search`, `read_file`, `find_symbol` and
+`diff_files` exist, every call is correlated to the active criterion and
+snapshot, and path/byte/search/diff limits stay in the existing `Navigator`.
+
+Usage honesty contract (R8 gap correction): a missing `usage` object or
+missing counter is normalised to `null` plus `usage_completeness`
+(`complete|partial|unknown`), never to zero. The engine keeps known integer
+sums and an explicit unknown set; unknown request/attempt/token counters fail
+closed under a positive budget instead of being treated as zero. Authoritative
+`cost_micros` is unavailable on the bridge route (`null` / `NOT_AVAILABLE`);
+cost caps must be enforced by the upstream gateway/account quota, and the
+engine records `cost_budget_unverifiable_not_available` rather than inventing
+a cost. Run the deterministic contract tests with the command above;
+`test_bridge_r9.py` uses a fake bridge and a real local subprocess frame echo
+only. A passing offline suite is not live-provider qualification.
+
 ## CLI
 
 ```sh

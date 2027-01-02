@@ -8,7 +8,14 @@ from pathlib import Path
 import stat
 from tempfile import TemporaryDirectory
 
-from backend import BACKEND_RESULT_KEYS, CONFIDENCES, EVIDENCE_REQUIRED_STATUSES, STATUSES, USAGE_KEYS
+from backend import (
+    BACKEND_RESULT_KEYS,
+    CONFIDENCES,
+    EVIDENCE_REQUIRED_STATUSES,
+    STATUSES,
+    USAGE_COMPLETENESS_VALUES,
+    USAGE_KEYS,
+)
 from citations import CitationError
 from errors import Rejected
 from redaction import redact_value
@@ -72,32 +79,65 @@ def _text_list(value, label, errors, allow_empty=True):
     return result
 
 
-def _parse_usage(value, errors):
-    zeros = {key: 0 for key in sorted(USAGE_KEYS)}
+def _parse_usage(value, errors, completeness=None):
+    """Normalise backend usage without inventing measurements.
+
+    TV-R86A-R9 correction (R8 gap G2): a missing/None usage object or a missing
+    counter is *unknown* (``None``), never zero. Explicit zero remains valid
+    when a backend confirms no consumption (for example the unavailable
+    backend). Returns ``(usage, usage_completeness)`` where each counter is a
+    non-negative int or ``None`` and completeness is one of
+    ``complete|partial|unknown``.
+    """
+    keys = sorted(USAGE_KEYS)
+    unknown_usage = {key: None for key in keys}
+    if completeness is not None and completeness not in USAGE_COMPLETENESS_VALUES:
+        errors.append("usage_completeness must be complete, partial or unknown")
+        completeness = None
     if value is None:
-        return zeros
+        return unknown_usage, completeness or "unknown"
     if not isinstance(value, dict) or set(value) - USAGE_KEYS:
         errors.append("usage has unexpected fields")
-        return zeros
-    usage = dict(zeros)
-    for key, item in value.items():
+        return unknown_usage, "unknown"
+    usage = {key: None for key in keys}
+    for key in keys:
+        if key not in value or value[key] is None:
+            continue
+        item = value[key]
         if isinstance(item, bool) or not isinstance(item, int) or item < 0:
-            errors.append(f"usage.{key} must be a non-negative integer")
-            return zeros
+            errors.append(f"usage.{key} must be a non-negative integer or null")
+            return unknown_usage, "unknown"
         usage[key] = item
-    return usage
+    known = sum(item is not None for item in usage.values())
+    if known == len(keys):
+        derived = "complete"
+    elif known == 0:
+        derived = "unknown"
+    else:
+        derived = "partial"
+    status = completeness or derived
+    if completeness == "complete" and derived != "complete":
+        errors.append("usage_completeness=complete requires every usage counter to be known")
+        return unknown_usage, "unknown"
+    if completeness == "unknown" and derived == "complete":
+        errors.append("usage_completeness=unknown contradicts fully known usage")
+        return usage, "partial"
+    return usage, status
 
 
 def normalize_backend_result(raw, criterion, citation_validator):
     """Validate one backend assessment; reject invalid claims and citations."""
     errors = []
-    usage = {key: 0 for key in sorted(USAGE_KEYS)}
+    usage = {key: None for key in sorted(USAGE_KEYS)}
+    usage_completeness = "unknown"
     if not isinstance(raw, dict):
         errors.append("backend result is not an object")
     else:
         if set(raw) - BACKEND_RESULT_KEYS or "recommended_action" not in raw:
             errors.append("backend result has missing or unexpected fields")
-        usage = _parse_usage(raw.get("usage"), errors)
+        usage, usage_completeness = _parse_usage(
+            raw.get("usage"), errors, raw.get("usage_completeness")
+        )
         status = raw.get("status")
         if status not in STATUSES:
             errors.append("status is not an allowed assessment status")
@@ -136,7 +176,7 @@ def normalize_backend_result(raw, criterion, citation_validator):
             "Backend result failed the result schema contract.",
             ["Backend result rejected; no requirement conclusion is accepted."],
             errors,
-        ), usage
+        ), usage, usage_completeness
     if status in EVIDENCE_REQUIRED_STATUSES and not evidence:
         limitations = list(limitations) + [
             f"Backend claimed {status} without evidence; status downgraded to insufficient_evidence."
@@ -155,7 +195,7 @@ def normalize_backend_result(raw, criterion, citation_validator):
             "limitations": limitations,
             "reason": "missing_evidence_citation",
             "diagnostics": [],
-        }, usage
+        }, usage, usage_completeness
     normalised_evidence = []
     for citation in evidence:
         try:
@@ -168,7 +208,7 @@ def normalize_backend_result(raw, criterion, citation_validator):
                 "Backend evidence citation failed same-snapshot validation.",
                 ["Assessment claim rejected because its evidence citation is invalid."],
                 [f"claimed_status={status}", f"{exc.code}: {exc.message}"],
-            ), usage
+            ), usage, usage_completeness
     return {
         "finding_id": finding_id(criterion.id),
         "criterion_id": criterion.id,
@@ -183,7 +223,7 @@ def normalize_backend_result(raw, criterion, citation_validator):
         "limitations": limitations,
         "reason": reason if reason else None,
         "diagnostics": [],
-    }, usage
+    }, usage, usage_completeness
 
 
 def render_report(result):
